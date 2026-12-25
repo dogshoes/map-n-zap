@@ -38,3 +38,5 @@ add_subdirectory(RobotWorld)
 add_subdirectory(RobotWorld/FlowZap)
 
 set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT Map-N-Zap)
+
+include(cmake/Package.cmake)

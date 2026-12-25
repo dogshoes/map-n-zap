@@ -28,6 +28,20 @@ Then run the following from a Developer Command Prompt:
 
 The first command also generates a Visual Studio solution in the build directory, which can be used instead of the second.  The programs can only be built as 32-bit, because Map-N-Zap uses a 32-bit ActiveX control.  They require Windows 10 or later.
 
+### Running
+
+Map-N-Zap needs its data files and several registered components to run.  Create a directory with everything required:
+
+    cmake --install build --config Release --prefix package
+
+Install Microsoft's [Visual C++ Redistributable (x86)](https://aka.ms/vc14/vc_redist.x86.exe) if you don't have Visual Studio.  Then, from that directory in an Administrator Command Prompt, register the components.  CyeSrv.exe registers itself when it is started, and can be closed afterwards.
+
+    regsvr32 richtx32.ocx
+    regsvr32 CyeCom.ocx
+    CyeSrv.exe
+
+Finally start Map-N-Zap.exe from within that directory.
+
 ### Contents
 
 The **[RobotWorld](RobotWorld)** directory contains the source code for Map-N-Zap.exe.  This is the main GUI and command software for the Cye robot.
