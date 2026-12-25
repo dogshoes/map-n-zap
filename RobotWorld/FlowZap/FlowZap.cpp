@@ -1779,6 +1779,14 @@ void CFlowZap::ParseFile(CStdioFile * f)
 
     while (f->ReadString(line))
     {
+        // blank lines aren't instructions
+        line.TrimRight();
+
+        if (line.IsEmpty())
+        {
+            continue;
+        }
+
         Split(" ", line, words);
         MakeNewInstructionFromFile(&words, index);
         index ++;
