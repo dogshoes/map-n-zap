@@ -959,7 +959,6 @@ void CVacuumPatch::CalculateVacuumPaths()
     }
 
     m_NumberPaths = i;
-    m_VacuumPath[i].TurnDiameter = 0;
     m_VacuumPath[0].p1.x = (long)m_EntryPoint.x;
     m_VacuumPath[0].p1.y = (long)m_EntryPoint.y;
     /*Calculate ExitPoint*/
