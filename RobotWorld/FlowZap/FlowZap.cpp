@@ -80,6 +80,7 @@ CFlowZap::CFlowZap(CWnd* pParent /*=NULL*/, CExecutableRWGraphicObjectList* Exec
 {
     m_ActiveRobot = NULL;
     m_Pallette = NULL;
+    m_Tool = NULL;
     m_RobotWorldView = (CRobotWorldView*)pParent;
     //{{AFX_DATA_INIT(CFlowZap)
     //}}AFX_DATA_INIT
