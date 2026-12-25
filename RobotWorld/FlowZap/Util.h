@@ -40,6 +40,8 @@ CString BoolToString(BOOL value);
 
 BOOL StringToBool(CString string);
 
+int SelectStringExact(CComboBox& list, CString string);
+
 int Power(int num, int power);
 
 int Abs(int num);
