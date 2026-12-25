@@ -138,6 +138,12 @@ void CRobotWorldDoc::Serialize(CArchive& ar)
     }
     CATCH_ALL(e)
     {
+        // a failed save is reported by the caller, and must not lose the map
+        if (ar.IsStoring())
+        {
+            THROW_LAST();
+        }
+
         OnNewDocument();
         TRY
         {
