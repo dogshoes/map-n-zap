@@ -1,0 +1,17 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": { "major": 3, "minor": 24, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "windows",
+            "displayName": "Visual Studio (32-bit)",
+            "description": "Generates a solution for the newest installed version of Visual Studio.",
+            "architecture": "Win32",
+            "binaryDir": "${sourceDir}/build"
+        }
+    ],
+    "buildPresets": [
+        { "name": "debug", "configurePreset": "windows", "configuration": "Debug" },
+        { "name": "release", "configurePreset": "windows", "configuration": "Release" }
+    ]
+}

@@ -1,10 +1,7 @@
-*.vcproj.*.user
-/*/Debug
-/*/Release
-/*/*/Debug
-/*/*/Release
-*.ncb
-*.suo
+/build/
+/out/
+/.vs/
+/CMakeUserPresets.json
 *.aps
 stderr.err
 stdout.txt

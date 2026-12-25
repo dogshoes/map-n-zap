@@ -14,16 +14,23 @@ This release is provided under the GNU General Public License, version 2.0.  Ple
 
 ### Development Environment
 
-This source code was originally developed under Microsoft Visual C++ 6.  It has since been migrated to Visual C++ 2008 Standard Edition.  To compile the project you will need the following:
+This source code was originally developed under Microsoft Visual C++ 6 and later migrated to Visual C++ 2008.  It now builds with CMake and current versions of Visual C++.  To compile the project you will need [Visual Studio](https://visualstudio.microsoft.com/) 2026 with the following installed:
 
-* Microsoft Visual C++ 2008 Standard Edition (and possibly later)
-* The Microsoft [DirectX Software Development Kit](http://www.microsoft.com/en-us/download/details.aspx?id=6812)
+* The "Desktop development with C++" workload, which includes CMake and the Windows SDK
+* The "C++ MFC for x64/x86" component
+
+Then run the following from a Developer Command Prompt:
+
+    cmake --preset windows
+    cmake --build --preset release
+
+The first command also generates a Visual Studio solution in the build directory, which can be used instead of the second.  The programs can only be built as 32-bit, because Map-N-Zap uses a 32-bit ActiveX control.  They require Windows 10 or later.
 
 ### Contents
 
 The **[RobotWorld](RobotWorld)** directory contains the source code for Map-N-Zap.exe.  This is the main GUI and command software for the Cye robot.
 
-The **[RobotWorld/FlowZap](RobotWorld/FlowZap)** directory contains the source code for the Flow Zap script editor used in Map-N-Zap.exe and in the the free-standing Flow Zap script editor FlowChart.exe.  This free-standing editor does not compile at this time.
+The **[RobotWorld/FlowZap](RobotWorld/FlowZap)** directory contains the source code for the Flow Zap script editor used in Map-N-Zap.exe and in the free-standing Flow Zap script editor FlowChart.exe.
 
 The **[RRRCom](RRRCom)** directory contains the source code for the CyeCom.ocx control which provides an API to control the Cye robot.
 
