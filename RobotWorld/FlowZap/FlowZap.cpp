@@ -2411,7 +2411,8 @@ int CFlowZap::SaveFile()
     if (reply == IDOK)
     {
 
-        CStdioFile *siof = OpenFileForWriting(m_CurrentFileName);
+        CString TempFileName = m_CurrentFileName + ".tmp";
+        CStdioFile *siof = OpenFileForWriting(TempFileName);
         BOOL Saved = FALSE;
 
         if (siof != NULL)
@@ -2430,6 +2431,17 @@ int CFlowZap::SaveFile()
 
             delete siof;
             siof = NULL;
+
+            // only replace the previous version once the new one is complete
+            if (Saved)
+            {
+                Saved = MoveFileEx(TempFileName, m_CurrentFileName, MOVEFILE_REPLACE_EXISTING);
+            }
+
+            if (!Saved)
+            {
+                DeleteFile(TempFileName);
+            }
         }
 
         if (!Saved)
