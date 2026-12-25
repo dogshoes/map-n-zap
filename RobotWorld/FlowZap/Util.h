@@ -47,3 +47,5 @@ int Abs(int num);
 
 CStdioFile* OpenFileForReading(CString FileName);
 CStdioFile* OpenFileForWriting(CString FileName);
+
+CString GetApplicationPath();  // directory containing the sound and Zap file directories

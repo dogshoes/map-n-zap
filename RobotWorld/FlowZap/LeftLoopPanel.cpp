@@ -175,7 +175,7 @@ void CLeftLoopPanel::OnMouseMove(UINT nFlags, POINT p)
                 l->m_Start->RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_ERASE);
             }
 
-            CString SoundPath = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+            CString SoundPath = GetApplicationPath();
             SoundPath += "/sounds/choice.wav";
 
             if (fc->IsSoundOn())

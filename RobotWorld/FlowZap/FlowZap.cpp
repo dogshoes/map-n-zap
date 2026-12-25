@@ -803,7 +803,7 @@ void CFlowZap::AddInstruction(TFZMouseMode mode, CInstruction* ptr)
 
     if (in != NULL)
     {
-        CString SoundPath = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+        CString SoundPath = GetApplicationPath();
         SoundPath += "/sounds/addInstruction.wav";
 
         if (IsSoundOn())
@@ -1697,7 +1697,9 @@ void CFlowZap::OnFileOpen()
         //		CloseFile();
         if (OpenFile(fd.GetPathName()))
         {
+#ifdef ROBOT_WORLD_PROJECT
             m_RobotWorldView->OnFlowZapChangeFileOpen(fd.GetFileName());
+#endif
         }
 
         //		OnFileManipulation (CMD_FILEOPEN, IDOK, fd.GetFileName());
@@ -2262,7 +2264,9 @@ void CFlowZap::OnFileClose()
         return;
     }
 
+#ifdef ROBOT_WORLD_PROJECT
     m_RobotWorldView->OnFlowZapChangeFileOpen("");
+#endif
     m_Origin = m_Origional_Origin;
 
 }
@@ -2364,7 +2368,9 @@ int CFlowZap::SaveAs()
         //		m_CurrentFileName = filename;
         SetWindowText("Zap - [" + m_CurrentFileName + "]");
         m_PreferencesControl->m_PreviousFileName = m_CurrentFileName;
+#ifdef ROBOT_WORLD_PROJECT
         m_RobotWorldView->OnFlowZapChangeFileOpen(fd.GetFileName());
+#endif
     }
 
     //	else				m_NeedToSaveAs = TRUE;
@@ -2481,7 +2487,9 @@ void CFlowZap::CloseFlowZap()
     }
 
     InitInstructionList(); // contains OnFileManipulation (CMD_FILENEW, 0, "Untitled-1");
+#ifdef ROBOT_WORLD_PROJECT
     m_RobotWorldView->OnFlowZapChangeFileOpen("");
+#endif
     //	m_Origin = m_Origional_Origin;
 
 
@@ -2579,7 +2587,7 @@ void CFlowZap::MakeViewExpanded(BOOL expanded)
 
     if (expanded)
     {
-        CString SoundPath = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+        CString SoundPath = GetApplicationPath();
         SoundPath += "/sounds/expand.wav";
 
         if (!m_ExpandedView && IsSoundOn())
@@ -2595,7 +2603,7 @@ void CFlowZap::MakeViewExpanded(BOOL expanded)
     }
     else
     {
-        CString SoundPath = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+        CString SoundPath = GetApplicationPath();
         SoundPath += "/sounds/condense.wav";
 
         if (m_ExpandedView && IsSoundOn())
@@ -2683,7 +2691,7 @@ CInstruction* CFlowZap::RemoveInstruction(CInstruction *in)
         return NULL;
     }
 
-    CString SoundPath = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+    CString SoundPath = GetApplicationPath();
     SoundPath += "/sounds/removeInstruction.wav";
 
     if (IsSoundOn())
@@ -3113,7 +3121,7 @@ void CFlowZap::MoveInstruction(CPoint point)
 
             if (in != GetInstructionAtIndex(0))
             {
-                CString SoundPath = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+                CString SoundPath = GetApplicationPath();
                 SoundPath += "/sounds/choice.wav";
 
                 if (IsSoundOn())
@@ -3135,7 +3143,7 @@ void CFlowZap::MoveInstruction(CPoint point)
 
             if (in != GetInstructionAtIndex(GetInstructionsSize() - 1) && in != NULL)
             {
-                CString SoundPath = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+                CString SoundPath = GetApplicationPath();
                 SoundPath += "/sounds/choice.wav";
 
                 if (IsSoundOn())
@@ -5331,6 +5339,8 @@ void CFlowZap::OnPlayStart()
         return;
     }
 
+#ifdef ROBOT_WORLD_PROJECT
+
     if (m_RobotWorldView->GetActiveRobot() == NULL)
     {
         return;
@@ -5345,7 +5355,6 @@ void CFlowZap::OnPlayStart()
 
     SetActiveRobot(m_RobotWorldView->GetActiveRobot());
     m_Playing = true;
-#ifdef ROBOT_WORLD_PROJECT
     //	m_PlayButton.EnableWindow(FALSE);
     //	m_PauseButton.EnableWindow(TRUE);
     //	m_PauseButton.SetFocus();
@@ -5499,7 +5508,9 @@ void CFlowZap::SetIsSubroutineWindow()
 
 void CFlowZap::SetActiveRWGraphicObject(CRWGraphicObject *ActiveObject)
 {
+#ifdef ROBOT_WORLD_PROJECT
     m_RobotWorldView->SetCurrentRWGraphicObject(ActiveObject);
+#endif
 }
 
 int CFlowZap::OnToolHitTest(CPoint point, TOOLINFO* pTI) const
@@ -5509,8 +5520,7 @@ int CFlowZap::OnToolHitTest(CPoint point, TOOLINFO* pTI) const
 
 CString CFlowZap::GetDefaultZapDirectory()
 {
-    CRobotWorldApp* MainApp = (CRobotWorldApp*)AfxGetApp();
-    CString DefaultPath = MainApp->m_DefaultPath;
+    CString DefaultPath = GetApplicationPath();
     DefaultPath += (cFlowZapFilesDirectory + 1);
     return DefaultPath;
 }

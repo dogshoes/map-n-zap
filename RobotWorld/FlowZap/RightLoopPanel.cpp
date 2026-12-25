@@ -107,7 +107,7 @@ void CRightLoopPanel::OnMouseMove(UINT nFlags, POINT p)
 
     if (m_ptr != m_oldPtr)
     {
-        CString SoundPath = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+        CString SoundPath = GetApplicationPath();
         SoundPath += "/sounds/choice.wav";
 
         if (fc->IsSoundOn())

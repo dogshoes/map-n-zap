@@ -27,6 +27,9 @@
  **********************************************************************/
 #include "stdafx.h"
 #include "util.h"
+#ifdef ROBOT_WORLD_PROJECT
+#include "..\RobotWorld.h"
+#endif
 
 
 /* MATH FUNCTIONS */
@@ -244,4 +247,16 @@ CStdioFile* OpenFileForWriting(CString FileName)
         afxDump << "File could not be opened "              << e->m_cause << "\n";
      #endif}END_CATCH
      */
+}
+
+CString GetApplicationPath()
+{
+#ifdef ROBOT_WORLD_PROJECT
+    return ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+#else
+    char Path[MAX_PATH] = "";
+    GetModuleFileName(NULL, Path, MAX_PATH - 1);
+    CString Directory(Path);
+    return Directory.Left(Directory.ReverseFind('\\'));
+#endif
 }
