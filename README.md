@@ -40,7 +40,7 @@ Install Microsoft's [Visual C++ Redistributable (x86)](https://aka.ms/vc14/vc_re
     regsvr32 CyeCom.ocx
     CyeSrv.exe
 
-Finally start Map-N-Zap.exe from within that directory.
+Finally start Map-N-Zap.exe from within that directory.  GitHub Actions also provides this directory as a download from each successful Release build.
 
 ### Contents
 
