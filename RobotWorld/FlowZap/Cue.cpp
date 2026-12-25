@@ -149,7 +149,7 @@ void CCue::PaintPointer(CPaintDC* dc, int l)
 
     }
 
-    catch (CResourceException e)
+    catch (const CResourceException &)
     {
         int i = 0;
     }

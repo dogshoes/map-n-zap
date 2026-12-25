@@ -36,7 +36,7 @@ class CCTDPath
         unsigned short FindClosestPoint(robPOINT Point, unsigned short StartPosition, unsigned short NumPositionsToSearch);
         unsigned short FindClosestPoint(robPOINT Point);
         void SetSpeed(short Speed);
-        typedef enum TPathSpeed {ps100, ps150, ps200, ps250, ps300};
+        enum TPathSpeed {ps100, ps150, ps200, ps250, ps300};
         unsigned short GetSpeed(void);
         bool AddArc(robPOINT start, robPOINT end, robPOINT OnArc);
         ~CCTDPath();

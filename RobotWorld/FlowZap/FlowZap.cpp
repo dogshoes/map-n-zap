@@ -1594,7 +1594,7 @@ void CFlowZap::OnPaint()
         m_rlp->Paint(&dc);
     }
 
-    catch (CResourceException)
+    catch (const CResourceException &)
     {
 #ifdef _DEBUG
         afxDump << "Caught a CResourceException in CFlowZap::OnPaint()\n";
@@ -2433,7 +2433,7 @@ void CFlowZap::WriteInstructionsToFile(CStdioFile * f)
 
         f->WriteString(m_Cue->ToString() + "\n");
     }
-    catch (CFileException fe)
+    catch (const CFileException &)
     {
     }
 
@@ -2447,7 +2447,7 @@ void CFlowZap::WriteInstructionsToFile(CStdioFile * f)
         {
             f->WriteString(in->ToFile() + "\n");
         }
-        catch (CFileException fe)
+        catch (const CFileException &)
         {
         }
     }
