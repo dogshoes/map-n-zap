@@ -254,7 +254,7 @@ void CGoto::InsertLabelNames(CStringList *labelNames)
         m_LabelName.AddString(label);
     }
 
-    m_LabelName.SelectString(-1, oldValue);
+    SelectStringExact(m_LabelName, oldValue);
 }
 
 
@@ -268,7 +268,7 @@ void CGoto::InsertLabel(CString name)
 void CGoto::ConfigureFromFile(CString Caption, int pos)
 {
     Configure(pos);
-    int result = m_LabelName.SelectString(-1, Caption);
+    int result = SelectStringExact(m_LabelName, Caption);
 
     if (result == CB_ERR)
     {
@@ -276,7 +276,7 @@ void CGoto::ConfigureFromFile(CString Caption, int pos)
         CFlowZap *fc = (CFlowZap*)m_fc;
         fc->AddLabel(Caption);
         InsertLabel(Caption);
-        m_LabelName.SelectString(-1, Caption);
+        SelectStringExact(m_LabelName, Caption);
     }
 }
 
@@ -315,12 +315,12 @@ void CGoto::ChangeLabel(CString OldCaption, CString NewCaption)
     */
     if (oldValue == OldCaption)
     {
-        m_LabelName.SelectString(-1, NewCaption);
+        SelectStringExact(m_LabelName, NewCaption);
     }
 
     else
     {
-        m_LabelName.SelectString(-1, oldValue);
+        SelectStringExact(m_LabelName, oldValue);
     }
 }
 
