@@ -19,6 +19,8 @@ This source code was originally developed under Microsoft Visual C++ 6 and later
 * The "Desktop development with C++" workload, which includes CMake and the Windows SDK
 * The "C++ MFC for x64/x86" component
 
+No other downloads are necessary.
+
 Then run the following from a Developer Command Prompt:
 
     cmake --preset windows

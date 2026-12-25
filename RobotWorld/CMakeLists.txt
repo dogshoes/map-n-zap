@@ -238,7 +238,10 @@ add_executable(Map-N-Zap WIN32
     WorldGridConsts.h
 )
 
-target_compile_definitions(Map-N-Zap PRIVATE ROBOT_WORLD_PROJECT)
+target_compile_definitions(Map-N-Zap PRIVATE
+    ROBOT_WORLD_PROJECT
+    # The drawing code is written against the DirectX 5 interfaces.
+    DIRECTDRAW_VERSION=0x0500)
 target_link_libraries(Map-N-Zap PRIVATE MapNZapOptions ddraw dxguid vfw32 winmm)
 target_include_directories(Map-N-Zap PRIVATE . FlowZap)
 target_precompile_headers(Map-N-Zap PRIVATE stdafx.h)
