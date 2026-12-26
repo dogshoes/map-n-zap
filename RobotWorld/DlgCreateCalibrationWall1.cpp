@@ -429,6 +429,8 @@ void CDlgCreateCalibrationWall1::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* 
     m_scrCornerSize.SetScrollPos(nPos, TRUE);
     char buffer[cMaxCornerSizeChars];
     m_CornerSize = ScrollPosToCornerSize(nPos);
+    /*Keep any changes made to the other controls*/
+    UpdateData(TRUE);
     m_edtCornerSize = _gcvt(m_CornerSize, 2, buffer);
     UpdateData(FALSE);
 
