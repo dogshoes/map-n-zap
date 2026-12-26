@@ -515,7 +515,6 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
         delete[] pIndicators;
     }
 
-    CPoint DesktopSize = GetDesktopSize();
     CRect MainFrmRect;
     MainFrmRect.top = AfxGetApp()->GetProfileInt(MAIN_FRAME_SECTION, "TOP", -1);
     MainFrmRect.left = AfxGetApp()->GetProfileInt(MAIN_FRAME_SECTION, "LEFT", -1);
@@ -524,8 +523,8 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 
     if ((MainFrmRect.top != -1) && (MainFrmRect.left != -1) && (MainFrmRect.bottom != -1) && (MainFrmRect.right != -1))
     {
-        /*Make sure the old MainFrmRect is inside the desktop area*/
-        if ((MainFrmRect.top < DesktopSize.y) && (MainFrmRect.left < DesktopSize.x))
+        /*Make sure the old MainFrmRect is on a screen*/
+        if (MonitorFromRect(MainFrmRect, MONITOR_DEFAULTTONULL) != NULL)
         {
             MoveWindow(MainFrmRect);
         }
@@ -1994,6 +1993,19 @@ void CMainFrame::OnDestroy()
 
     CRect MainFrmRect;
     GetWindowRect(MainFrmRect);
+
+    /*A minimized window is parked off the screen, so save where it would be restored to*/
+    if (IsIconic())
+    {
+        WINDOWPLACEMENT Placement;
+        Placement.length = sizeof(Placement);
+
+        if (GetWindowPlacement(&Placement))
+        {
+            MainFrmRect = Placement.rcNormalPosition;
+        }
+    }
+
     AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "TOP", MainFrmRect.top);
     AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "LEFT", MainFrmRect.left);
     AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "BOTTOM", MainFrmRect.bottom);
