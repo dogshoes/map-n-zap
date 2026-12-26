@@ -5430,34 +5430,45 @@ void CFlowZap::OnPlayStart()
         bool OldEStopVisible = GetActiveRobot()->GetEStopVisible();
         GetActiveRobot()->SetEStopVisible(true);
 
-        while (!stop)
+        try
         {
-            if (in == NULL)
+            while (!stop)
             {
-                stop = true;
-            }
-            else if (in->IsKindOf(RUNTIME_CLASS(CStop)))
-            {
-                stop = true;
-            }
-            else
-            {
-                //		if (ExecuteInstruction(in, result) != TR_TaskComplete) {
-#ifdef _DEBUG
-                afxDump << in->ToString() + "\n";
-#endif
-
-                if (in->Execute(GetActiveRobot(), m_ExecutableObjectList, result) != TR_TaskComplete)
+                if (in == NULL)
+                {
+                    stop = true;
+                }
+                else if (in->IsKindOf(RUNTIME_CLASS(CStop)))
                 {
                     stop = true;
                 }
                 else
                 {
-                    in = GetInstructionToExecute(result);
-                }
+                    //		if (ExecuteInstruction(in, result) != TR_TaskComplete) {
+#ifdef _DEBUG
+                    afxDump << in->ToString() + "\n";
+#endif
 
-                //				ASSERT(in != NULL);
+                    if (in->Execute(GetActiveRobot(), m_ExecutableObjectList, result) != TR_TaskComplete)
+                    {
+                        stop = true;
+                    }
+                    else
+                    {
+                        in = GetInstructionToExecute(result);
+                    }
+
+                    //				ASSERT(in != NULL);
+                }
             }
+        }
+        catch (...)
+        {
+            // The step's error is reported further up the stack.  Leave this program stopped so it can be played again.
+            OnPlayStop();
+            GetActiveRobot()->SetEStopVisible(OldEStopVisible);
+            SetActiveRobot(NULL);
+            throw;
         }
 
         OnPlayStop();
