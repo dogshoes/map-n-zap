@@ -2303,7 +2303,11 @@ int CFlowZap::CloseFile()
         // if the reply is yes, then save the file
         if (reply == IDYES)
         {
-            SaveFile();
+            // keep the file open if it wasn't saved
+            if (SaveFile() != IDOK)
+            {
+                return IDCANCEL;
+            }
         }
 
     }
@@ -2368,9 +2372,18 @@ int CFlowZap::SaveAs()
     //	OnFileManipulation (CMD_FILESAVEAS, response, m_CurrentFileName);
     if (response == IDOK)
     {
+        CString PreviousFileName = m_CurrentFileName;
+        BOOL PreviousNeedToSaveAs = m_NeedToSaveAs;
         m_CurrentFileName = fd.GetPathName();
         m_NeedToSaveAs = FALSE;
-        SaveFile();
+
+        if (SaveFile() != IDOK)
+        {
+            m_CurrentFileName = PreviousFileName;
+            m_NeedToSaveAs = PreviousNeedToSaveAs;
+            return IDCANCEL;
+        }
+
         m_FileIsOpen = TRUE;
         m_ChangeMadeInFile = FALSE;
 
@@ -2400,17 +2413,51 @@ int CFlowZap::SaveFile()
 
     if (m_NeedToSaveAs)
     {
-        reply = SaveAs();
+        // this saves the file itself once it has a name
+        return SaveAs();
     }
 
     if (reply == IDOK)
     {
 
-        CStdioFile *siof = OpenFileForWriting(m_CurrentFileName);
-        WriteInstructionsToFile(siof);
-        siof->Close();
-        delete siof;
-        siof = NULL;
+        CString TempFileName = m_CurrentFileName + ".tmp";
+        CStdioFile *siof = OpenFileForWriting(TempFileName);
+        BOOL Saved = FALSE;
+
+        if (siof != NULL)
+        {
+            try
+            {
+                WriteInstructionsToFile(siof);
+                siof->Close();
+                Saved = TRUE;
+            }
+            catch (CFileException *e)
+            {
+                e->Delete();
+                siof->Abort();
+            }
+
+            delete siof;
+            siof = NULL;
+
+            // only replace the previous version once the new one is complete
+            if (Saved)
+            {
+                Saved = MoveFileEx(TempFileName, m_CurrentFileName, MOVEFILE_REPLACE_EXISTING);
+            }
+
+            if (!Saved)
+            {
+                DeleteFile(TempFileName);
+            }
+        }
+
+        if (!Saved)
+        {
+            AfxMessageBox("Unable to save " + m_CurrentFileName, MB_OK | MB_ICONEXCLAMATION);
+            return IDCANCEL;
+        }
 
         m_NeedToSaveAs = FALSE;
         m_FileIsOpen = TRUE;
@@ -2429,42 +2476,29 @@ void CFlowZap::WriteInstructionsToFile(CStdioFile * f)
 {
     ASSERT(f != NULL);
 
-    try
-    {
-        f->WriteString("FLOWZAP Version 1.0\n");
-        f->WriteString("Copyright 1998 Probotics Inc.");
-        f->WriteString("*** SAVE FOR FUTURE USE ***\n");
-        f->WriteString("*** SAVE FOR FUTURE USE ***\n");
-        f->WriteString("*** SAVE FOR FUTURE USE ***\n");
+    f->WriteString("FLOWZAP Version 1.0\n");
+    f->WriteString("Copyright 1998 Probotics Inc.");
+    f->WriteString("*** SAVE FOR FUTURE USE ***\n");
+    f->WriteString("*** SAVE FOR FUTURE USE ***\n");
+    f->WriteString("*** SAVE FOR FUTURE USE ***\n");
 
-        if (m_ExpandedView)
-        {
-            f->WriteString("EXPANDED VIEW\n");
-        }
-        else
-        {
-            f->WriteString("CONDENSED VIEW\n");
-        }
-
-        f->WriteString(m_Cue->ToString() + "\n");
-    }
-    catch (const CFileException &)
+    if (m_ExpandedView)
     {
+        f->WriteString("EXPANDED VIEW\n");
     }
+    else
+    {
+        f->WriteString("CONDENSED VIEW\n");
+    }
+
+    f->WriteString(m_Cue->ToString() + "\n");
 
     CInstruction *in;
 
     for (int i = 0; i < GetInstructionsSize(); i ++)
     {
         in = GetInstructionAtIndex(i);
-
-        try
-        {
-            f->WriteString(in->ToFile() + "\n");
-        }
-        catch (const CFileException &)
-        {
-        }
+        f->WriteString(in->ToFile() + "\n");
     }
 
 }
