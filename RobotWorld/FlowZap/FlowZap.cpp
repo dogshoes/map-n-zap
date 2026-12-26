@@ -885,7 +885,7 @@ void CFlowZap::InsertInstructionBefore(CInstruction * bench, CInstruction * inse
     ************************************************************************************************/
     if (bench == NULL)
     {
-        bench = GetInstructionAtIndex(GetInstructionsSize() - 2);
+        bench = GetInstructionAtIndex(GetInstructionsSize() - 1);
     }
 
     if (bench == GetInstructionAtIndex(0))
