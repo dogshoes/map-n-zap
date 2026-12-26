@@ -1001,12 +1001,12 @@ UINT RRRCom::SerialThread()
     BOOL ForceExit = FALSE;
     DWORD WaitResult;
     HANDLE m_hComm = INVALID_HANDLE_VALUE;
-    BOOL fWaitingOnRead = FALSE;
+    BOOL fWaitingOnRead = FALSE;        // don't post a read, one is pending or the last one failed
     OVERLAPPED osReader = {0};
     DWORD dwRead;                       // bytes actually read
     DWORD dwOvRes;                      // overlapped status result
     OVERLAPPED osStatus = {0};          // overlapped structure for status operations
-    BOOL fWaitingOnStat = FALSE;        // flag for pending status event
+    BOOL fWaitingOnStat = FALSE;        // the same for the status event
     OVERLAPPED osWrite = {0};           // Overlapped write structure
     DWORD dwWritten;                    // bytes actually written
     DWORD dwCommEvent = 0;              // result from WaitCommEvent
@@ -1091,11 +1091,12 @@ UINT RRRCom::SerialThread()
                 {
                     //               ErrorReporter("WaitCommEvent");
                     osStatus.Internal = 0;     // the request isn't pending
+                    ResetEvent(osStatus.hEvent); // Wine signals it regardless
                 }
-                else
-                {
-                    fWaitingOnStat = TRUE;
-                }
+
+                // Also set after a failure, when nothing is pending, so that the wait
+                // isn't posted again until the port has been reset.
+                fWaitingOnStat = TRUE;           // don't allow post of status event
             }
             else
             {
@@ -1122,11 +1123,21 @@ UINT RRRCom::SerialThread()
 
             case WAIT_OBJECT_0+1:         // Read event
             {
+                fWaitingOnRead = FALSE;
+
                 if (!GetOverlappedResult(m_hComm, &osReader, &dwRead, FALSE))
                 {
                     //                  if (GetLastError() == ERROR_OPERATION_ABORTED)
                     DWORD LastError = GetLastError();
                     ++m_lReadErrors;
+
+                    // The port may be gone.  Nothing is pending, but reading again would
+                    // fail straight away, so hold off until the timer has reset the port.
+                    if ((LastError != ERROR_TIMEOUT) && (LastError != ERROR_OPERATION_ABORTED))
+                    {
+                        fWaitingOnRead = TRUE;           // don't allow post of read request
+                        StartTimer(500);
+                    }
                 }
                 else
                 {
@@ -1158,7 +1169,6 @@ UINT RRRCom::SerialThread()
                 }
 
                 ResetEvent(osReader.hEvent);
-                fWaitingOnRead = FALSE;
             }
             break;                     // end read event
 
@@ -1167,18 +1177,19 @@ UINT RRRCom::SerialThread()
                 if (!GetOverlappedResult(m_hComm, &osStatus, &dwOvRes, FALSE))
                 {
                     if (GetLastError() == ERROR_OPERATION_ABORTED)
-                        ;// UpdateStatus("WaitCommEvent aborted\r\n");
+                        fWaitingOnStat = FALSE; // UpdateStatus("WaitCommEvent aborted\r\n");
                     else
+                        // leave fWaitingOnStat set, as waiting again would fail too
                         ;//ErrorInComm("GetOverlappedResult (in Reader)");
                 }
                 else       // status check completed successfully
                 {
                     ServiceStatusEvent(m_hComm, dwCommEvent);
+                    fWaitingOnStat = FALSE;
                 }
 
                 // clear the event semaphore
                 ResetEvent(osStatus.hEvent);
-                fWaitingOnStat = FALSE;
             }
             break;
 
