@@ -884,9 +884,10 @@ void CFlowZap::InsertInstructionBefore(CInstruction * bench, CInstruction * inse
     * METHOD:
     *	SETS THE FLAG FOR A CHANGE MADE IN THE FILE
     ************************************************************************************************/
+    // Dropped below the end of the program: insert before the Stop step, which is always last, so it becomes the last real step.
     if (bench == NULL)
     {
-        bench = GetInstructionAtIndex(GetInstructionsSize() - 2);
+        bench = GetInstructionAtIndex(GetInstructionsSize() - 1);
     }
 
     if (bench == GetInstructionAtIndex(0))
