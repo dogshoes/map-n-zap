@@ -142,6 +142,8 @@ class CRobotWorldView : public CView
         CRobot* GetActiveRobot(void);
         void DeleteSelectedGraphicObject(void);
         bool CanDeleteGraphicObjects(void);
+        bool CanOpenMap(void);
+        bool CheckMapCanBeOpened(void);
         void EditSelectedGraphicObject(void);
         CRWGraphicObject* GetSelectedGraphicObject(void);
         void RedrawRobot(robPOINT Position, double Heading);

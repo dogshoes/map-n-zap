@@ -72,6 +72,7 @@ class CRobotWorldApp : public CWinApp
         CView* GetView(void);
         void SetCurrentFile(CString CurrentFile);
         CString GetCurrentFile(void);
+        CDocument* OpenDocumentFile(LPCTSTR lpszFileName);
         //	SetCurrentFile(CString CurrentFile);
         CRobotWorldApp();
 
