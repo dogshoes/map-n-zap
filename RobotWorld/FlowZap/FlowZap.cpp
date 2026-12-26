@@ -2471,8 +2471,10 @@ void CFlowZap::WriteInstructionsToFile(CStdioFile * f)
 
 void CFlowZap::OnClose()
 {
-    CloseFlowZap();
-    CDialog::OnClose();
+    if (CloseFlowZap())
+    {
+        CDialog::OnClose();
+    }
 }
 
 
@@ -2483,7 +2485,7 @@ void CFlowZap::OnFileExit()
 
 
 
-void CFlowZap::CloseFlowZap()
+bool CFlowZap::CloseFlowZap()
 {
     if (m_FileIsOpen)
     {
@@ -2491,7 +2493,7 @@ void CFlowZap::CloseFlowZap()
 
         if (reply == IDCANCEL)
         {
-            return;
+            return false;
         }
     }
 
@@ -2524,6 +2526,8 @@ void CFlowZap::CloseFlowZap()
         m_Cue->SetCueToInstruction(m_OrigionalPointerLocation);
         OnPlayStop();
     }
+
+    return true;
 }
 
 
