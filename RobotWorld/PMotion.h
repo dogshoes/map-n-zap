@@ -40,6 +40,17 @@ class CRobot;
 class CCyePersona;
 class CPSong;
 
+/*Marks a movement as running for as long as this is in scope*/
+class CPersonaMovement
+{
+    public:
+        CPersonaMovement(CRobot* Robot);
+        ~CPersonaMovement();
+    private:
+        CRobot* m_Robot;
+        bool m_WasMoving;
+};
+
 class CPMotion : public CDialog
 {
         // Construction
@@ -83,6 +94,11 @@ class CPMotion : public CDialog
         void RandMotion();
         void AbsurdMotion(short Ki, short Kd);
 
+        //these end the whole movement if the robot has been stopped
+        void CheckStopped();
+        void DoWindowMessages();
+        void FollowInstructions(bool PurgeInstructionList = true, bool StopRobotAfterExecution = true);
+
         //helper functions
         bool RWait(short Seconds);
         void SWait(short Seconds);
@@ -101,6 +117,7 @@ class CPMotion : public CDialog
         // ClassWizard generated virtual function overrides
         //{{AFX_VIRTUAL(CPMotion)
     protected:
+        virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
         virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
         //}}AFX_VIRTUAL
 

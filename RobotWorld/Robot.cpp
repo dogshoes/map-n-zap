@@ -345,6 +345,8 @@ CRobot::CRobot(CRobotWorldView* Parent, CProbabilityGrid* ProbGrid)
     m_HeadingError = 0;
     //	m_KHeadErr = 0.0028f;
     m_State = stWaiting;
+    m_PersonaMoving = false;
+    m_PersonaStopped = false;
     m_UpdateProbabilityGrid = TRUE;
     m_FoundPathNow = false;
     m_FindPathNowGoalSet = NULL;
@@ -2843,6 +2845,7 @@ void CRobot::EStop(void)
     /*Stop the motors*/
     Stop();
     Pause(false);
+    m_PersonaStopped = true;
 
     if (m_InstructionList != NULL)
     {

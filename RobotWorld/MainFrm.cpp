@@ -800,7 +800,8 @@ void CMainFrame::OnClose()
     //	SaveBarState(AfxGetApp()->m_pszProfileName);
     CRobotWorldView* pView = GetRobotWorldView();
 
-    if (!RobotWaiting())
+    /*The robot also counts as waiting while a CyePersona movement waits for it to turn*/
+    if (!RobotWaiting() || pView->GetActiveRobot()->m_PersonaMoving)
     {
         bool SafeShutDown = pView->SafeAppShutdown();
         ASSERT(SafeShutDown);
