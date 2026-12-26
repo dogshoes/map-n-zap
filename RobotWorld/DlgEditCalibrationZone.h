@@ -79,6 +79,7 @@ class CDlgEditCalibrationZone : public CDialog
         //{{AFX_MSG(CDlgEditCalibrationZone)
         afx_msg void OnAdjustCheckpoint();
         afx_msg void OnChangeEdtCornerSize();
+        afx_msg void OnKillfocusEdtCornerSize();
         afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
         virtual BOOL OnInitDialog();
         //}}AFX_MSG

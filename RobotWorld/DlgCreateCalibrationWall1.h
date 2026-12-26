@@ -76,6 +76,7 @@ class CDlgCreateCalibrationWall1 : public CDialog
         afx_msg void OnChkCornerCalibration();
         afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
         afx_msg void OnChangeEdtCornerSize();
+        afx_msg void OnKillfocusEdtCornerSize();
         //}}AFX_MSG
         DECLARE_MESSAGE_MAP()
         void UpdateHeading(double Heading);
