@@ -77,6 +77,7 @@ class CFindPathThread
         static IPathPlanner m_IPathPlanner;
         static void GetListOfGoals(goalStruct *allGoals, int& cntr, TPathThreadInput* PathInfo);
         void AddToQueue(TPathThreadInput* ThreadParam);
+        static void PostFoundPath(TPathThreadInput* PathInfo, CGoalSet* GoalSet, bool GoodPath);
         static bool ShowPaths;
         static CEvent QueueEvent;
         static HWND FindPathThreadWindowHandle;

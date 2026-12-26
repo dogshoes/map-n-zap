@@ -363,7 +363,8 @@ UINT CFindPathThread::ThreadFunction(LPVOID pParam)
         bStopFindPath = FALSE;
         TPathThreadInput* PathInfo;
 
-        while ((PathInfo = RemoveHeadFromQueue()) && (!bStopFindPath) && (ExecuteFindPathQueueThread))
+        // Check for a stop first, so that a request is never removed without being answered.
+        while ((!bStopFindPath) && (ExecuteFindPathQueueThread) && (PathInfo = RemoveHeadFromQueue()))
         {
             int i = 0;
 
@@ -689,19 +690,7 @@ UINT CFindPathThread::ThreadFunction(LPVOID pParam)
             }
 
             ShowPath(NULL, 2);
-            TFindPathThreadOutput* ThreadOutput = new TFindPathThreadOutput;
-            ThreadOutput->GoalSet = GoalSet;
-            ThreadOutput->FoundPath = NULL;
-            ThreadOutput->CallBack = PathInfo->CallBack;
-            ThreadOutput->CallBackParam1 = PathInfo->CallBackParam1;
-            ThreadOutput->CallBackParam2 = PathInfo->CallBackParam2;
-            ThreadOutput->GoodPath = GoodPath;
-
-            if (!PostMessage(FindPathThreadWindowHandle, ID_ROBOT_FIND_PATH_FINISHED, 0, (LPARAM)(ThreadOutput)))
-            {
-                ASSERT(FALSE);
-                GetLastError();
-            }
+            PostFoundPath(PathInfo, GoalSet, GoodPath);
 
             /*Clean up*/
             delete PathInfo;
@@ -713,11 +702,7 @@ UINT CFindPathThread::ThreadFunction(LPVOID pParam)
         {
             while (PathInfo = RemoveHeadFromQueue())
             {
-                if (PathInfo->CallBack != NULL)
-                {
-                    PathInfo->CallBack(NULL, PathInfo->CallBackParam1, PathInfo->CallBackParam2);
-                }
-
+                PostFoundPath(PathInfo, NULL, false);
                 delete PathInfo;
                 PathInfo = NULL;
             }
@@ -844,6 +829,24 @@ void CFindPathThread::GetListOfGoals(goalStruct *allGoals, int& cntr, TPathThrea
     cntr++;
     ASSERT(cntr < cMaxGoals);
     return;
+}
+
+// Post the answer, so that the callback runs on the window's thread and wakes it if it's waiting.
+void CFindPathThread::PostFoundPath(TPathThreadInput* PathInfo, CGoalSet* GoalSet, bool GoodPath)
+{
+    TFindPathThreadOutput* ThreadOutput = new TFindPathThreadOutput;
+    ThreadOutput->GoalSet = GoalSet;
+    ThreadOutput->FoundPath = NULL;
+    ThreadOutput->CallBack = PathInfo->CallBack;
+    ThreadOutput->CallBackParam1 = PathInfo->CallBackParam1;
+    ThreadOutput->CallBackParam2 = PathInfo->CallBackParam2;
+    ThreadOutput->GoodPath = GoodPath;
+
+    if (!PostMessage(PathInfo->Parent, ID_ROBOT_FIND_PATH_FINISHED, 0, (LPARAM)(ThreadOutput)))
+    {
+        ASSERT(FALSE);
+        GetLastError();
+    }
 }
 
 void CFindPathThread::SetStopFindPath()
