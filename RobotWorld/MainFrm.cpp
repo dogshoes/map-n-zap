@@ -2206,8 +2206,7 @@ void CMainFrame::OnViewAddRobot()
 
 void CMainFrame::OnUpdateViewAddRobot(CCmdUI* pCmdUI)
 {
-    // TODO: Add your command update UI handler code here
-
+    pCmdUI->Enable(GetRobotWorldView()->m_ProbabilityGrid->GetNumberOfRobots() < cMaxRobots);
 }
 
 bool CMainFrame::RobotWaiting()

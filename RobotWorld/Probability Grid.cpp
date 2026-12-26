@@ -1059,7 +1059,7 @@ void CProbabilityGrid::TransferWorldToDisplay(CRect* pUpdateRect, CWnd* pWnd)
 #endif
 
     /*Sketch the robots' errors*/
-    for (int i = 0; m_RobotList[i] != NULL; i++)
+    for (int i = 0; (i < cMaxRobots) && (m_RobotList[i] != NULL); i++)
     {
         CRobot* Robot = m_RobotList[i];
 
@@ -1079,7 +1079,7 @@ void CProbabilityGrid::TransferWorldToDisplay(CRect* pUpdateRect, CWnd* pWnd)
     m_RWGraphicObjectList->DrawObjects(ProbGridBmpUpdateRect, m_lpDDSBack, this);
 
     /*Draw robots*/
-    for (int i = 0; m_RobotList[i] != NULL; i++)
+    for (int i = 0; (i < cMaxRobots) && (m_RobotList[i] != NULL); i++)
     {
         CRobot* Robot = m_RobotList[i];
 
@@ -5808,7 +5808,7 @@ void CProbabilityGrid::AnimateRobots(void)
 {
     if (GetRobotAnimate())
     {
-        for (int i = 0; m_RobotList[i] != NULL; i++)
+        for (int i = 0; (i < cMaxRobots) && (m_RobotList[i] != NULL); i++)
         {
             m_RobotList[i]->Animate();
         }
