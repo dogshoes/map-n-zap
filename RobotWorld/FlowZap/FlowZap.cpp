@@ -3366,6 +3366,16 @@ void CFlowZap::Stop()
     SwitchToExecuteMode(FALSE);
     m_Cue->SetCueToInstruction(m_OrigionalPointerLocation);
 
+    for (int i = 0; i < GetInstructionsSize(); i ++)
+    {
+        CInstruction* in = GetInstructionAtIndex(i);
+
+        if (in->IsKindOf(RUNTIME_CLASS(CRepeat)))
+        {
+            ((CRepeat*)in)->Reset();
+        }
+    }
+
     if (m_SubProgramWindow != NULL)
     {
         delete m_SubProgramWindow;
