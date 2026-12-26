@@ -1091,11 +1091,11 @@ UINT RRRCom::SerialThread()
                 {
                     //               ErrorReporter("WaitCommEvent");
                     osStatus.Internal = 0;     // the request isn't pending
+                    ResetEvent(osStatus.hEvent); // Wine signals it regardless
                 }
-                else
-                {
-                    fWaitingOnStat = TRUE;
-                }
+
+                // one wait at a time, and after a failure none until the port has been reset
+                fWaitingOnStat = TRUE;
             }
             else
             {
@@ -1122,11 +1122,20 @@ UINT RRRCom::SerialThread()
 
             case WAIT_OBJECT_0+1:         // Read event
             {
+                BOOL ReadFailed = FALSE;
+
                 if (!GetOverlappedResult(m_hComm, &osReader, &dwRead, FALSE))
                 {
                     //                  if (GetLastError() == ERROR_OPERATION_ABORTED)
                     DWORD LastError = GetLastError();
                     ++m_lReadErrors;
+
+                    // the port may be gone, don't read again until it has been reset
+                    if ((LastError != ERROR_TIMEOUT) && (LastError != ERROR_OPERATION_ABORTED))
+                    {
+                        ReadFailed = TRUE;
+                        StartTimer(500);
+                    }
                 }
                 else
                 {
@@ -1158,7 +1167,7 @@ UINT RRRCom::SerialThread()
                 }
 
                 ResetEvent(osReader.hEvent);
-                fWaitingOnRead = FALSE;
+                fWaitingOnRead = ReadFailed;
             }
             break;                     // end read event
 
@@ -1167,18 +1176,18 @@ UINT RRRCom::SerialThread()
                 if (!GetOverlappedResult(m_hComm, &osStatus, &dwOvRes, FALSE))
                 {
                     if (GetLastError() == ERROR_OPERATION_ABORTED)
-                        ;// UpdateStatus("WaitCommEvent aborted\r\n");
+                        fWaitingOnStat = FALSE; // UpdateStatus("WaitCommEvent aborted\r\n");
                     else
                         ;//ErrorInComm("GetOverlappedResult (in Reader)");
                 }
                 else       // status check completed successfully
                 {
                     ServiceStatusEvent(m_hComm, dwCommEvent);
+                    fWaitingOnStat = FALSE;
                 }
 
                 // clear the event semaphore
                 ResetEvent(osStatus.hEvent);
-                fWaitingOnStat = FALSE;
             }
             break;
 
