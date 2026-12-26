@@ -130,6 +130,7 @@ class CFlowZap : public CDialog
         int m_xPosIndent;
         void UpdateMovableStatusOfInstructions();
         void ChangeMadeInFile();
+        CString GetStepsText();
         bool CloseFlowZap();
         void OnFileManipulation(int Command, int Code, CString filename);
         BOOL OpenFileOnStartup();
