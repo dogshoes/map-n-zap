@@ -72,6 +72,7 @@ BEGIN_MESSAGE_MAP(CDlgEditCalibrationZone, CDialog)
     //{{AFX_MSG_MAP(CDlgEditCalibrationZone)
     ON_BN_CLICKED(IDC_ADJUST_CHECKPOINT, OnAdjustCheckpoint)
     ON_EN_CHANGE(IDC_EDT_CORNER_SIZE, OnChangeEdtCornerSize)
+    ON_EN_KILLFOCUS(IDC_EDT_CORNER_SIZE, OnKillfocusEdtCornerSize)
     ON_WM_HSCROLL()
     //}}AFX_MSG_MAP
 END_MESSAGE_MAP()
@@ -107,24 +108,26 @@ void CDlgEditCalibrationZone::OnChangeEdtCornerSize()
     UpdateData(TRUE);
     m_CornerSize = (float)atof(m_edtCornerSize);
 
+    /*Limit the size, but leave the box alone while the user is typing*/
     if (m_CornerSize < cMinCornerSize)
     {
         m_CornerSize = cMinCornerSize;
-        char buffer[cMaxCornerSizeChars];
-        m_edtCornerSize = _gcvt(m_CornerSize, 2, buffer);
-        UpdateData(FALSE);
     }
 
     if (m_CornerSize > cMaxCornerSize)
     {
         m_CornerSize = cMaxCornerSize;
-        char buffer[cMaxCornerSizeChars];
-        m_edtCornerSize = _gcvt(m_CornerSize, 2, buffer);
-        UpdateData(FALSE);
     }
 
     m_scrCornerSize.SetScrollPos(CornerSizeToScrollPos(m_CornerSize), TRUE);
 
+}
+
+void CDlgEditCalibrationZone::OnKillfocusEdtCornerSize()
+{
+    /*Show the size that will be used*/
+    UpdateData(TRUE);
+    SetCornerSize(m_CornerSize);
 }
 
 float CDlgEditCalibrationZone::GetCornerSize()
