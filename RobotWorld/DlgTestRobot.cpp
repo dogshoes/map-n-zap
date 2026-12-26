@@ -33,6 +33,7 @@
 #include "robotworld.h"
 #include "DlgTestRobot.h"
 #include "Robot.h"
+#include "RobotWorldView.h"
 #include <fstream>
 
 /////////////////////////////////////////////////////////////////////////////
@@ -952,6 +953,14 @@ void CDlgTestRobot::OnButRotateTest()
 
 void CDlgTestRobot::OnTestMicrophone()
 {
+    /*The robot can change while the window is open, such as when a map is opened*/
+    m_Robot = ((CRobotWorldView*)((CRobotWorldApp*)AfxGetApp())->GetView())->GetActiveRobot();
+
+    if (m_Robot == NULL)
+    {
+        return;
+    }
+
     m_Robot->SetBuzzerFrequency(1000);
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->FollowInstructions();
