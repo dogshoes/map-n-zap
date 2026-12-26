@@ -98,9 +98,6 @@ class RRRCom : public CObject
     protected:
 
         HANDLE m_hExitThread;               // Event to force thread to exit
-        HANDLE m_hThreadDead;               // Event to single thread death
-        HANDLE m_hTThreadDead;              // Event for timer thread death
-        HANDLE m_hMsgThreadDead;            // Event for Message timer thread death
         CWinThread *m_tSThread;             // serial interface thread
         CWinThread *m_tTThread;             // timer thread
         CWinThread *m_tMsgThread;           // Message timer thread
