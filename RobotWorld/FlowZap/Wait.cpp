@@ -217,6 +217,12 @@ CString CWait::ToString()
         //	if (index == 1) {
         m_WaitHour.GetWindowText(WaitHour);
         m_WaitMin.GetWindowText(WaitMin);
+
+        if (WaitMin.IsEmpty())
+        {
+            WaitMin = "00";
+        }
+
         m_am_pm.GetWindowText(units);
         Selection = "Wait until " + WaitHour + ":" + WaitMin + " " + units;
         break;
@@ -441,7 +447,8 @@ void CWait::ConfigureFromFile(TWaitCondition WaitCondition, CString first, CStri
         //		m_WaitCondition.SelectString (-1, "Wait until");
         Split(":", first, time);
         hours =   time.GetHead();
-        minutes = time.GetTail();
+        // older versions saved blank minutes as "7:"
+        minutes = (time.GetCount() > 1) ? time.GetTail() : CString("00");
         m_WaitHour.SetWindowText(hours);
         m_WaitMin.SetWindowText(minutes);
         m_am_pm.SelectString(-1, second);
