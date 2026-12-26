@@ -900,17 +900,17 @@ void CCalibrationZone::EditProperties()
         SetCaption(EditCalZone.m_edtCalZoneName);
         m_FloorType = TFloorType(EditCalZone.m_radFloorType);
 
+        if (HasCorner)
+        {
+            ((CCornerWall*)this)->SetWallBuffer(int(EditCalZone.GetCornerSize() * cTPI));
+        }
+
         if (EditCalZone.GetAdjustCheckPoint())
         {
             if (m_ParentView->GetActiveRobot() != NULL)
             {
                 Adjust(m_ParentView->GetActiveRobot());
             }
-        }
-
-        if (HasCorner)
-        {
-            ((CCornerWall*)this)->SetWallBuffer(int(EditCalZone.GetCornerSize() * cTPI));
         }
     }
 }
