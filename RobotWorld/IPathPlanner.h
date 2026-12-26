@@ -40,6 +40,9 @@ class Path;
 class CProbabilityGrid;
 class CCalibrationZone;
 
+// Whether or not to use the plan cache, which then owns the planned paths.
+const bool cUseCache = false;
+
 typedef struct _pathcachestruct
 {
     double xStart, yStart;

@@ -43,7 +43,10 @@ CGoalSet::~CGoalSet()
 {
     for (int cntr = 0; (cntr < cMaxGoalSets) && (m_GoalSet[cntr].thePath != NULL); cntr++)
     {
-        //		delete (m_GoalSet[cntr].thePath);
+        if (!m_GoalSet[cntr].Cached)
+        {
+            delete m_GoalSet[cntr].thePath;
+        }
     }
 }
 

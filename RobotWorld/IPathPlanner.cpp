@@ -102,8 +102,6 @@ int GoalGrid[cWorldGridXSize / IGrain][cWorldGridYSize / IGrain];
 int PathDistanceGrid[cWorldGridXSize / IGrain][cWorldGridYSize / IGrain];
 
 // This is for the plan cache
-// Whether or not to use the cache. Set this to zero to disable caching
-const int cUseCache = 0;
 // Number of paths to store in cache
 const int cCacheSize = 1000;
 // The cache itself

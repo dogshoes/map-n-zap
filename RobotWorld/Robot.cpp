@@ -5790,12 +5790,6 @@ TTaskResult CRobot::FollowGoalSetWithObstacleAvoidance(CGoalSet *GoalSet, short 
                         }
                     }
                 }
-
-                if (!((*GoalSet)[i].Cached))
-                {
-                    //					m_FindPathThread->RemovePathFromCache((*GoalSet)[i].thePath);
-                    delete((*GoalSet)[i].thePath);
-                }
             }
         }
     }

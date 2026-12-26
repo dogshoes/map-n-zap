@@ -91,6 +91,7 @@
 #include "DlgAddHomebase.h"
 
 #include "PathDisplay.h"
+#include "GoalSet.h"
 
 #include "LinePath.h"
 #include "RothUtil.h"
@@ -3818,6 +3819,10 @@ LRESULT CRobotWorldView::OnRobotFindPathFinished(WPARAM, LPARAM outputparams)
     if (Output->CallBack != NULL)
     {
         Output->CallBack(GoalSet, Output->CallBackParam1, Output->CallBackParam2);
+    }
+    else
+    {
+        delete GoalSet;
     }
 
     //	Path* FoundPath = (Path*)foundpath;
