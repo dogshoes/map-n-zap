@@ -149,6 +149,9 @@ CRRRSrvDoc::CRRRSrvDoc()
 
 CRRRSrvDoc::~CRRRSrvDoc()
 {
+    // Releasing the last lock destroys the main window and any view this
+    // document still has, which must not delete the document a second time.
+    m_bAutoDelete = FALSE;
     AfxOleUnlockApp();
 }
 
