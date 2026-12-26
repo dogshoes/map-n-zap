@@ -81,11 +81,29 @@ class CExecutableRWGraphicObject : public CRWGraphicObject
         virtual TTaskResult Execute(CRobot* Robot, short Speed = 100);
         virtual bool InsideExecuteZone(robPOINT point, float WorldPointsPerPixel);
         virtual TTaskResult SpecialFunction(CRobot* Robot, short Speed);
+        static bool AnyExecuting(void)
+        {
+            return m_ExecutingCount != 0;
+        };
     private:
         DECLARE_SERIAL(CExecutableRWGraphicObject)
         TTaskResult ExecutePathToEntryPoint(CRobot * Robot, short Speed);
         TTaskResult ExecuteFoundPath(Path* FoundPath, CRobot *Robot, short Speed, bool& GoodPath, bool Forward = true);
+        static int m_ExecutingCount;
     protected:
+        // Counts an object as executing for as long as this is in scope.
+        class CExecuting
+        {
+            public:
+                CExecuting()
+                {
+                    m_ExecutingCount++;
+                };
+                ~CExecuting()
+                {
+                    m_ExecutingCount--;
+                };
+        };
         //	CPathList* m_PathList;
         robPOINT m_ExitPoint;
         CExecutableRWGraphicObjectList* m_ExecutableObjectList;

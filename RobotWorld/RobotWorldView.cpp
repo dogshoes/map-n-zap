@@ -2559,7 +2559,7 @@ void CRobotWorldView::OnLButtonDown(UINT nFlags, CPoint point)
     case mmErase:
         if (ClickedGraphicObject = m_ProbabilityGrid->m_RWGraphicObjectList->PointInsideObject(RobotPoint, (float)m_ProbabilityGrid->ClientSizeToRobotSize(1)))
         {
-            if (ClickedGraphicObject != m_HomeBase)
+            if ((ClickedGraphicObject != m_HomeBase) && CanDeleteGraphicObjects())
             {
                 GetDocument()->SetModifiedFlag();
                 ClickedGraphicObject->OnErase();
@@ -5173,9 +5173,16 @@ void CRobotWorldView::EditSelectedGraphicObject()
     }
 }
 
+bool CRobotWorldView::CanDeleteGraphicObjects()
+{
+    // A stopped robot is waiting again before the object it was driving to has finished executing.
+    CRobot* Robot = GetActiveRobot();
+    return (Robot != NULL) && (Robot->GetState() == stWaiting) && !CExecutableRWGraphicObject::AnyExecuting();
+}
+
 void CRobotWorldView::DeleteSelectedGraphicObject()
 {
-    if (m_SelectedGraphicObject != NULL)
+    if ((m_SelectedGraphicObject != NULL) && CanDeleteGraphicObjects())
     {
         if (m_SelectedGraphicObject != m_HomeBase)
         {
