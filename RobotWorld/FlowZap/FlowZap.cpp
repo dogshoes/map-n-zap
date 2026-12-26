@@ -2801,6 +2801,7 @@ CInstruction* CFlowZap::RemoveInstruction(CInstruction *in)
     UpdateWindowPositions();
     RedrawWindow(NULL, NULL, RDW_ERASE | RDW_INVALIDATE);
     UpdateRepeats();
+    UpdateMovableStatusOfInstructions();
     ChangeMadeInFile();
     return NULL;
 
