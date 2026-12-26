@@ -41,6 +41,25 @@
 #include "CyePersona.h"
 #include <mmsystem.h>
 
+CPersonaMovement::CPersonaMovement(CRobot* Robot)
+{
+    m_Robot = Robot;
+    m_WasMoving = Robot->m_PersonaMoving;
+
+    /*A movement started during another one is stopped along with it*/
+    if (!m_WasMoving)
+    {
+        Robot->m_PersonaStopped = false;
+    }
+
+    Robot->m_PersonaMoving = true;
+}
+
+CPersonaMovement::~CPersonaMovement()
+{
+    m_Robot->m_PersonaMoving = m_WasMoving;
+}
+
 /////////////////////////////////////////////////////////////////////////////
 // CPMotion dialog
 
@@ -55,6 +74,12 @@ CPMotion::CPMotion(CWnd* pParent /*=NULL*/)
     //{{AFX_DATA_INIT(CPMotion)
     // NOTE: the ClassWizard will add member initialization here
     //}}AFX_DATA_INIT
+}
+
+BOOL CPMotion::OnCommand(WPARAM wParam, LPARAM lParam)
+{
+    CPersonaMovement Movement(m_Robot);
+    return CDialog::OnCommand(wParam, lParam);
 }
 
 void CPMotion::DoDataExchange(CDataExchange* pDX)
@@ -212,7 +237,7 @@ void CPMotion::MoveForward(short Velocity, short Duration)
     //OK
     m_Robot->SetMaxSpeed(360);
     m_Robot->AddVelocitiesToInstructions(Velocity, Velocity, (Duration * 1000));
-    m_Robot->FollowInstructions(true, true);
+    FollowInstructions(true, true);
 
 }
 
@@ -225,7 +250,7 @@ void CPMotion::MoveForwardNS(short Velocity, short Duration)
     */
     m_Robot->SetMaxSpeed(360);
     m_Robot->AddVelocitiesToInstructions(Velocity, Velocity, (Duration * 1000));
-    m_Robot->FollowInstructions(true, false);
+    FollowInstructions(true, false);
 }
 
 void CPMotion::ContForward(short Velocity)
@@ -233,7 +258,7 @@ void CPMotion::ContForward(short Velocity)
     //OK
     m_Robot->SetMaxSpeed(360);
     m_Robot->AddVelocitiesToInstructions(Velocity, Velocity, 0);
-    m_Robot->FollowInstructions(true, true);
+    FollowInstructions(true, true);
 }
 
 
@@ -242,7 +267,7 @@ void CPMotion::ContReverse(short Velocity)
     //OK
     m_Robot->SetMaxSpeed(360);
     m_Robot->AddVelocitiesToInstructions(-Velocity, -Velocity, 0);
-    m_Robot->FollowInstructions(true, true);
+    FollowInstructions(true, true);
 }
 
 
@@ -251,7 +276,7 @@ void CPMotion::MoveBackwards(short Velocity, short Duration)
     //OK
     m_Robot->SetMaxSpeed(360);
     m_Robot->AddVelocitiesToInstructions(-Velocity, -Velocity, (Duration * 1000));
-    m_Robot->FollowInstructions(true, true);
+    FollowInstructions(true, true);
 
 }
 
@@ -268,7 +293,7 @@ void CPMotion::LeftRight(short Velocity, short Delay, short Iterations)
 
     }
 
-    m_Robot->FollowInstructions();
+    FollowInstructions();
 
     m_Robot->SetHeadingDestination(OriginalHeading, Velocity, 2);
     SWait(Delay);
@@ -324,7 +349,7 @@ void CPMotion::TurnLeft(short Velocity)
 
     while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.1)
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
     }
 
@@ -353,7 +378,7 @@ void CPMotion::TurnRight(short Velocity)
 
     while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.1)
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
     }
 
@@ -377,7 +402,7 @@ void CPMotion::TurnAround(short Velocity)
 
     while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.2)			//was 0.1
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
     }
 
@@ -406,7 +431,7 @@ void CPMotion::TinyTweek(short Velocity, bool Direction)
 
     while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.1)
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
     }
 }
@@ -423,7 +448,7 @@ void CPMotion::TweekLeft(short Velocity)
 
     while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.1)
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
     }
 }
@@ -440,7 +465,7 @@ void CPMotion::TweekRight(short Velocity)
 
     while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.1)
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
     }
 }
@@ -462,7 +487,7 @@ void CPMotion::TurnToAngle(short Velocity, double RefAngle, double SetHeading)
 
     while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.1)
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
     }
 
@@ -486,7 +511,7 @@ void CPMotion::SlowTurns(short Side, double Angle, short Velocity)
 
     while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.2)		//was 0.1
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
     }
 }
@@ -537,7 +562,7 @@ void CPMotion::OneWheelSpinn(short Velocity, short Wheel, short Duration, bool D
 
     while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.25)			//was 0.2
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
     }
 
@@ -591,7 +616,7 @@ void CPMotion::TwoWheelSpinn(short RVelocity, short LVelocity, double TurnAngle,
 
     while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.2)		//0.1
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
     }
 
@@ -616,7 +641,7 @@ void CPMotion::Spinn360()
 
     while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.2)
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
     }
 
@@ -666,7 +691,7 @@ void CPMotion::Spinn(short Velocity, short Duration, bool Direction)
 
     while (AbsAngularSeparation(FoundHeading, NewHeading) > limit)
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
     }
 
@@ -699,7 +724,7 @@ void CPMotion::AbsurdMotion(short Ki, short Kd)
     m_Robot->SetMotorControlConstants(Kp, Ki, Kd, Kb, Kpwm);
     m_Robot->SetMotorControlConstants(Kp, Ki, Kd, Kb, Kpwm);
     m_Robot->AddPositionVelocityToInstructions(Destination, NULL, cLrgPositionZone, 300);
-    m_Robot->FollowInstructions(true, false);
+    FollowInstructions(true, false);
 
     SWait(5);
 
@@ -741,6 +766,33 @@ void CPMotion::ResetMotorConstants()
 
 
 
+void CPMotion::CheckStopped()
+{
+    if (m_Robot->m_PersonaStopped)
+    {
+        /*Discard anything the movement has started since the robot was stopped*/
+        m_Robot->Stop();
+        m_Robot->PurgeInstructions();
+        /*AbsurdMotion() may not have put these back*/
+        ResetMotorConstants();
+        /*Return to the message loop without running the rest of the movement*/
+        AfxThrowUserException();
+    }
+}
+
+void CPMotion::DoWindowMessages()
+{
+    m_Robot->DoWindowMessages();
+    CheckStopped();
+}
+
+void CPMotion::FollowInstructions(bool PurgeInstructionList, bool StopRobotAfterExecution)
+{
+    CheckStopped();
+    m_Robot->FollowInstructions(PurgeInstructionList, StopRobotAfterExecution);
+    CheckStopped();
+}
+
 void CPMotion::SWait(short Seconds)				//waits n seconds
 {
     //OK
@@ -750,7 +802,7 @@ void CPMotion::SWait(short Seconds)				//waits n seconds
 
     while (!done)
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         CTime StartTime = CTime::GetCurrentTime();
         CTimeSpan TimeDiff = WaitUntilTime - StartTime;
 
@@ -771,7 +823,7 @@ bool CPMotion::RWait(short Seconds)				//waits n seconds or exit on nudge
 
     while ((!done) && (!(m_Robot->m_Nudged)))
     {
-        m_Robot->DoWindowMessages();
+        DoWindowMessages();
         CTime StartTime = CTime::GetCurrentTime();
         CTimeSpan TimeDiff = WaitUntilTime - StartTime;
 
