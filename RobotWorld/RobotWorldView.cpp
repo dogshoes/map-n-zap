@@ -5030,7 +5030,7 @@ void CRobotWorldView::LoadCyeSample(TCyeSample Sample)
 {
     CDocument* document = GetDocument();
 
-    if (document->SaveModified())
+    if (CheckMapCanBeOpened() && document->SaveModified())
     {
         CString strFlowZapFile = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
         CString  strMapFile = strFlowZapFile;
@@ -5178,6 +5178,29 @@ bool CRobotWorldView::CanDeleteGraphicObjects()
     // A stopped robot is waiting again before the object it was driving to has finished executing.
     CRobot* Robot = GetActiveRobot();
     return (Robot != NULL) && (Robot->GetState() == stWaiting) && !CExecutableRWGraphicObject::AnyExecuting();
+}
+
+bool CRobotWorldView::CanOpenMap()
+{
+    // A damaged map can leave no robot.
+    if (GetActiveRobot() == NULL)
+    {
+        return true;
+    }
+    // Opening a map deletes the robot and every object.  A program is still using them until it has no robot, even between steps.
+    bool ProgramRunning = (m_DlgFlowZap != NULL) && (m_DlgFlowZap->GetActiveRobot() != NULL);
+    return !ProgramRunning && CanDeleteGraphicObjects();
+}
+
+bool CRobotWorldView::CheckMapCanBeOpened()
+{
+    if (!CanOpenMap())
+    {
+        GetActiveRobot()->DisplayErrorText("Stop the robot before opening a map.");
+        return false;
+    }
+
+    return true;
 }
 
 void CRobotWorldView::DeleteSelectedGraphicObject()
