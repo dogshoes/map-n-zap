@@ -259,6 +259,7 @@ void CPathList::Remove(Path *RemovePath)
             return;
         }
 
+        PreviousNode = CurrentNode;
         CurrentNode = CurrentNode->m_Next;
     }
 }
@@ -312,7 +313,7 @@ void CPathList::RemovePathsTo(robPOINT RemovePoint)
         while (CurrentNode != NULL)
         {
             CurrentNode->m_Path->GetPoint(0, CurrentPoint1.x, CurrentPoint1.y);
-            CurrentNode->m_Path->GetPoint(m_Head->m_Path->GetNumberOfPoints() - 1, CurrentPoint2.x, CurrentPoint2.y);
+            CurrentNode->m_Path->GetPoint(CurrentNode->m_Path->GetNumberOfPoints() - 1, CurrentPoint2.x, CurrentPoint2.y);
 
             if ((Distance(CurrentPoint1, RemovePoint) <= cCloseDistance) || (Distance(CurrentPoint2, RemovePoint) <= cCloseDistance))
             {
@@ -321,6 +322,7 @@ void CPathList::RemovePathsTo(robPOINT RemovePoint)
                 CurrentNode = PreviousNode;
             }
 
+            PreviousNode = CurrentNode;
             CurrentNode = CurrentNode->m_Next;
         }
     }
