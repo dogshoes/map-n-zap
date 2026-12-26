@@ -95,7 +95,7 @@ void CFinishLine::Draw(CRect ProbGridBmpUpdateRect, CDC* pDC, CProbabilityGrid* 
         CPoint SurfaceOffset = ProbGridBmpUpdateRect.TopLeft();
         int OldBkMode = pDC->SetBkMode(TRANSPARENT);
         COLORREF OldTextColor = pDC->SetTextColor(COLORREF(0xFF));
-        CSize CaptionSize = pDC->GetTextExtent(GetCaption());
+        CSize CaptionSize = pDC->GetTextExtent("000.0"); // room for the longest time, so a redraw covers it as it grows
         CaptionSize.cy += cTextGap;
         robPOINT CaptionDimensions;
         CaptionDimensions.x = ProbGrid->ClientSizeToRobotSize(CaptionSize.cx);
@@ -320,8 +320,13 @@ void CFinishLine::UpdateTime()
         FinishMilliseconds = FinishMilliseconds - m_StartMilliseconds;
     }
 
+    CString OldCaption = GetCaption();
     SetCaption(TimeDiff.GetMinutes(), TimeDiff.GetSeconds() + FinishMilliseconds / 1000.0f);
-    //	Redraw();
+
+    if (GetCaption() != OldCaption)
+    {
+        Redraw(false);
+    }
 }
 
 void CFinishLine::SetBounds(robRECT Bounds)
