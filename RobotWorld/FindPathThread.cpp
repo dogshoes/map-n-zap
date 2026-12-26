@@ -301,6 +301,32 @@ const int cMaxGoals = 100;
 // start->goal path, in order to find checkpoints.
 const int MaxDistanceFromPath = 60;
 
+/*Frees a planned path that isn't needed, unless the path cache owns it.*/
+static void DiscardPath(Path*& path)
+{
+    if (!cUseCache)
+    {
+        delete path;
+    }
+
+    path = NULL;
+}
+
+/*Empties the list of goals, freeing its paths.*/
+static void ClearGoalList(goalSet* goalList)
+{
+    for (int i = 0; (i < cMaxGoals) && (goalList[i].thePath != NULL); i++)
+    {
+        if (!goalList[i].Cached)
+        {
+            delete goalList[i].thePath;
+        }
+
+        goalList[i].thePath = NULL;
+        goalList[i].calZone = NULL;
+    }
+}
+
 
 UINT CFindPathThread::ThreadFunction(LPVOID pParam)
 /*******************************************************************************
@@ -475,7 +501,8 @@ UINT CFindPathThread::ThreadFunction(LPVOID pParam)
                             /*10/24/99 S.R. If, on first pass, FindCheckinPoint can't find anything then use PathToDestination*/
                             goalList[cntr].thePath = PathToDestination;
                             goalList[cntr].calZone = NULL;
-                            goalList[cntr].Cached = true;
+                            goalList[cntr].Cached = cUseCache;
+                            PathToDestination = NULL;
                             ShowPath(goalList[cntr].thePath, 2);
                             cntr++;
                             break;
@@ -491,7 +518,8 @@ UINT CFindPathThread::ThreadFunction(LPVOID pParam)
                             // so save that.
                             goalList[cntr].thePath = PathToDestination;
                             goalList[cntr].calZone = NULL;
-                            goalList[cntr].Cached = true;
+                            goalList[cntr].Cached = cUseCache;
+                            PathToDestination = NULL;
                             cntr++;
 
                             ShowPath(goalList[cntr].thePath, 2);
@@ -506,8 +534,11 @@ UINT CFindPathThread::ThreadFunction(LPVOID pParam)
                         }
                         else // Found a checkpoint.
                         {
-                            //							delete PathToDestination;
-                            //							PathToDestination = NULL;
+                            // The backup is still needed, in case a later search fails.
+                            if (PathToDestination != PathToDestinationBackup)
+                            {
+                                DiscardPath(PathToDestination);
+                            }
 
                             // mark the checkin point as visited.
                             allGoals[resultGoal].goalVisited = 1;
@@ -540,25 +571,17 @@ UINT CFindPathThread::ThreadFunction(LPVOID pParam)
                                 // First, we have to go through and delete
                                 // goalList of any previous paths that may
                                 // have been found.
-                                for (int k = 0; k < cntr; k++)
-                                {
-                                    //									if (goalList[k].thePath)
-                                    //									{
-                                    //										delete goalList[k].thePath;
-                                    //									}
-                                    goalList[k].thePath = NULL;
-                                    goalList[k].calZone = NULL;
-                                }
+                                ClearGoalList(goalList);
 
                                 //								goalList[0].thePath = new Path(*PathToDestinationBackup);
                                 goalList[0].thePath = PathToDestinationBackup;
-                                goalList[0].Cached = true;
+                                goalList[0].Cached = cUseCache;
                                 break;
                             }
 
                             goalList[cntr].thePath = dummy;
                             goalList[cntr].calZone = allGoals[resultGoal].theGoal;
-                            goalList[cntr].Cached = true;
+                            goalList[cntr].Cached = cUseCache;
                             cntr++;
 
                             // Find the start of the new path, which is the entry point
@@ -588,19 +611,11 @@ UINT CFindPathThread::ThreadFunction(LPVOID pParam)
                                 // First, we have to go through and delete
                                 // goalList of any previous paths that may
                                 // have been found.
-                                for (int k = 0; k < cntr; k++)
-                                {
-                                    //									if (goalList[k].thePath)
-                                    //									{
-                                    //										delete goalList[k].thePath;
-                                    //									}
-                                    goalList[k].thePath = NULL;
-                                    goalList[k].calZone = NULL;
-                                }
+                                ClearGoalList(goalList);
 
                                 //								goalList[0].thePath = new Path(*PathToDestinationBackup);
                                 goalList[0].thePath = PathToDestinationBackup;
-                                goalList[0].Cached = true;
+                                goalList[0].Cached = cUseCache;
                                 break;
                             }
 
@@ -618,6 +633,17 @@ UINT CFindPathThread::ThreadFunction(LPVOID pParam)
 
                         ASSERT(cntr < cMaxGoals);
                     }	//End of while loop finding all the paths to the goals
+
+                    // Free the paths which didn't end up in the goal list.
+                    if (PathToDestination != PathToDestinationBackup)
+                    {
+                        DiscardPath(PathToDestination);
+                    }
+
+                    if (goalList[0].thePath != PathToDestinationBackup)
+                    {
+                        DiscardPath(PathToDestinationBackup);
+                    }
 
                     if (!bStopFindPath)
                     {
@@ -654,14 +680,7 @@ UINT CFindPathThread::ThreadFunction(LPVOID pParam)
 
             if (bStopFindPath)
             {
-                //				delete PathToDestinationBackup;
-                //				PathToDestinationBackup = NULL;
-                for (int i = 0; (goalList[i].thePath != NULL) && (i < cMaxGoals); i++)
-                {
-                    //					delete (goalList[i].thePath);
-                    goalList[i].thePath = NULL;
-                }
-
+                ClearGoalList(goalList);
                 GoodPath = false;
             }
             else
