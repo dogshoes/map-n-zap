@@ -161,11 +161,10 @@ void CRepeat::ConfigureFromFile(CString numBack, CString numRepeats)
 
 CString CRepeat::ToString()
 {
-    CString repeats, steps, units;
-    m_NumRepeats.GetWindowText(repeats);
+    CString steps, units;
     m_NumSteps.GetWindowText(steps);
     m_Steps.GetWindowText(units);
-    return "Repeat last " + steps + " " + units + " " + repeats + " more times ";
+    return "Repeat last " + steps + " " + units + " " + m_OrigionalNumRepeats + " more times ";
 }
 
 CString CRepeat::ToFile()
@@ -398,8 +397,7 @@ void CRepeat::OnChangeNumRepeats()
 
 void CRepeat::OnKillfocusNumRepeats()
 {
-    m_NumRepeats.GetWindowText(m_OrigionalNumRepeats);
-
+    // The box shows the repeats left while a program is playing, so it can't be read here.
     if (m_OrigionalNumRepeats == "")
     {
         m_OrigionalNumRepeats = "1";
