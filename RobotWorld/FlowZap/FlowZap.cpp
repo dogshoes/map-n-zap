@@ -5295,6 +5295,18 @@ void CFlowZap::ChangeMadeInFile()
 
 
 
+CString CFlowZap::GetStepsText()
+{
+    CString Text;
+
+    for (int i = 0; i < GetInstructionsSize(); i ++)
+    {
+        Text += GetInstructionAtIndex(i)->ToString() + "\n";
+    }
+
+    return Text;
+}
+
 void CFlowZap::UpdateMovableStatusOfInstructions()
 {
     CInstruction* in = NULL;

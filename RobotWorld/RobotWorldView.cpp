@@ -4122,6 +4122,8 @@ void CRobotWorldView::OnObjectCaptionChanged(CString OldCaption, CString NewCapt
 
     if (m_DlgFlowZap != NULL)
     {
+        CString OldSteps = m_DlgFlowZap->GetStepsText();
+
         switch (ObjectType)
         {
         case goPosition:
@@ -4145,6 +4147,11 @@ void CRobotWorldView::OnObjectCaptionChanged(CString OldCaption, CString NewCapt
             ASSERT(false);
             break;
         }
+
+        if (m_DlgFlowZap->GetStepsText() != OldSteps)
+        {
+            m_DlgFlowZap->ChangeMadeInFile();
+        }
     }
 }
 
@@ -4154,6 +4161,8 @@ void CRobotWorldView::OnObjectErased(CString Caption, TRWGraphicObjectType Objec
 
     if (m_DlgFlowZap != NULL)
     {
+        CString OldSteps = m_DlgFlowZap->GetStepsText();
+
         switch (ObjectType)
         {
         case goPosition:
@@ -4176,6 +4185,11 @@ void CRobotWorldView::OnObjectErased(CString Caption, TRWGraphicObjectType Objec
             //			fprintf(stderr, "OnObjectErased Error!!!! Unhandled ObjectType\n");
             ASSERT(false);
             break;
+        }
+
+        if (m_DlgFlowZap->GetStepsText() != OldSteps)
+        {
+            m_DlgFlowZap->ChangeMadeInFile();
         }
     }
 }
