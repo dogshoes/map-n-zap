@@ -548,27 +548,11 @@ void CRRRSrvDoc::SetPort(LPCTSTR NewPort)
 
     if (theApp->m_sPortName != NewPort)
     {
-        // delete the old interface and make a new with with this port
-        HWND m_hWnd = rcom->GetMainWnd();
-        
-        // remove the old interface
-        delete theApp->m_oRRRCom;
-        
         // save the new port
         theApp->m_sPortName = NewPort;
-        
-        // create the interface
-        theApp->m_oRRRCom = new RRRSrvCom(m_hWnd, theApp->m_MyAddress,
-                                          theApp->m_sPortName, theApp->m_BaudRate,
-                                          theApp->m_EnableDTR, theApp->m_DTROnDelay,
-                                          theApp->m_DTROffDelay, theApp->m_Encoding, theApp->m_FullDuplex,
-                                          theApp->m_InvertDTR);
-        
-        // place the interface pointer in rcom
-        rcom = theApp->m_oRRRCom;
-        
-        // provide new interface pointer to RobotCom
-        RobotCom.ResetInterface(rcom);
+
+        // move the interface to this port, keeping all of its clients
+        rcom->SetPort(NewPort);
 
         // save the parameters
         theApp->SaveParameters();

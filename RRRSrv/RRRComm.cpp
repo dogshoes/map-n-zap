@@ -184,6 +184,19 @@ RRRCom::RRRCom(HWND hMainWnd, short address, LPCTSTR portname, long BaudRate, BO
     m_hTimerCmd = CreateEvent(NULL, FALSE, FALSE, NULL);
     m_hMsgTimerCmd = CreateEvent(NULL, FALSE, FALSE, NULL);
 
+    StartCommunications();
+}
+
+RRRCom::~RRRCom()
+{
+    // kill the communications thread
+    ShutdownCommunications();
+}
+
+void RRRCom::StartCommunications()
+{
+    ResetEvent(m_hExitThread);
+
     //
     // Start the serial interface thread
     //
@@ -194,12 +207,6 @@ RRRCom::RRRCom(HWND hMainWnd, short address, LPCTSTR portname, long BaudRate, BO
     // Start the message timer thread
     //
     m_tMsgThread = StartThread(MsgTimerInt, this);
-}
-
-RRRCom::~RRRCom()
-{
-    // kill the communications thread
-    ShutdownCommunications();
 }
 
 void RRRCom::ShutdownCommunications()
@@ -214,7 +221,10 @@ void RRRCom::ShutdownCommunications()
 
 void RRRCom::SetPort(LPCTSTR portname)
 {
+    // the serial thread uses the port name, and opens the port as it starts
+    ShutdownCommunications();
     m_sPort = portname;
+    StartCommunications();
 }
 
 ///////////////////////////////////////////////////////////////////////////////

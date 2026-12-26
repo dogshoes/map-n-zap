@@ -58,11 +58,6 @@ CRobotComm::~CRobotComm()
 {
 }
 
-void CRobotComm::ResetInterface(RRRSrvCom *newrcom)
-{
-    rcom = newrcom;
-}
-
 void CRobotComm::SendPositionDestination(short RobotAddress, robPOINT Destination)
 {
     RRRMsg OutputString(RobotAddress, '\000', 9);

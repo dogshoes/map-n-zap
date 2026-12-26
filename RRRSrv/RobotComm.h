@@ -52,12 +52,6 @@ class CRobotComm : public CObject
         ~CRobotComm();
 
         /// <summary>
-        /// Reset and provide a new communication implementation to talk to the robot over.  Used when changing the COM port the radio pod is connected to.
-        /// </summary>
-        /// <param name="newrcom">The new communication implementation.</param>
-        void ResetInterface(RRRSrvCom *newrcom);
-
-        /// <summary>
         /// This function sends a connect-the-dots path segment to the robot.
         /// </summary>
         /// <remarks>
