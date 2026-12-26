@@ -5391,6 +5391,12 @@ void CFlowZap::OnPlayStart()
 
 #ifdef ROBOT_WORLD_PROJECT
 
+    // A stopped program may still be running further up the stack.  This one would clear the robot it's using.
+    if (GetActiveRobot() != NULL)
+    {
+        return;
+    }
+
     if (m_RobotWorldView->GetActiveRobot() == NULL)
     {
         return;

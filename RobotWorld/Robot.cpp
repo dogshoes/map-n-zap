@@ -174,8 +174,8 @@ CGoalSet* CRobot::FindPathNow(robPOINT Start, robPOINT End, int Iterations, int 
 
     while (!m_FoundPathNow)
     {
+        // This waits for a message.  WaitMessage() would sleep through any it has left in the queue.
         DoWindowMessages();
-        WaitMessage();
     }
 
     m_FoundPathNow--;
