@@ -110,6 +110,33 @@ UINT MsgTimerInt(LPVOID pParam)
 }
 
 /////////////////////////////////////////////////////////////////////////////
+// Start a thread whose object remains valid until WaitForThread deletes it
+static CWinThread *StartThread(AFX_THREADPROC ThreadProc, RRRCom *rcom)
+{
+    CWinThread *Thread = AfxBeginThread(ThreadProc, rcom, THREAD_PRIORITY_NORMAL, 0, CREATE_SUSPENDED);
+
+    if (Thread)
+    {
+        Thread->m_bAutoDelete = FALSE;
+        Thread->ResumeThread();
+    }
+
+    return Thread;
+}
+
+/////////////////////////////////////////////////////////////////////////////
+// Wait for a thread to exit, and delete its object
+static void WaitForThread(CWinThread *&Thread)
+{
+    if (Thread)
+    {
+        WaitForSingleObject(Thread->m_hThread, INFINITE);
+        delete Thread;
+        Thread = NULL;
+    }
+}
+
+/////////////////////////////////////////////////////////////////////////////
 // RRRCom construction/destruction
 
 RRRCom::RRRCom(HWND hMainWnd, short address, LPCTSTR portname, long BaudRate, BOOL EnableDTR, long DTROnDelay, long DTROffDelay, short Encoding, BOOL FullDuplex, BOOL InvertDTR) :
@@ -150,9 +177,6 @@ RRRCom::RRRCom(HWND hMainWnd, short address, LPCTSTR portname, long BaudRate, BO
     // the serial interface thread.
     //
     m_hExitThread = CreateEvent(NULL, TRUE, FALSE, NULL);
-    m_hThreadDead = CreateEvent(NULL, FALSE, FALSE, NULL);
-    m_hTThreadDead = CreateEvent(NULL, FALSE, FALSE, NULL);
-    m_hMsgThreadDead = CreateEvent(NULL, FALSE, FALSE, NULL);
     m_hSendMsg = CreateEvent(NULL, FALSE, FALSE, NULL);
     m_hSimRcvMsg = CreateEvent(NULL, FALSE, FALSE, NULL);
     m_hSimCommOpen = CreateEvent(NULL, FALSE, FALSE, NULL);
@@ -163,13 +187,13 @@ RRRCom::RRRCom(HWND hMainWnd, short address, LPCTSTR portname, long BaudRate, BO
     //
     // Start the serial interface thread
     //
-    m_tSThread = AfxBeginThread(SerialInt, this);
+    m_tSThread = StartThread(SerialInt, this);
     // Start the timer thread
     //
-    m_tTThread = AfxBeginThread(TimerInt, this);
+    m_tTThread = StartThread(TimerInt, this);
     // Start the message timer thread
     //
-    m_tMsgThread = AfxBeginThread(MsgTimerInt, this);
+    m_tMsgThread = StartThread(MsgTimerInt, this);
 }
 
 RRRCom::~RRRCom()
@@ -180,73 +204,12 @@ RRRCom::~RRRCom()
 
 void RRRCom::ShutdownCommunications()
 {
-    //
-    // Kill the serial interface thread...
-    //
-    if (m_tSThread)                     // is the thread object valid?
-    {
-        DWORD ExitCode;                  // is the thread still running?
+    // tell the threads to exit
+    SetEvent(m_hExitThread);
 
-        if (GetExitCodeThread(m_tSThread->m_hThread, &ExitCode))
-        {
-            if (ExitCode == STILL_ACTIVE)
-            {
-                // tell thread to exit
-                SetEvent(m_hExitThread);
-                // wait for the thread to exit
-                WaitForSingleObject(m_hThreadDead, 5000);
-                Sleep(50);                    // sleep a little longer JIC
-            }
-        }
-
-        m_tSThread = NULL;
-    }
-
-    //
-    // Kill the timer thread...
-    //
-    if (m_tTThread)                     // is the thread object valid?
-    {
-        DWORD ExitCode;                  // is the thread still running?
-
-        if (GetExitCodeThread(m_tTThread->m_hThread, &ExitCode))
-        {
-            if (ExitCode == STILL_ACTIVE)
-            {
-                // tell thread to exit
-                SetEvent(m_hExitThread);
-                // wait for the thread to exit
-                WaitForSingleObject(m_hTThreadDead, 5000);
-                Sleep(50);                    // sleep a little longer JIC
-            }
-        }
-
-        // mark thread as dead
-        m_tTThread = NULL;
-    }
-
-    //
-    // Kill the message timer thread...
-    //
-    if (m_tMsgThread)                     // is the thread object valid?
-    {
-        DWORD ExitCode;                  // is the thread still running?
-
-        if (GetExitCodeThread(m_tMsgThread->m_hThread, &ExitCode))
-        {
-            if (ExitCode == STILL_ACTIVE)
-            {
-                // tell thread to exit
-                SetEvent(m_hExitThread);
-                // wait for the thread to exit
-                WaitForSingleObject(m_hMsgThreadDead, 5000);
-                Sleep(50);                    // sleep a little longer JIC
-            }
-        }
-
-        // mark thread as dead
-        m_tMsgThread = NULL;
-    }
+    WaitForThread(m_tSThread);
+    WaitForThread(m_tTThread);
+    WaitForThread(m_tMsgThread);
 }
 
 void RRRCom::SetPort(LPCTSTR portname)
@@ -1286,7 +1249,8 @@ UINT RRRCom::SerialThread()
                     msg.dwData = 0;
                     msg.cbData = Msg.GetLength();
                     msg.lpData = (void *)Msg.GetBuffer(1);
-                    ::SendMessage(m_hSimWhnd, WM_COPYDATA, (WPARAM)m_hLocalWhnd, (LPARAM)&msg);
+                    // don't wait forever, the main thread may be waiting for this one to exit
+                    ::SendMessageTimeout(m_hSimWhnd, WM_COPYDATA, (WPARAM)m_hLocalWhnd, (LPARAM)&msg, SMTO_NORMAL, 5000, NULL);
                 }
             }
             break;                     // end send message event
@@ -1377,7 +1341,6 @@ UINT RRRCom::SerialThread()
     CloseHandle(osReader.hEvent);
     CloseHandle(osStatus.hEvent);
 
-    SetEvent(m_hThreadDead);            // set the thread dead event
     return ExitStatus;
 }
 
@@ -1449,7 +1412,6 @@ UINT RRRCom::TimerThread()
     }
     while (!ForceExit);
 
-    SetEvent(m_hTThreadDead);            // set the thread dead event
     return 0;
 }
 
@@ -1503,6 +1465,5 @@ UINT RRRCom::MsgTimerThread()
     }
     while (!ForceExit);
 
-    SetEvent(m_hMsgThreadDead);            // set the thread dead event
     return 0;
 }
