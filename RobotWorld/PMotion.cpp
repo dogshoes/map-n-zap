@@ -638,7 +638,7 @@ void CPMotion::Spinn(short Velocity, short Duration, bool Direction)
         limit = 0.1;
     }
 
-    else if (Velocity  = 200)
+    else if (Velocity  == 200)
     {
         Correction = pi / 3;
         limit = 0.3;
