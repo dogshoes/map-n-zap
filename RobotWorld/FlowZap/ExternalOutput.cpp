@@ -67,6 +67,7 @@ BEGIN_MESSAGE_MAP(CExternalOutput, CInstruction)
     ON_WM_LBUTTONUP()
     ON_WM_LBUTTONDOWN()
     ON_WM_PAINT()
+    ON_CBN_SELCHANGE(IDC_COM_EXTERNAL_OUTPUT, OnSelchangeExternalOutput)
     //}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
@@ -226,6 +227,12 @@ BOOL CExternalOutput::OnInitDialog()
 
     return TRUE;  // return TRUE unless you set the focus to a control
     // EXCEPTION: OCX Property Pages should return FALSE
+}
+
+void CExternalOutput::OnSelchangeExternalOutput()
+{
+    CFlowZap *fc = (CFlowZap*)m_fc;
+    fc->ChangeMadeInFile();
 }
 
 void CExternalOutput::SetOutputOn(bool On)
