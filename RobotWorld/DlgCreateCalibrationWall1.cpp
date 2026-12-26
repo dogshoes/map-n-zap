@@ -383,7 +383,16 @@ void CDlgCreateCalibrationWall1::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* 
 
     case SB_PAGELEFT:
         nPos = m_scrCornerSize.GetScrollPos();
-        nPos -= cPageInc;
+
+        if (nPos <= cPageInc)
+        {
+            nPos = 0;
+        }
+        else
+        {
+            nPos -= cPageInc;
+        }
+
         m_scrCornerSize.GetScrollRange(&Min, &Max);
 
         if (nPos < (UINT)Min)
