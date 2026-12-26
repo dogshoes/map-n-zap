@@ -1448,7 +1448,7 @@ void CMainFrame::OnFzcSelchangeComFlowzapFile()
         if (!GetRobotWorldView()->SetFlowZapFile(FilePath))
         {
             //If can't open new file, keep old file selected
-            m_comFileList->SelectString(0, m_OldFzcFile);
+            OnFzcChangeFileOpen(m_OldFzcFile);
         }
         else
         {

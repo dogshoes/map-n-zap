@@ -2284,6 +2284,16 @@ void CFlowZap::OnFileClose()
 
 int CFlowZap::CloseFile()
 {
+#ifdef ROBOT_WORLD_PROJECT
+
+    // A running program is still using its steps.  The active robot stays set until it has really finished, even after a stop.
+    if (m_Playing || (GetActiveRobot() != NULL))
+    {
+        m_RobotWorldView->GetActiveRobot()->DisplayErrorText("Stop the program before closing it.");
+        return IDCANCEL;
+    }
+
+#endif
 
     int reply = IDNO; // set to default
 
@@ -2521,7 +2531,7 @@ void CFlowZap::OnFileExit()
 
 bool CFlowZap::CloseFlowZap()
 {
-    if (m_FileIsOpen)
+    if (m_FileIsOpen || m_Playing)
     {
         int reply = CloseFile(); // contains OnFileManipulation(CMD_FILECLOSE, 0, " ");  // " " is new filename
 
@@ -2553,13 +2563,6 @@ bool CFlowZap::CloseFlowZap()
     //	m_ChangeMadeInFile = FALSE;
 
     ShowWindow(SW_HIDE);
-
-    if (m_Playing)
-    {
-        m_OrigionalPointerLocation = GetInstructionAtIndex(0);
-        m_Cue->SetCueToInstruction(m_OrigionalPointerLocation);
-        OnPlayStop();
-    }
 
     return true;
 }
