@@ -1056,6 +1056,7 @@ UINT RRRCom::SerialThread()
                 if (LastError != ERROR_IO_PENDING)	  // read not delayed?
                 {
                     printf("Bogus error: value=%x", LastError);
+                    osReader.Internal = 0;     // the request isn't pending
                 }
 
                 fWaitingOnRead = TRUE;
@@ -1089,6 +1090,7 @@ UINT RRRCom::SerialThread()
                 if (LastError != ERROR_IO_PENDING)	  // Wait not delayed?
                 {
                     //               ErrorReporter("WaitCommEvent");
+                    osStatus.Internal = 0;     // the request isn't pending
                 }
                 else
                 {
@@ -1322,6 +1324,12 @@ UINT RRRCom::SerialThread()
                     m_hComm = 0;
                     fWaitingOnRead = TRUE;           // don't allow post of read request
                     fWaitingOnStat = TRUE;           // don't allow post of status event
+                }
+                else
+                {
+                    // post new requests, unless the old ones have yet to finish
+                    fWaitingOnRead = !HasOverlappedIoCompleted(&osReader);
+                    fWaitingOnStat = !HasOverlappedIoCompleted(&osStatus);
                 }
             }
             break;                     // end reset communications interface
