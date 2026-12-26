@@ -51,6 +51,8 @@ IMPLEMENT_SERIAL(CExecutableRWGraphicObject, CRWGraphicObject, VERSIONABLE_SCHEM
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
+int CExecutableRWGraphicObject::m_ExecutingCount = 0;
+
 CExecutableRWGraphicObject::CExecutableRWGraphicObject() : CRWGraphicObject()
 {
     m_ParentView = NULL;
@@ -73,6 +75,7 @@ bool CExecutableRWGraphicObject::InsideExecuteZone(robPOINT point, float WorldPo
 
 TTaskResult CExecutableRWGraphicObject::Execute(CRobot* Robot, short Speed)
 {
+    CExecuting Executing;
     Robot->SetStatusBarText("");
     TRobotInfo RobotInfo = Robot->GetRobotInfo();
     Robot->SetState(stExecuting);

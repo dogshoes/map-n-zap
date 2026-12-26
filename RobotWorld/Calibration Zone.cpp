@@ -917,6 +917,7 @@ void CCalibrationZone::EditProperties()
 
 TTaskResult CCalibrationZone::Execute(CRobot* Robot, short Speed)
 {
+    CExecuting Executing;
     const double cRunwayWidth = 40.0;
     TRobotInfo RobotInfo = Robot->GetRobotInfo();
     //	bool OldEStopVisible = Robot->GetEStopVisible();

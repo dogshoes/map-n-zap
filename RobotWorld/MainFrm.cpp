@@ -2050,7 +2050,7 @@ void CMainFrame::OnEditDelete()
 
 void CMainFrame::OnUpdateEditDelete(CCmdUI* pCmdUI)
 {
-    BOOL bEnable = GetRobotWorldView()->GetSelectedGraphicObject() != NULL;
+    BOOL bEnable = (GetRobotWorldView()->GetSelectedGraphicObject() != NULL) && GetRobotWorldView()->CanDeleteGraphicObjects();
     pCmdUI->Enable(bEnable);
 }
 
