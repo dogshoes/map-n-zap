@@ -92,6 +92,7 @@ class CExternalOutput : public CInstruction
         afx_msg void OnLButtonUp(UINT nFlags, CPoint point);
         afx_msg void OnLButtonDown(UINT nFlags, CPoint point);
         afx_msg void OnPaint();
+        afx_msg void OnSelchangeExternalOutput();
         virtual BOOL OnInitDialog();
         //}}AFX_MSG
         DECLARE_MESSAGE_MAP()
