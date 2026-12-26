@@ -2741,6 +2741,18 @@ CInstruction* CFlowZap::RemoveInstruction(CInstruction *in)
         return NULL;
     }
 
+#ifdef ROBOT_WORLD_PROJECT
+
+    // A running program is still using its steps.  The active robot stays set until it has really finished, even after a stop.
+    if (m_Playing || (GetActiveRobot() != NULL))
+    {
+        m_RobotWorldView->GetActiveRobot()->DisplayErrorText("Stop the program before deleting a step.");
+        DeselectInstruction();
+        return NULL;
+    }
+
+#endif
+
     CString SoundPath = GetApplicationPath();
     SoundPath += "/sounds/removeInstruction.wav";
 
