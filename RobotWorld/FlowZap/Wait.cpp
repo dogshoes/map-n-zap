@@ -99,6 +99,7 @@ BEGIN_MESSAGE_MAP(CWait, CDialog)
     ON_EN_UPDATE(IDC_WAIT_HOUR, OnUpdateWaitHour)
     ON_CBN_SELCHANGE(IDC_WAIT_INPUT, OnSelchangeWaitInput)
     ON_EN_CHANGE(IDC_INPUT_TRIGGER, OnChangeInputTrigger)
+    ON_EN_KILLFOCUS(IDC_INPUT_TRIGGER, OnKillfocusInputTrigger)
     //}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
@@ -933,7 +934,12 @@ void CWait::OnChangeInputTrigger()
     // function and call CRichEditCtrl().SetEventMask()
     // with the ENM_CHANGE flag ORed into the mask.
 
-    UpdateData(TRUE);
     CFlowZap *fc = (CFlowZap*)m_fc;
     fc->ChangeMadeInFile();
+}
+
+void CWait::OnKillfocusInputTrigger()
+{
+    // Check the value once it has been typed.
+    UpdateData(TRUE);
 }

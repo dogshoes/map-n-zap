@@ -91,6 +91,7 @@ BEGIN_MESSAGE_MAP(CBranch, CDialog)
     ON_CBN_SELCHANGE(IDC_TIME_LENGTH, OnSelchangeTimeLength)
     ON_CBN_SELCHANGE(IDC_WAIT_FOR_INPUT, OnSelchangeWaitForInput)
     ON_EN_CHANGE(IDC_WAIT_TRIGGER_LEVEL, OnChangeWaitTriggerLevel)
+    ON_EN_KILLFOCUS(IDC_WAIT_TRIGGER_LEVEL, OnKillfocusWaitTriggerLevel)
     //}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
@@ -682,6 +683,8 @@ TTaskResult CBranch::Execute(CRobot * Robot, CExecutableRWGraphicObjectList * Ex
 
 TBranchCondition CBranch::GetBranchCondition(void)
 {
+    // The trigger level may still be being edited.
+    UpdateData(TRUE);
     CString Condition;
     TBranchCondition BranchCondition = bcNone;
     m_Condition.GetWindowText(Condition);
@@ -779,5 +782,10 @@ void CBranch::OnChangeWaitTriggerLevel()
 
     CFlowZap *fc = (CFlowZap*)m_fc;
     fc->ChangeMadeInFile();
+}
+
+void CBranch::OnKillfocusWaitTriggerLevel()
+{
+    // Check the value once it has been typed.
     UpdateData(TRUE);
 }

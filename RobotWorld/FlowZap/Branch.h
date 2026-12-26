@@ -103,6 +103,7 @@ class CBranch : public CInstruction
         afx_msg void OnSelchangeTimeLength();
         afx_msg void OnSelchangeWaitForInput();
         afx_msg void OnChangeWaitTriggerLevel();
+        afx_msg void OnKillfocusWaitTriggerLevel();
         //}}AFX_MSG
         DECLARE_MESSAGE_MAP()
 };
