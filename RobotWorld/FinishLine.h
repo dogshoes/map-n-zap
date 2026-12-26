@@ -62,6 +62,10 @@ class CFinishLine : public CExecutableRWGraphicObject
             return 165;
         };
         void UpdateTime(void);
+        bool GetShowCaption(void)
+        {
+            return true; // the time is drawn even when labels are off
+        };
         void OnErase(void);
         bool GetRunning(void);
         void SetFinishTime(void);
