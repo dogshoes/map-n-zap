@@ -322,7 +322,7 @@ void CPMotion::TurnLeft(short Velocity)
 
     m_Robot->SetHeadingDestination(NewHeading, Velocity, 2);
 
-    while (fabs(FoundHeading - NewHeading) > 0.1)
+    while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.1)
     {
         m_Robot->DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
@@ -351,7 +351,7 @@ void CPMotion::TurnRight(short Velocity)
 
     m_Robot->SetHeadingDestination(NewHeading, Velocity, 2);
 
-    while (fabs(FoundHeading - NewHeading) > 0.1)
+    while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.1)
     {
         m_Robot->DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
@@ -375,7 +375,7 @@ void CPMotion::TurnAround(short Velocity)
 
     m_Robot->SetHeadingDestination(NewHeading, Velocity, 2);
 
-    while (fabs(FoundHeading - NewHeading) > 0.2)			//was 0.1
+    while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.2)			//was 0.1
     {
         m_Robot->DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
@@ -404,7 +404,7 @@ void CPMotion::TinyTweek(short Velocity, bool Direction)
     m_Robot->SetHeadingDestination(NewHeading, Velocity, 0);
 
 
-    while (fabs(FoundHeading - NewHeading) > 0.1)
+    while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.1)
     {
         m_Robot->DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
@@ -421,7 +421,7 @@ void CPMotion::TweekLeft(short Velocity)
 
     m_Robot->SetHeadingDestination(NewHeading, Velocity, 0);
 
-    while (fabs(FoundHeading - NewHeading) > 0.1)
+    while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.1)
     {
         m_Robot->DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
@@ -438,7 +438,7 @@ void CPMotion::TweekRight(short Velocity)
 
     m_Robot->SetHeadingDestination(NewHeading, Velocity, 1);
 
-    while (fabs(FoundHeading - NewHeading) > 0.1)
+    while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.1)
     {
         m_Robot->DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
@@ -460,7 +460,7 @@ void CPMotion::TurnToAngle(short Velocity, double RefAngle, double SetHeading)
 
     m_Robot->SetHeadingDestination(NewHeading, Velocity, 2);
 
-    while (fabs(FoundHeading - NewHeading) > 0.1)
+    while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.1)
     {
         m_Robot->DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
@@ -484,7 +484,7 @@ void CPMotion::SlowTurns(short Side, double Angle, short Velocity)
 
     m_Robot->SetHeadingDestination(NewHeading, Velocity, Side);
 
-    while (fabs(FoundHeading - NewHeading) > 0.2)		//was 0.1
+    while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.2)		//was 0.1
     {
         m_Robot->DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
@@ -535,7 +535,7 @@ void CPMotion::OneWheelSpinn(short Velocity, short Wheel, short Duration, bool D
     SWait(Duration);
     FoundHeading = m_Robot->GetHeading();
 
-    while (fabs(FoundHeading - NewHeading) > 0.25)			//was 0.2
+    while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.25)			//was 0.2
     {
         m_Robot->DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
@@ -589,7 +589,7 @@ void CPMotion::TwoWheelSpinn(short RVelocity, short LVelocity, double TurnAngle,
 
     //m_Robot->FollowInstructions(true, false);			//do not stop here
 
-    while ((fabs(FoundHeading - NewHeading)) > 0.2)		//0.1
+    while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.2)		//0.1
     {
         m_Robot->DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
@@ -614,7 +614,7 @@ void CPMotion::Spinn360()
     SWait(4);
     FoundHeading = m_Robot->GetHeading();
 
-    while (fabs(FoundHeading - NewHeading) > 0.2)
+    while (AbsAngularSeparation(FoundHeading, NewHeading) > 0.2)
     {
         m_Robot->DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
@@ -664,7 +664,7 @@ void CPMotion::Spinn(short Velocity, short Duration, bool Direction)
     SWait(Duration);
     FoundHeading = m_Robot->GetHeading();
 
-    while (fabs(FoundHeading - NewHeading) > limit)
+    while (AbsAngularSeparation(FoundHeading, NewHeading) > limit)
     {
         m_Robot->DoWindowMessages();
         FoundHeading = m_Robot->GetHeading();
