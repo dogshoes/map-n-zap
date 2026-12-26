@@ -4695,10 +4695,21 @@ void CProbabilityGrid::ProbGridToFile()
     fclose(ProbGridFile);
 }
 
+static bool InsideGrid(int x, int y)
+{
+    return (x >= 0) && (x < cWorldGridXSize) && (y >= 0) && (y < cWorldGridYSize);
+}
+
 int CProbabilityGrid::GetGridValue(robPOINT RobotCoord)
 {
     int x = RobotToBitmapX(RobotCoord.x);
     int y = RobotToBitmapY(RobotCoord.y);
+
+    if (!InsideGrid(x, y))
+    {
+        return cWorldGridInitialValue;
+    }
+
     return ((*m_RobotWorld)[x][cWorldGridYSize - 1 - y]);
 }
 
@@ -4762,12 +4773,15 @@ void CProbabilityGrid::SetGridValue(robPOINT RobotCoord, int ProbValue, int Widt
     {
         for (int j = 0; j < Width; j++)
         {
-            OldGridValue = (*m_RobotWorld)[x][cWorldGridYSize - 1 - y];
-
-            if (((OldGridValue >= cMinProb) && (OldGridValue <= cMaxProb)) || ReplaceReservedValues)
+            if (InsideGrid(x, y))
             {
-                SetBitmapValues(y, x, ProbabilityToColor(ProbValue));
-                (*m_RobotWorld)[x][cWorldGridYSize - 1 - y] = ProbValue;
+                OldGridValue = (*m_RobotWorld)[x][cWorldGridYSize - 1 - y];
+
+                if (((OldGridValue >= cMinProb) && (OldGridValue <= cMaxProb)) || ReplaceReservedValues)
+                {
+                    SetBitmapValues(y, x, ProbabilityToColor(ProbValue));
+                    (*m_RobotWorld)[x][cWorldGridYSize - 1 - y] = ProbValue;
+                }
             }
 
             y++;
@@ -4872,12 +4886,15 @@ void CProbabilityGrid::SetGridValue(robPOINT StartRobotCoord, robPOINT EndRobotC
             {
                 for (int j = 0; j < Width; j++)
                 {
-                    OldGridValue = (*m_RobotWorld)[x2][cWorldGridYSize - 1 - (int)y2];
-
-                    if (((OldGridValue >= cMinProb) && (OldGridValue <= cMaxProb)) || ReplaceReservedValues)
+                    if (InsideGrid(x2, y2))
                     {
-                        SetBitmapValues(y2, x2, ProbabilityToColor(ProbValue));
-                        (*m_RobotWorld)[x2][cWorldGridYSize - 1 - (int)y2] = ProbValue;
+                        OldGridValue = (*m_RobotWorld)[x2][cWorldGridYSize - 1 - (int)y2];
+
+                        if (((OldGridValue >= cMinProb) && (OldGridValue <= cMaxProb)) || ReplaceReservedValues)
+                        {
+                            SetBitmapValues(y2, x2, ProbabilityToColor(ProbValue));
+                            (*m_RobotWorld)[x2][cWorldGridYSize - 1 - (int)y2] = ProbValue;
+                        }
                     }
 
                     y2++;
@@ -4912,12 +4929,15 @@ void CProbabilityGrid::SetGridValue(robPOINT StartRobotCoord, robPOINT EndRobotC
             {
                 for (int j = 0; j < Width; j++)
                 {
-                    OldGridValue = (*m_RobotWorld)[x2][cWorldGridYSize - 1 - (int)y2];
-
-                    if (((OldGridValue >= cMinProb) && (OldGridValue <= cMaxProb)) || ReplaceReservedValues)
+                    if (InsideGrid(x2, y2))
                     {
-                        SetBitmapValues(y2, x2, ProbabilityToColor(ProbValue));
-                        (*m_RobotWorld)[x2][cWorldGridYSize - 1 - (int)y2] = ProbValue;
+                        OldGridValue = (*m_RobotWorld)[x2][cWorldGridYSize - 1 - (int)y2];
+
+                        if (((OldGridValue >= cMinProb) && (OldGridValue <= cMaxProb)) || ReplaceReservedValues)
+                        {
+                            SetBitmapValues(y2, x2, ProbabilityToColor(ProbValue));
+                            (*m_RobotWorld)[x2][cWorldGridYSize - 1 - (int)y2] = ProbValue;
+                        }
                     }
 
                     y2++;
@@ -4961,12 +4981,15 @@ void CProbabilityGrid::SetGridValue(robRECT RobotCoord, int ProbValue, bool Repl
     {
         for (y = y0; y >= y1; y--)
         {
-            OldGridValue = int((*m_RobotWorld)[x][cWorldGridYSize - 1 - y]);
-
-            if (((OldGridValue >= cMinProb) && (OldGridValue <= cMaxProb)) || ReplaceReservedValues)
+            if (InsideGrid(x, y))
             {
-                SetBitmapValues(y, x, ProbabilityToColor(ProbValue));
-                (*m_RobotWorld)[x][cWorldGridYSize - 1 - y] = ProbValue;
+                OldGridValue = int((*m_RobotWorld)[x][cWorldGridYSize - 1 - y]);
+
+                if (((OldGridValue >= cMinProb) && (OldGridValue <= cMaxProb)) || ReplaceReservedValues)
+                {
+                    SetBitmapValues(y, x, ProbabilityToColor(ProbValue));
+                    (*m_RobotWorld)[x][cWorldGridYSize - 1 - y] = ProbValue;
+                }
             }
         }
     }
@@ -4988,7 +5011,7 @@ int CProbabilityGrid::RobotToBitmapX(double X)
 *******************************************************************************/
 {
     //	return Round(X / cWorldGridPointSize + cWorldGridXSize / 2);
-    return int(X / cWorldGridPointSize + cWorldGridXSize / 2);
+    return int(floor(X / cWorldGridPointSize + cWorldGridXSize / 2));
 }
 
 int CProbabilityGrid::RobotToBitmapY(double Y)
@@ -5007,7 +5030,7 @@ int CProbabilityGrid::RobotToBitmapY(double Y)
 *******************************************************************************/
 {
     //	return Round(-Y / cWorldGridPointSize + cWorldGridYSize / 2);
-    return int(-Y / cWorldGridPointSize + cWorldGridYSize / 2);
+    return int(floor(-Y / cWorldGridPointSize + cWorldGridYSize / 2));
 }
 
 HRESULT CProbabilityGrid::DDSetColorKey(IDirectDrawSurface3 * pdds, COLORREF rgb)
