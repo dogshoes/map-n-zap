@@ -2562,6 +2562,13 @@ void CRobotWorldView::OnLButtonDown(UINT nFlags, CPoint point)
             if ((ClickedGraphicObject != m_HomeBase) && CanDeleteGraphicObjects())
             {
                 GetDocument()->SetModifiedFlag();
+
+                /*Erasing deletes the object, so it can't stay selected*/
+                if (ClickedGraphicObject == m_SelectedGraphicObject)
+                {
+                    m_SelectedGraphicObject = NULL;
+                }
+
                 ClickedGraphicObject->OnErase();
                 m_ProbabilityGrid->m_RWGraphicObjectList->Remove(ClickedGraphicObject);
                 RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_NOERASE);
