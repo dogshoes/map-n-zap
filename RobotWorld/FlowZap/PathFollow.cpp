@@ -290,9 +290,9 @@ void CPathFollow::Configure(CString caption, int pos)
     {
 
         CFlowZap *fc = (CFlowZap*)m_fc;
-        //fc->AddLabel (Caption);
-        //InsertLabel(Caption);
-        //m_LabelName.SelectString(-1, Caption);
+        fc->AddLinePath(caption);
+        InsertLabel(caption);
+        SelectStringExact(m_PathList, caption);
     }
 }
 
