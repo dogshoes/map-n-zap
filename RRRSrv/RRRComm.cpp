@@ -741,39 +741,35 @@ HANDLE RRRCom::OpenPort()
             {
             case 19200:
                 dcb.BaudRate = CBR_19200;
-                m_usPerChar = 500;
                 break;
 
             case 9600:
                 dcb.BaudRate = CBR_9600;
-                m_usPerChar = 1000;
                 break;
 
             case 4800:
                 dcb.BaudRate = CBR_4800;
-                m_usPerChar = 2000;
                 break;
 
             case 2400:
                 dcb.BaudRate = CBR_2400;
-                m_usPerChar = 4000;
                 break;
 
             case 1200:
                 dcb.BaudRate = CBR_1200;
-                m_usPerChar = 8000;
                 break;
 
             case 300:
                 dcb.BaudRate = CBR_300;
-                m_usPerChar = 32000;
                 break;
 
             default:
                 dcb.BaudRate = CBR_9600;
-                m_usPerChar = 1000;
                 break;
             }
+
+            // 10 bits per character, rounding up
+            m_usPerChar = (10 * 1000000 + dcb.BaudRate - 1) / dcb.BaudRate;
 
             dcb.ByteSize = 8;
             dcb.Parity   = NOPARITY;
@@ -790,7 +786,8 @@ HANDLE RRRCom::OpenPort()
             //
             // update flow control settings
             //
-            dcb.fDtrControl     = DTR_CONTROL_DISABLE;
+            // DTR is off between messages, which is high when inverted
+            dcb.fDtrControl     = (m_EnableDTR && m_InvertDTR) ? DTR_CONTROL_ENABLE : DTR_CONTROL_DISABLE;
             dcb.fRtsControl     = RTS_CONTROL_ENABLE;
 
             dcb.fOutxCtsFlow    = FALSE;
@@ -836,6 +833,25 @@ HANDLE RRRCom::OpenPort()
     }
 
     return ph;
+}
+
+void RRRCom::TurnDTROff(HANDLE hComm)
+{
+    if (m_EnableDTR)
+    {
+        // yes, sleep for a bit
+        Sleep(m_DTROffDelay);
+
+        // Now, turn DTR off
+        if (m_InvertDTR)
+        {
+            EscapeCommFunction(hComm, SETDTR);
+        }
+        else
+        {
+            EscapeCommFunction(hComm, CLRDTR);
+        }
+    }
 }
 
 void RRRCom::UpdateModemState(HANDLE hComm)
@@ -1180,21 +1196,7 @@ UINT RRRCom::SerialThread()
                 // Clear the write in progress flag
                 ResetEvent(osWrite.hEvent);
 
-                if (m_EnableDTR)
-                {
-                    // yes, sleep for a bit
-                    Sleep(m_DTROffDelay);
-
-                    // Now, turn DTR off
-                    if (m_InvertDTR)
-                    {
-                        EscapeCommFunction(m_hComm, SETDTR);
-                    }
-                    else
-                    {
-                        EscapeCommFunction(m_hComm, CLRDTR);
-                    }
-                }
+                TurnDTROff(m_hComm);
             }
             break;                     // end write complete event
 
@@ -1229,27 +1231,23 @@ UINT RRRCom::SerialThread()
                     }
 
                     // send using serial interface
-                    if (!WriteFile(m_hComm, Msg.GetBuffer(1), Msg.GetLength(), &dwWritten, &osWrite))
+                    if (!WriteFile(m_hComm, Msg.GetBuffer(1), Msg.GetLength(), &dwWritten, &osWrite)
+                            && (GetLastError() != ERROR_IO_PENDING))
                     {
-                        if (GetLastError() != ERROR_IO_PENDING)
-                        {
-                            // Write failed, need to deal with this...
-                            dwWritten = 0;
-                        }
-                        else
-                        {
-                            if (m_EnableDTR || (!m_FullDuplex))
-                            {
-                                // calculate the sleep time in milliseconds per send
-                                DWORD SleepTime = m_usPerChar;
-                                // calc time in microseconds for whole message
-                                SleepTime *= Msg.GetLength();
-                                // convert to milliseconds
-                                SleepTime /= 1000;
-                                // get DTR up for every message
-                                Sleep(SleepTime);
-                            }
-                        }
+                        // Write failed, there won't be a write complete event
+                        dwWritten = 0;
+                        TurnDTROff(m_hComm);
+                    }
+                    else if (m_EnableDTR || (!m_FullDuplex))
+                    {
+                        // WriteFile may return before the message has been sent, so wait for it
+                        // calculate the sleep time in milliseconds per send
+                        DWORD SleepTime = m_usPerChar;
+                        // calc time in microseconds for whole message
+                        SleepTime *= Msg.GetLength();
+                        // convert to milliseconds, rounding up
+                        SleepTime = (SleepTime + 999) / 1000;
+                        Sleep(SleepTime);
                     }
                 }
                 else

@@ -166,9 +166,19 @@ BOOL CRRRSrvApp::InitInstance()
     WriteProfileString(GENERAL_SECTION, DTRENABLE, DTREnable);
     
     m_DTROnDelay = GetProfileInt(GENERAL_SECTION, DTRONDELAY, 3);
+    if ((m_DTROnDelay < 0) || (m_DTROnDelay > 1000))
+    {
+        m_DTROnDelay = 3;
+    }
+
     WriteProfileInt(GENERAL_SECTION, DTRONDELAY, m_DTROnDelay);
 
     m_DTROffDelay = GetProfileInt(GENERAL_SECTION, DTROFFDELAY, 3);
+    if ((m_DTROffDelay < 0) || (m_DTROffDelay > 1000))
+    {
+        m_DTROffDelay = 3;
+    }
+
     WriteProfileInt(GENERAL_SECTION, DTROFFDELAY, m_DTROffDelay);
 
     CString FullDuplex = GetProfileString(GENERAL_SECTION, FULLDUPLEX, "ON");
@@ -207,7 +217,7 @@ BOOL CRRRSrvApp::InitInstance()
     }
     else
     {
-        m_EnableDTR = FALSE;
+        m_InvertDTR = FALSE;
         InvertDTR = "OFF";
     }
 
