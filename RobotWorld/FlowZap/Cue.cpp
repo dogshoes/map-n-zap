@@ -149,7 +149,7 @@ void CCue::PaintPointer(CPaintDC* dc, int l)
 
     }
 
-    catch (CResourceException e)
+    catch (const CResourceException &)
     {
         int i = 0;
     }
@@ -282,7 +282,7 @@ void CCue::OnMouseMove(UINT nFlags, POINT point)
     {
         // DETERMINE THE RECTANGLE TO REDRAW
         CRect r(0, GetMin(ptr->GetCenter(), oldPtr->GetCenter()) - 7 , 25, GetMax(ptr->GetCenter(), oldPtr->GetCenter()) + 7);
-        CString SoundPath = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+        CString SoundPath = GetApplicationPath();
         SoundPath += "/sounds/choice.wav";
 
         if (fc->IsSoundOn())
@@ -302,7 +302,7 @@ void CCue::OnLButtonDbClk(CPoint point)
 {
     CFlowZap *fc = ((CFlowZap *)m_Parent);
     ptr = fc->GetInstructionAtPixel(point);
-    CString SoundPath = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+    CString SoundPath = GetApplicationPath();
     SoundPath += "/sounds/choice.wav";
 
     if (fc->IsSoundOn())
@@ -326,7 +326,7 @@ void CCue::SetCueToInstruction(CInstruction *in)
 
     ptr = in;
     oldPtr = ptr;
-    CString SoundPath = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+    CString SoundPath = GetApplicationPath();
     SoundPath += "/sounds/choice.wav";
 
     if (fc->IsSoundOn())

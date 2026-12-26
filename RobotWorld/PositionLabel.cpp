@@ -36,7 +36,7 @@
 #include "WorldGridConsts.h"
 #include "global.h"
 #include "PathList.h"
-#include "..\vendor\ddraw.h"
+#include <ddraw.h>
 #include "..\vendor\ddutil.h"
 #include "Probability Grid.h"
 #include "DlgExecutableObjectGeneralProperties.h"

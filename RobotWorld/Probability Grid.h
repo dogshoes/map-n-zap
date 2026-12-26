@@ -31,7 +31,7 @@
 
 #include <stdio.h>
 #include "World.h"
-#include "..\vendor\ddraw.h"
+#include <ddraw.h>
 #include "..\vendor\ddutil2.h"
 #include "RothMath.h"
 #include "WorldGridConsts.h"

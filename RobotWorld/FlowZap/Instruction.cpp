@@ -206,7 +206,7 @@ void CInstruction::MouseClick(CPoint point)
     if (!m_Selected)
     {
         // play the sound
-        CString SoundPath = ((CRobotWorldApp*)AfxGetApp())->m_DefaultPath;
+        CString SoundPath = GetApplicationPath();
         SoundPath += "/sounds/select.wav";
 
         if (fc->IsSoundOn())

@@ -38,7 +38,7 @@
 
 #include "ExecutableRWGraphicObject.h"
 #include "RothMath.h"	// Added by ClassView
-#include "..\vendor\ddraw.h"
+#include <ddraw.h>
 #include "Robot.h"	// Added by ClassView
 
 class Path;
