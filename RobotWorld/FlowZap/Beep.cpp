@@ -424,15 +424,15 @@ TTaskResult CBeep::Execute(CRobot * Robot, CExecutableRWGraphicObjectList * Exec
         while (Next->IsKindOf(RUNTIME_CLASS(CBeep)))
         {
             LastBeep = (CBeep*)Next;
-            FrequencyList[NumberOfNotes] = LastBeep->GetFrequency();
-            DurationList[NumberOfNotes] = LastBeep->GetDuration();
+            FrequencyList.SetAtGrow(NumberOfNotes, LastBeep->GetFrequency());
+            DurationList.SetAtGrow(NumberOfNotes, LastBeep->GetDuration());
             NumberOfNotes++;
             Next = FZ->GetNextInstructionInList(Next);
             //		Next = FZ->GetNextExecutableInstruction(Next);
         }
 
-        FrequencyList[NumberOfNotes] = -1;
-        DurationList[NumberOfNotes] = 0;
+        FrequencyList.SetAtGrow(NumberOfNotes, -1);
+        DurationList.SetAtGrow(NumberOfNotes, 0);
         NumberOfNotes++;
         Robot->AddTuneToInstructions(FrequencyList.GetData(), DurationList.GetData(), NumberOfNotes);
 
