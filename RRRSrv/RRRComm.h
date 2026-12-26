@@ -153,6 +153,7 @@ class RRRCom : public CObject
         CArray<RRRMsg, RRRMsg&> m_MsgQueue;
         CArray<RRRMsg, RRRMsg&> m_SimRcvMsgQueue;
 
+        void TurnDTROff(HANDLE hComm);
         void UpdateModemState(HANDLE hComm);
         void ServiceStatusEvent(HANDLE hComm, DWORD CommEvent);
         RRRMsg EncodeMsg(RRRMsg &Msg);
