@@ -1243,9 +1243,9 @@ void CMainFrame::OnUpdateViewPositionSpots(CCmdUI* pCmdUI)
 
 void CMainFrame::OnViewDrawingTools()
 {
-    BOOL bVisible = ((m_wndMapTools.GetStyle() & WS_VISIBLE) != 0);
+    BOOL bVisible = ((m_wndDrawingTools.GetStyle() & WS_VISIBLE) != 0);
 
-    ShowControlBar(&m_wndMapTools, !bVisible, FALSE);
+    ShowControlBar(&m_wndDrawingTools, !bVisible, FALSE);
     RecalcLayout();
 }
 
