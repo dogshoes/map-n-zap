@@ -184,6 +184,7 @@ class RRRCom : public CObject
         {
             SetEvent(m_hResetPort);
         }
+        void StartCommunications();
         void ShutdownCommunications();
 
         UINT SerialThread();                // Main serial interface thread
