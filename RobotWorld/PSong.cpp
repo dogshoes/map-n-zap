@@ -99,7 +99,7 @@ void CPSong::QuirkyTune1()
 {
     //short Frequencies1[] = {1000, 900, 800, 700, -1};	//-1 turns cye off ...
     short Frequencies[] = {1000, 900, 800, 700, 1000, 900, 800, 700, 1000, 900, 800, 700, 1100, 1200, 1300, 1400, -1};
-    int Durations[] = {80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 0};
+    int Durations[] = {80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 0};
     m_Robot->AddTuneToInstructions(Frequencies, Durations, sizeof(Frequencies) / sizeof(short));
     m_Robot->FollowInstructions();
 }
@@ -110,7 +110,7 @@ void CPSong::QuirkyTune2()
     //short Frequencies2[] = {1300, 1400, 1500, 1600, -1};
 
     short Frequencies[] = {1200, 1100, 1000, 900, 1200, 1100, 1000, 900, 1200, 1100, 1000, 900, 1300, 1400, 1500, 1600, -1};
-    int Durations[] = {80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 0};
+    int Durations[] = {80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 80, 0};
     m_Robot->AddTuneToInstructions(Frequencies, Durations, sizeof(Frequencies) / sizeof(short));
     m_Robot->FollowInstructions();
 }
