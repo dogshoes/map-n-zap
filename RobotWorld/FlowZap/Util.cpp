@@ -204,6 +204,25 @@ BOOL StringToBool(CString string)
 }
 
 
+// Like CComboBox::SelectString, which also matches entries that only start with the string
+int SelectStringExact(CComboBox& list, CString string)
+{
+    if (string.IsEmpty())
+    {
+        return list.SelectString(-1, string);
+    }
+
+    int index = list.FindStringExact(-1, string);
+
+    if (index != CB_ERR)
+    {
+        list.SetCurSel(index);
+    }
+
+    return index;
+}
+
+
 
 /*FILE MANIPULATION */
 

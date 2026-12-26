@@ -284,7 +284,7 @@ void CPathFollow::OnSelchangePathList()
 void CPathFollow::Configure(CString caption, int pos)
 {
     ConfigureSpeed(pos);
-    int result = m_PathList.SelectString(-1, caption);
+    int result = SelectStringExact(m_PathList, caption);
 
     if (result == CB_ERR)
     {
@@ -310,7 +310,7 @@ void CPathFollow::InsertLinePaths(CStringList * paths)
         m_PathList.AddString(zone);
     }
 
-    m_PathList.SelectString(-1, oldValue);
+    SelectStringExact(m_PathList, oldValue);
 }
 
 void CPathFollow::RemoveLabel(CString OldCaption)
@@ -351,12 +351,12 @@ void CPathFollow::ChangeLabel(CString OldCaption, CString NewCaption)
     */
     if (oldValue == OldCaption)
     {
-        m_PathList.SelectString(-1, NewCaption);
+        SelectStringExact(m_PathList, NewCaption);
     }
 
     else
     {
-        m_PathList.SelectString(-1, oldValue);
+        SelectStringExact(m_PathList, oldValue);
     }
 }
 

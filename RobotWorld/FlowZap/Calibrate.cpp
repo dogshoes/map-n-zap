@@ -214,7 +214,7 @@ void CCalibrate::InsertCalibrationZones(CStringList * zones)
         m_Czones.AddString(zone);
     }
 
-    m_Czones.SelectString(-1, oldValue);
+    SelectStringExact(m_Czones, oldValue);
 }
 
 
@@ -280,12 +280,12 @@ void CCalibrate::ChangeCalibrationZone(CString OldCaption, CString NewCaption)
     */
     if (oldValue == OldCaption)
     {
-        m_Czones.SelectString(-1, NewCaption);
+        SelectStringExact(m_Czones, NewCaption);
     }
 
     else
     {
-        m_Czones.SelectString(-1, oldValue);
+        SelectStringExact(m_Czones, oldValue);
     }
 
 }
@@ -310,7 +310,7 @@ void CCalibrate::OnSelchangeCzones()
 
 void CCalibrate::ConfigureFromFile(CString Caption)
 {
-    int result = m_Czones.SelectString(-1, Caption);
+    int result = SelectStringExact(m_Czones, Caption);
 
     if (result == CB_ERR)
     {
@@ -318,7 +318,7 @@ void CCalibrate::ConfigureFromFile(CString Caption)
         CFlowZap *fc = (CFlowZap*)m_fc;
         fc->AddCalibrationZone(Caption);
         InsertZone(Caption);
-        m_Czones.SelectString(-1, Caption);
+        SelectStringExact(m_Czones, Caption);
     }
 }
 

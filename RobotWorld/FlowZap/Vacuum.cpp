@@ -213,7 +213,7 @@ void CVacuum::InsertVacuumPatches(CStringList * patches)
         m_PatchList.AddString(patch);
     }
 
-    m_PatchList.SelectString(-1, oldValue);
+    SelectStringExact(m_PatchList, oldValue);
 
 }
 
@@ -278,12 +278,12 @@ void CVacuum::ChangeVacuumPatch(CString OldCaption, CString NewCaption)
     */
     if (oldValue == OldCaption)
     {
-        m_PatchList.SelectString(-1, NewCaption);
+        SelectStringExact(m_PatchList, NewCaption);
     }
 
     else
     {
-        m_PatchList.SelectString(-1, oldValue);
+        SelectStringExact(m_PatchList, oldValue);
     }
 
 
@@ -311,7 +311,7 @@ void CVacuum::OnSelchangePatchlist()
 
 void CVacuum::ConfigureFromFile(CString Caption)
 {
-    int result = m_PatchList.SelectString(-1, Caption);
+    int result = SelectStringExact(m_PatchList, Caption);
 
     if (result == CB_ERR)
     {
@@ -319,7 +319,7 @@ void CVacuum::ConfigureFromFile(CString Caption)
         CFlowZap *fc = (CFlowZap*)m_fc;
         fc->AddVacuumPatch(Caption);
         InsertPatch(Caption);
-        m_PatchList.SelectString(-1, Caption);
+        SelectStringExact(m_PatchList, Caption);
     }
 }
 

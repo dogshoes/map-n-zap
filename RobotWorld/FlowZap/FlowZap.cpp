@@ -1921,7 +1921,7 @@ CInstruction* CFlowZap::MakeGotoFromFile(CStringList * words)
         labelname += words->GetAt(words->FindIndex(i)) + " ";
     }
 
-    labelname.TrimRight(); // trims the trailing white space from the name
+    labelname = labelname.Left(labelname.GetLength() - 1); // drops the space added after the last word
     CString sp = words->GetAt(words->FindIndex(words->GetCount() - 2));
     int speed = atoi(sp);
     cg->ConfigureFromFile(labelname, speed);
@@ -2057,7 +2057,7 @@ CInstruction * CFlowZap::MakeVacuumFromFile(CStringList * words)
         patchname += words->GetAt(words->FindIndex(i)) + " ";
     }
 
-    patchname.TrimRight(); // trims the trailing white space from the name
+    patchname = patchname.Left(patchname.GetLength() - 1); // drops the space added after the last word
     cv->ConfigureFromFile(patchname);
 
 
@@ -2080,7 +2080,7 @@ CInstruction * CFlowZap::MakeCalibrateFromFile(CStringList * words)
         zonename += words->GetAt(words->FindIndex(i)) + " ";
     }
 
-    zonename.TrimRight(); // trims the trailing white space from the name
+    zonename = zonename.Left(zonename.GetLength() - 1); // drops the space added after the last word
     cc->ConfigureFromFile(zonename);
 
     return in;
@@ -5317,7 +5317,7 @@ CInstruction* CFlowZap::MakePathFollowFromFile(CStringList *words)
         pathname += words->GetAt(words->FindIndex(i)) + " ";
     }
 
-    pathname.TrimRight(); // trims the trailing white space from the name of the file
+    pathname = pathname.Left(pathname.GetLength() - 1); // drops the space added after the last word
     cpf->Configure(pathname, atoi(speed));
 
     cpf->Enable(StringToBool(words->GetAt(words->FindIndex(words->GetCount() - 1))));

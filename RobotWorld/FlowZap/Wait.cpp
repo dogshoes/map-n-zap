@@ -166,7 +166,7 @@ BOOL CWait::OnInitDialog()
         m_TimeLength.AddString(IntToString(i));
     }
 
-    m_TimeLength.SelectString(-1, "1");
+    SelectStringExact(m_TimeLength, "1");
 
 
 
@@ -449,7 +449,7 @@ void CWait::ConfigureFromFile(TWaitCondition WaitCondition, CString first, CStri
 
     case wcWaitFor:
         m_WaitCondition.SelectString(-1, cstrWaitFor);
-        m_TimeLength.SelectString(-1, first);
+        SelectStringExact(m_TimeLength, first);
         m_TimeVar.SelectString(-1, second);
         break;
 
