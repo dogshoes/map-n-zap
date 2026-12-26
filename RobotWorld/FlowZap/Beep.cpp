@@ -398,6 +398,12 @@ TTaskResult CBeep::Execute(CRobot * Robot, CExecutableRWGraphicObjectList * Exec
         //	Next = FZ->GetNextExecutableInstruction(Next);
         while (Next->IsKindOf(RUNTIME_CLASS(CBeep)))
         {
+            if (!Next->m_Enabled)
+            {
+                Next = FZ->GetNextInstructionInList(Next);
+                continue;
+            }
+
             LastBeep = (CBeep*)Next;
             Robot->AddBeepToInstructions(LastBeep->GetFrequency(), LastBeep->GetDuration());
             Next = FZ->GetNextInstructionInList(Next);
@@ -423,6 +429,12 @@ TTaskResult CBeep::Execute(CRobot * Robot, CExecutableRWGraphicObjectList * Exec
         //	Next = FZ->GetNextExecutableInstruction(Next);
         while (Next->IsKindOf(RUNTIME_CLASS(CBeep)))
         {
+            if (!Next->m_Enabled)
+            {
+                Next = FZ->GetNextInstructionInList(Next);
+                continue;
+            }
+
             LastBeep = (CBeep*)Next;
             FrequencyList[NumberOfNotes] = LastBeep->GetFrequency();
             DurationList[NumberOfNotes] = LastBeep->GetDuration();
