@@ -34,6 +34,7 @@
 #include "Red Zone.h"
 #include "Probability Grid.h"
 #include "Global.h"
+#include "RobotWorldDoc.h"
 #include "RobotWorldView.h"
 
 /////////////////////////////////////////////////////////////////////////////
@@ -998,6 +999,7 @@ void CRedZone::OnEditClick(robPOINT point, CRobotWorldView *View)
     if (Tracker.Track(View, View->RobotToClientCoords(point)))
     {
         SetBounds(View->ClientToRobotCoords(Tracker.m_rect));
+        View->GetDocument()->SetModifiedFlag();
 
         /*Reset all the other red zones that may have been drawn over*/
         if (m_RedZoneList != NULL)

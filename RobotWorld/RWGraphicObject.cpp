@@ -31,6 +31,7 @@
 #include "ExecutableRWGraphicObject.h"
 #include "Probability Grid.h"
 #include "RobotWorld Resource.h"
+#include "RobotWorldDoc.h"
 #include "RobotWorldView.h"
 #include "PathDisplay.h"
 #include "RulerGrid.h"
@@ -935,6 +936,7 @@ void CRWGraphicObject::OnEditClick(robPOINT point, CRobotWorldView * View)
     if (Tracker.Track(View, View->RobotToClientCoords(point)))
     {
         SetBounds(View->ClientToRobotCoords(Tracker.m_rect));
+        View->GetDocument()->SetModifiedFlag();
         View->RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_NOERASE);
     }
 

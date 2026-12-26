@@ -35,6 +35,7 @@
 #include "Probability Grid.h"
 #include "DlgExecutableObjectGeneralProperties.h"
 #include "CTDPath.h"
+#include "RobotWorldDoc.h"
 #include "RobotWorldView.h"
 #include "global.h"
 #include "PathDisplay.h"
@@ -521,6 +522,7 @@ void CLinePath::OnEditClick(robPOINT point, CRobotWorldView * View)
             CalculateBounds();
         }
 
+        View->GetDocument()->SetModifiedFlag();
         View->RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_NOERASE);
     }
 }
