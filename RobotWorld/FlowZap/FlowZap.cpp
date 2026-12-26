@@ -857,6 +857,7 @@ void CFlowZap::InsertInstructionAfter(CInstruction* bench, CInstruction* insert)
     insert->ShowWindow(SW_SHOW);
     AddArrow();
     UpdateWindowPositions();
+    UpdateRepeats();
     ChangeMadeInFile();
 }
 
