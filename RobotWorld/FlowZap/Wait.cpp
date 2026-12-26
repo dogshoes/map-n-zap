@@ -97,6 +97,7 @@ BEGIN_MESSAGE_MAP(CWait, CDialog)
     ON_EN_SETFOCUS(IDC_WAIT_MIN, OnSetfocusWaitMin)
     ON_EN_UPDATE(IDC_WAIT_MIN, OnUpdateWaitMin)
     ON_EN_UPDATE(IDC_WAIT_HOUR, OnUpdateWaitHour)
+    ON_EN_KILLFOCUS(IDC_WAIT_HOUR, OnKillfocusWaitHour)
     ON_CBN_SELCHANGE(IDC_WAIT_INPUT, OnSelchangeWaitInput)
     ON_EN_CHANGE(IDC_INPUT_TRIGGER, OnChangeInputTrigger)
     //}}AFX_MSG_MAP
@@ -205,7 +206,7 @@ void CWait::OnCancel()
 CString CWait::ToString()
 {
     float InputTrigger;
-    CString WaitMin, WaitHour;
+    CString WaitMin;
     CString units;
     CString Selection;
     m_WaitCondition.GetWindowText(Selection);
@@ -215,7 +216,6 @@ CString CWait::ToString()
     case wcWaitUntil:
         //	int index = m_WaitCondition.GetCurSel();
         //	if (index == 1) {
-        m_WaitHour.GetWindowText(WaitHour);
         m_WaitMin.GetWindowText(WaitMin);
 
         if (WaitMin.IsEmpty())
@@ -224,7 +224,7 @@ CString CWait::ToString()
         }
 
         m_am_pm.GetWindowText(units);
-        Selection = "Wait until " + WaitHour + ":" + WaitMin + " " + units;
+        Selection = "Wait until " + GetWaitHour() + ":" + WaitMin + " " + units;
         break;
 
     case wcWaitFor:
@@ -684,12 +684,25 @@ void CWait::OnUpdateWaitHour()
     {
         m_WaitHour.SetWindowText("12");
     }
+}
 
-    if (hour < 1)
+void CWait::OnKillfocusWaitHour()
+{
+    // an hour below 1 is allowed while typing, so that the box can be cleared
+    CString val;
+    m_WaitHour.GetWindowText(val);
+
+    if (val != GetWaitHour())
     {
-        m_WaitHour.SetWindowText("1");
+        m_WaitHour.SetWindowText(GetWaitHour());
     }
+}
 
+CString CWait::GetWaitHour()
+{
+    CString val;
+    m_WaitHour.GetWindowText(val);
+    return (atoi(val) < 1) ? CString("1") : val;
 }
 
 
@@ -770,7 +783,7 @@ TTaskResult CWait::Execute(CRobot * Robot, CExecutableRWGraphicObjectList * Exec
     case wcWaitUntil:
     {
         CString strHours, strMins;
-        m_WaitHour.GetWindowText(strHours);
+        strHours = GetWaitHour();
         m_WaitMin.GetWindowText(strMins);
 
         /*Make sure strWaitTime is an ok string*/

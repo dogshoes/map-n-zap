@@ -114,11 +114,13 @@ class CWait : public CInstruction
         afx_msg void OnSetfocusWaitMin();
         afx_msg void OnUpdateWaitMin();
         afx_msg void OnUpdateWaitHour();
+        afx_msg void OnKillfocusWaitHour();
         afx_msg void OnSelchangeWaitInput();
         afx_msg void OnChangeInputTrigger();
         //}}AFX_MSG
         DECLARE_MESSAGE_MAP()
     private:
+        CString GetWaitHour();
         int m_CurrentEditBox;
         int m_ChangeTimePos;
 };
