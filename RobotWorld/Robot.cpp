@@ -180,6 +180,14 @@ CGoalSet* CRobot::FindPathNow(robPOINT Start, robPOINT End, int Iterations, int 
 
     m_FoundPathNow--;
     globalFindPathNowAlreadyRunning = false;
+
+    // The robot may have been stopped too late for the thread to see it.  Following the path would forget the stop.
+    if (m_State != stFindPath)
+    {
+        delete m_FindPathNowGoalSet;
+        m_FindPathNowGoalSet = NULL;
+    }
+
     return m_FindPathNowGoalSet;
 }
 
