@@ -788,23 +788,19 @@ void RRRComEngine::QueueMsg(RRRMsg &Msg)
     {
     case RRRCom::CRC_ENCODING:
     {
-        // is polling enabled?
-        if (!m_FullDuplex)
+        // queue the message locally and let protocol
+        // decide when to send it...
+        // but, only send message when link is established...
+        // otherwise, throw message away
+        if ((m_CommState == IDLE_STATE) || (m_CommState == ACK_WAIT_STATE))
         {
-            // yes, queue the message locally and let protocol
-            // decide when to send it...
-            // but, only send message when link is established...
-            // otherwise, through message away
-            if ((m_CommState == IDLE_STATE) || (m_CommState == ACK_WAIT_STATE))
+            if (Msg.HighPriority())
             {
-                if (Msg.HighPriority())
-                {
-                    m_ProtMsgQueue.Add(Msg);
-                }
-                else
-                {
-                    m_ProtLowPriMsgQueue.Add(Msg);
-                }
+                m_ProtMsgQueue.Add(Msg);
+            }
+            else
+            {
+                m_ProtLowPriMsgQueue.Add(Msg);
             }
         }
     }
