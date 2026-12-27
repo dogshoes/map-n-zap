@@ -3533,9 +3533,19 @@ void CRobotWorldView::SetMouseMode(TMouseMode MouseMode)
         RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_NOERASE);
     }
 
-    if (MouseMode != mmPlaceLinePath)
+    if ((MouseMode != mmPlaceLinePath) && (m_CurrentLinePath != NULL))
     {
+        /*A path with only one point can't be followed*/
+        if (m_CurrentLinePath->NumPoints() < 2)
+        {
+            m_CurrentLinePath->OnErase();
+            m_ProbabilityGrid->m_RWGraphicObjectList->Remove(m_CurrentLinePath);
+        }
+
         m_CurrentLinePath = NULL;
+        m_LinePathFrom = NULL;
+        m_DragLine = false;
+        RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_NOERASE);
     }
 }
 
