@@ -726,7 +726,7 @@ void CVacuumPatch::CalculateVacuumPaths()
         }
 
         /*Forget about paths < 1 inch wide*/
-        if (PathWidth <= cTPI)
+        if (PathWidth < cTPI)
         {
             KeepDoingPaths = FALSE;
         }

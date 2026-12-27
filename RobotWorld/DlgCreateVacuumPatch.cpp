@@ -63,7 +63,7 @@ void CDlgCreateVacuumPatch::DoDataExchange(CDataExchange* pDX)
     //{{AFX_DATA_MAP(CDlgCreateVacuumPatch)
     DDX_Control(pDX, IDC_VACUUM_PATCH_BOUNDS, m_staVacuumPatchBounds);
     DDX_Text(pDX, IDC_EDTPATHWIDTH, m_edtPathWidth);
-    DDV_MinMaxFloat(pDX, m_edtPathWidth, 0.f, 20.f);
+    DDV_MinMaxFloat(pDX, m_edtPathWidth, 1.f, 20.f);
     DDX_Text(pDX, IDC_EDTTURNDIAMETER, m_edtTurnDiameter);
     DDV_MinMaxFloat(pDX, m_edtTurnDiameter, 0.f, 44.f);
     DDX_Text(pDX, IDC_EDT_NAME, m_edtName);
@@ -526,7 +526,7 @@ void CDlgCreateVacuumPatch::CalculateVacuumPaths()
         }
 
         /*Forget about paths < 1 inch wide*/
-        if (PathWidth <= cTPI)
+        if (PathWidth < cTPI)
         {
             KeepDoingPaths = FALSE;
         }
