@@ -121,7 +121,7 @@ void CDlgVelocityTorqueDisplay::OnPaint()
 {
     CPaintDC dc(this); // device context for painting
 
-    PaintBackground(GetDC());
+    PaintBackground(&dc);
     // Do not call CDialog::OnPaint() for painting messages
 }
 

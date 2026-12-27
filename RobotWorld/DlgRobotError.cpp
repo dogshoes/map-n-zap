@@ -115,10 +115,10 @@ void CDlgRobotError::SetErrorWindowText(CString Text)
     m_edtErrorText.GetWindowRect(&EditWindowRect);
     ScreenToClient(&EditWindowRect);
 
-    CDC* pDC = GetDC();
-    CFont* OldFont = pDC->SelectObject(GetFont());
+    CClientDC dc(this);
+    CFont* OldFont = dc.SelectObject(GetFont());
 
-    CSize TextSize = pDC->GetTextExtent(Text);
+    CSize TextSize = dc.GetTextExtent(Text);
     EditWindowRect.right = EditWindowRect.left + TextSize.cx + 10;
     EditWindowRect.bottom = EditWindowRect.top + TextSize.cy;
     m_edtErrorText.MoveWindow(EditWindowRect, TRUE);
@@ -146,7 +146,7 @@ void CDlgRobotError::SetErrorWindowText(CString Text)
     m_butOK.MoveWindow(OKRect, TRUE);
 
     m_edtErrorText.SetWindowText(Text);
-    pDC->SelectObject(OldFont);
+    dc.SelectObject(OldFont);
 }
 
 CDlgRobotError::~CDlgRobotError()

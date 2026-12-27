@@ -197,10 +197,8 @@ void CDbrFlowZapControl::OnPaint()
 {
     DWORD HelpId = GetWindowContextHelpId();
     CDialogBar::OnPaint();
-    CPaintDC dc(this); // device context for painting
-
-    CDC* pDC = GetDC();
-    PaintBackground(pDC);
+    CClientDC dc(this); // CDialogBar::OnPaint has already validated the window, so a CPaintDC would draw nothing
+    PaintBackground(&dc);
 }
 
 void CDbrFlowZapControl::PaintBackground(CDC *pDC)

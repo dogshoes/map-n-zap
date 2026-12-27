@@ -149,8 +149,8 @@ void CDbrRobotStatus::OnPaint()
         ASSERT(m_dcDisplayMemory.GetSafeHdc() != NULL);
     }
 
-    CPaintDC dc(this); // device context for painting
-    PaintBackground(GetDC());
+    CClientDC dc(this); // CDialogBar::OnPaint has already validated the window, so a CPaintDC would draw nothing
+    PaintBackground(&dc);
     // Do not call CDialogBar::OnPaint() for painting messages
 }
 
