@@ -4595,6 +4595,8 @@ void CRobotWorldView::DoModalPropertySheet()
         m_DlgPropGeneral.m_Robot = Robot;
         m_DlgPropFloor.SetNormalSlipPercent(Robot->GetThinCarpetSlipPercent());
         m_DlgPropFloor.SetThickSlipPercent(Robot->GetThickCarpetSlipPercent());
+        float OldNormalSlipPercent = m_DlgPropFloor.GetNormalSlipPercent();
+        float OldThickSlipPercent = m_DlgPropFloor.GetThickSlipPercent();
 
         switch (Robot->GetFloorType())
         {
@@ -4633,8 +4635,17 @@ void CRobotWorldView::DoModalPropertySheet()
             SetLearnRoom(m_DlgPropGeneral.GetLearnRoom());
             m_ProbabilityGrid->SetRobotAnimate(m_DlgPropGeneral.GetAnimateRobot());
             //		SetShowVelocityTorqueDisplay(m_DlgPropGeneral.GetViewVelocityTorque());
-            Robot->SetThinCarpetSlipPercent(m_DlgPropFloor.GetNormalSlipPercent());
-            Robot->SetThickCarpetSlipPercent(m_DlgPropFloor.GetThickSlipPercent());
+
+            /*Storing a slip percent also marks that carpet as calibrated*/
+            if (m_DlgPropFloor.GetNormalSlipPercent() != OldNormalSlipPercent)
+            {
+                Robot->SetThinCarpetSlipPercent(m_DlgPropFloor.GetNormalSlipPercent());
+            }
+
+            if (m_DlgPropFloor.GetThickSlipPercent() != OldThickSlipPercent)
+            {
+                Robot->SetThickCarpetSlipPercent(m_DlgPropFloor.GetThickSlipPercent());
+            }
 
             switch (m_DlgPropFloor.GetFloorType())
             {
