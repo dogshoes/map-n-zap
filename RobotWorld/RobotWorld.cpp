@@ -398,6 +398,17 @@ void CRobotWorldApp::SetCurrentFile(CString CurrentFile)
     return;
 }
 
+CDocument* CRobotWorldApp::OpenDocumentFile(LPCTSTR lpszFileName)
+{
+    // There's no view yet when a map is opened at startup.
+    if ((m_pMainWnd != NULL) && !((CRobotWorldView*)GetView())->CheckMapCanBeOpened())
+    {
+        return NULL;
+    }
+
+    return CWinApp::OpenDocumentFile(lpszFileName);
+}
+
 CView* CRobotWorldApp::GetView(void)
 {
     POSITION Position = GetFirstDocTemplatePosition();

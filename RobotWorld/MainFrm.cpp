@@ -1021,7 +1021,8 @@ void CMainFrame::OnCalibrateSurface()
 
 void CMainFrame::OnUpdateFileMenu(CCmdUI* pCmdUI)
 {
-    bool enable = RobotWaiting();
+    bool OpensMap = (pCmdUI->m_nID == ID_FILE_NEW) || (pCmdUI->m_nID == ID_FILE_OPEN);
+    bool enable = OpensMap ? GetRobotWorldView()->CanOpenMap() : RobotWaiting();
     pCmdUI->Enable(enable);
     //	m_wndToolBar.GetToolBarCtrl().EnableButton(ID_FILE_SAVE, enable);
     //	m_wndToolBar.GetToolBarCtrl().EnableButton(ID_FILE_OPEN, enable);
@@ -1066,7 +1067,7 @@ void CMainFrame::OnEnableRobotPCControl(bool Enable)
 
 void CMainFrame::OnUpdateFileMRUMenu(CCmdUI* pCmdUI)
 {
-    bool enable = RobotWaiting();
+    bool enable = GetRobotWorldView()->CanOpenMap();
 
     //	bool enable = RobotWaiting();
     if (enable)
