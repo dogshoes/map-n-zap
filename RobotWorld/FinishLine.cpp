@@ -237,7 +237,7 @@ void CFinishLine::SetCaption(CString Caption)
     m_Caption = Caption;
 }
 
-void CFinishLine::SetCaption(unsigned char Minutes, float Seconds)
+void CFinishLine::SetCaption(long Minutes, float Seconds)
 {
     char buff[] = "0000";
     CString Caption("000.0");
@@ -321,7 +321,7 @@ void CFinishLine::UpdateTime()
     }
 
     CString OldCaption = GetCaption();
-    SetCaption(TimeDiff.GetMinutes(), TimeDiff.GetSeconds() + FinishMilliseconds / 1000.0f);
+    SetCaption((long)TimeDiff.GetTotalMinutes(), TimeDiff.GetSeconds() + FinishMilliseconds / 1000.0f);
 
     if (GetCaption() != OldCaption)
     {
