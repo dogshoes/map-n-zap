@@ -549,6 +549,7 @@ void Path::Reverse()
     for (i = 0; i < GetNumberOfSegments(); i++)
     {
         seg = GetSegment(i);
+        seg->Reverse();
         newlist.AddHead(seg);
     }
 
