@@ -982,6 +982,15 @@ void CRedZone::OnErase()
 {
     ReplaceOldGridValues();
     m_RedZoneList->Remove(this);
+
+    /*Mark the other red zones again, since they may have shared an edge with this one*/
+    CRedZoneListNode* CurrentNode = m_RedZoneList->m_RedZoneListHead;
+
+    while (CurrentNode != NULL)
+    {
+        CurrentNode->m_RedZone->SetBounds(CurrentNode->m_RedZone->GetBounds());
+        CurrentNode = CurrentNode->m_Next;
+    }
 }
 
 void CRedZone::SetRedZoneList(CRedZoneList * RedZoneList)
