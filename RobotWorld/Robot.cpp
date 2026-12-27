@@ -6153,9 +6153,9 @@ void CRobot::OnHomeBaseCalibrate(CHomeBase* HomeBase)
         AddPositionVelocityToInstructions(Position, NULL, 2.0, cComputerControlSpeed, TRUE);
         AddHeadingToInstructions(HomeBase->GetHeading(), NULL, cMinHeadingZone);
         AddWaitToInstructions(1000);
-        FollowInstructions(true, false);
+        bool Stopped = FollowInstructions(true, false) == IR_EmergencyStop;
 
-        if (!GetOnHomeBase())
+        if (!Stopped && !GetOnHomeBase())
         {
             /*If small backup didn't work, try bigger one*/
             Position.x -= 0.45 * cTPI * cos(HomeBase->GetHeading());
@@ -6163,13 +6163,16 @@ void CRobot::OnHomeBaseCalibrate(CHomeBase* HomeBase)
             AddPositionVelocityToInstructions(Position, NULL, 2.0, cComputerControlSpeed, TRUE);
             AddHeadingToInstructions(HomeBase->GetHeading(), NULL, cMinHeadingZone);
             AddWaitToInstructions(1000);
-            FollowInstructions(true, false);
+            Stopped = FollowInstructions(true, false) == IR_EmergencyStop;
         }
 
-        AddWaitToInstructions(4000);
-        FollowInstructions(true, false);
+        if (!Stopped)
+        {
+            AddWaitToInstructions(4000);
+            Stopped = FollowInstructions(true, false) == IR_EmergencyStop;
+        }
 
-        if (!GetOnHomeBase())
+        if (!Stopped && !GetOnHomeBase())
         {
             HomeBase->Dock(this);
         }
