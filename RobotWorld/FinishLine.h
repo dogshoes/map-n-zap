@@ -71,7 +71,7 @@ class CFinishLine : public CExecutableRWGraphicObject
         void SetFinishTime(void);
         void SetStartTime(void);
         void SetCaption(float Seconds);
-        void SetCaption(unsigned char Minutes, float Seconds);
+        void SetCaption(long Minutes, float Seconds);
         void OnDefaultClick(robPOINT point, float WorldPointsPerPixel, CRobot* Robot);
         TRWGraphicObjectType GetObjectType(void)
         {
