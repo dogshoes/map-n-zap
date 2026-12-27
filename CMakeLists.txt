@@ -30,7 +30,9 @@ add_library(MapNZapOptions INTERFACE)
 target_compile_definitions(MapNZapOptions INTERFACE
     _AFXDLL
     _MBCS)
-target_compile_options(MapNZapOptions INTERFACE $<$<COMPILE_LANGUAGE:CXX>:/MP>)
+target_compile_options(MapNZapOptions INTERFACE
+    $<$<COMPILE_LANGUAGE:CXX>:/MP>
+    $<$<COMPILE_LANGUAGE:CXX>:/W3>)
 
 add_subdirectory(RRRSrv)
 add_subdirectory(RRRCom)
