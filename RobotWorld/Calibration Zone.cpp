@@ -1711,7 +1711,7 @@ bool CCornerWall::Create(CRobot * Robot, bool WallToLeft, int WallBuffer)
         }
 
         Robot->AddWaitLongToInstructions(0, 0, 10);
-        Robot->AddBeepToInstructions(2000, 3);
+        Robot->AddBeepToInstructions(2000, 3000);
 
         if (Robot->FollowInstructions(false, false, IR_InstructionComplete, false) != TR_TaskComplete)
         {
@@ -1954,7 +1954,7 @@ bool CWall::Create(CRobot * Robot)
             }
 
             Robot->AddWaitLongToInstructions(0, 0, 10);
-            Robot->AddBeepToInstructions(2000, 3);
+            Robot->AddBeepToInstructions(2000, 3000);
 
             if (Robot->FollowInstructions(false, false, IR_InstructionComplete, false) != TR_TaskComplete)
             {
