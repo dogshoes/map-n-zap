@@ -1214,33 +1214,28 @@ void CProbabilityGrid::TransferWorldToDisplay(CRect* pUpdateRect, CWnd* pWnd)
         }
     }
 
-    /*Blt from Back surface to Primary surface*/
-    CPoint pt;
-    pt.x = 0;
-    pt.y = 0;
-    pWnd->ClientToScreen(&pt);
+    /*Copy the Back surface to the window.  This uses GDI, as Wine loses what
+      DirectDraw draws on the Primary surface when it redraws or scrolls the window.*/
     int ScrollPos = pWnd->GetScrollPos(SB_HORZ);
-    destRect.left = long(pt.x + ProbGridBmpUpdateRect.left * m_ZoomLevel - ScrollPos * m_ZoomLevel);
+    destRect.left = long(ProbGridBmpUpdateRect.left * m_ZoomLevel - ScrollPos * m_ZoomLevel);
     destRect.right = long(destRect.left + ProbGridBmpUpdateRect.Width() * m_ZoomLevel);
     ScrollPos = pWnd->GetScrollPos(SB_VERT);
-    destRect.top = long(pt.y + ProbGridBmpUpdateRect.top * m_ZoomLevel - ScrollPos * m_ZoomLevel);
+    destRect.top = long(ProbGridBmpUpdateRect.top * m_ZoomLevel - ScrollPos * m_ZoomLevel);
     destRect.bottom = long(destRect.top + ProbGridBmpUpdateRect.Height() * m_ZoomLevel);
-    rcRect.left = 0;
-    rcRect.top = 0;
-    rcRect.right = long(ProbGridBmpUpdateRect.Width() * m_ZoomLevel);
-    rcRect.bottom = long(ProbGridBmpUpdateRect.Height() * m_ZoomLevel);
 
-    while (m_lpDDSPrimary->GetBltStatus(DDGBS_CANBLT) != DD_OK)
+    HDC BackDC;
+    ddrval = m_lpDDSBack->GetDC(&BackDC);
+
+    if (ddrval == DD_OK)
     {
-        fflush(stderr);
+        CClientDC WindowDC(pWnd);
+        ::BitBlt(WindowDC, destRect.left, destRect.top, destRect.Width(), destRect.Height(), BackDC, 0, 0, SRCCOPY);
+        m_lpDDSBack->ReleaseDC(BackDC);
     }
-
-    ddrval = m_lpDDSPrimary->Blt(&destRect, m_lpDDSBack, &rcRect, 0, NULL);
-
-    if (ddrval != DD_OK)
+    else
     {
 #ifdef _DEBUG
-        AfxMessageBox("Primary Blt Failed");
+        AfxMessageBox("Copying the map to the window failed");
 #endif
         DDrawDiagnostic(ddrval);
         ASSERT(FALSE);
