@@ -131,7 +131,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
     //		DWORD Error = GetLastError();
     //		m_hSend = AfxGetApp()->LoadIcon(IDI_SEND);
     //	}
-    m_hRecv = (HICON)LoadImage(AfxGetInstanceHandle(), MAKEINTRESOURCE(IDI_SEND), IMAGE_ICON, 16, 16, LR_DEFAULTCOLOR);
+    m_hRecv = (HICON)LoadImage(AfxGetInstanceHandle(), MAKEINTRESOURCE(IDI_RECEIVE), IMAGE_ICON, 16, 16, LR_DEFAULTCOLOR);
     //	if (!m_hRecv) {
     //		m_hRecv = AfxGetApp()->LoadIcon(IDI_RECEIVE);
     //	}
