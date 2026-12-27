@@ -896,6 +896,8 @@ bool RobotCom::SearchForRobot(CDialog& Status)
         return true;
     }
 
+    WaitForCommunicationsEstablished(cWaitForCommunicationsEstablished);
+
     if (!m_CommunicationsEstablished)
     {
         return false;
