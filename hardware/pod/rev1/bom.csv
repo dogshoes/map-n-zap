@@ -1,0 +1,20 @@
+ref,qty,value,part or marking,package,confidence,notes
+U1,1,RS-232 transceiver,"Maxim MAX232CWE, date 9832",SO-16 wide,read,one driver and two receivers used; the second receiver carries DTR
+U2,1,Op-amp follower,"LMV321M5, marking not read",SOT-23-5,inferred,same circuit and package as rev 2
+VR1,1,5 V 100 mA regulator,8C = ST L78L05ABU,SOT-89,read,input at least 7 V
+J1,1,"FM transmitter, 903.37 MHz","Linx TXM-900-HP, uses PIC16LC620 date 9814",10-pin SIP,schematic,named on the rev 0.1 schematic; pinout and grounded channel pins match; obsolete
+J4,1,"FM receiver, 903.37 MHz","Linx RXM-900-HP, uses SA636DK and LMX2316TM",18-pin SIP,schematic,named on the rev 0.1 schematic; pinout and grounded channel pins match; obsolete
+R1,1,13k,three-digit code partly read,0805,inferred,"top of the 13k/20k divider, as on rev 2"
+R2,1,20k,203,0805,read,
+C3,1,22 uF 16 V,22 16A 8A3,SMD aluminium,read,negative stripe toward the ground via
+C2,1,0.1 uF 35 V,V104,tantalum A,read,positive to 5 V
+"C5,C6,C7,C8",4,1 uF 16 V,CA6,tantalum A,read,"MAX232 charge pump; C5 returns to 5 V, not ground"
+"C1,C4",2,0.1 uF 50 V ceramic,"unmarked, tan body",0805,schematic,"decoupling; value from the rev 0.1 schematic; use X7R"
+"FIL1,FIL2,FIL3",3,Ferrite bead,"Steward (now Laird) 28F0121-0SR ferrite bead, unmarked","1612 (4.06 x 3.05 mm)",schematic,"in series with RX, TX and DTR; part number from the rev 0.1 schematic, and the size agrees with the photos"
+P1,5,Solder pads,"RX, TX, DTR, GND, +15V",0.1 in pitch,read,cables are soldered directly to the board
+"J2,J3",2,Charging contact plates,"TO ROBOT +, TO ROBOT -",part of the board,read,one plated and one plain hole in each; no contacts installed on this unit; the FCC photos of rev 0.1 show an L-shaped metal contact held by two screws on each plate
+PCB,1,"2 layer, 166.5 x 50.8 mm",EPD REV 1,,measured,"height, 1.6 mm thickness and 3.3 mm holes measured; length and arch scaled from photos and checked against the original"
+PS1,1,"Wall adapter, 9 V DC 200 mA","CUI Stack DPD090020-P1, model DV-9200",hard-wired,read,center positive on its label; plug symbol but no plug on this unit; the rev 0.1 unit in the FCC photo also charges the robot and has a larger adapter
+ANT1,1,Transmit antenna,"clear insulated wire, soldered to J1 pin 2",wire,measured,about 80 mm long
+ANT2,1,Receive antenna,"purple insulated wire, soldered to J4 pin 1",wire,measured,about 80 mm long
+CBL1,1,Serial cable,"flat cable: yellow RX, green TX, red DTR, black GND",soldered,read,blue and white wires cut short; far end not seen

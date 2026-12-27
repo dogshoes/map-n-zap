@@ -1,0 +1,186 @@
+** Drc report for cye_robot_base_rev1.kicad_pcb **
+** Created on 2026-12-27T02:18:25+0000 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 52 DRC violations **
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(36.1696 mm, 96.5708 mm): Rectangle on B.Mask
+    @(57.4802 mm, 101.3460 mm): PTH pad 1 [GND] of J3
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(36.1696 mm, 96.5708 mm): Rectangle on B.Mask
+    @(27.0256 mm, 56.2356 mm): Zone [GND] on B.Cu, priority 0
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(27.0256 mm, 56.2356 mm): Zone [GND] on B.Cu, priority 0
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(27.0256 mm, 56.2356 mm): Zone [GND] on B.Cu, priority 0
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(27.0256 mm, 56.2356 mm): Zone [GND] on B.Cu, priority 0
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(27.0256 mm, 56.2356 mm): Zone [GND] on B.Cu, priority 0
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(27.0256 mm, 56.2356 mm): Zone [GND] on B.Cu, priority 0
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(27.0256 mm, 56.2356 mm): Zone [GND] on B.Cu, priority 0
+[isolated_copper]: Isolated copper fill
+    Local override; warning
+    @(27.0256 mm, 56.2356 mm): Zone [GND] on B.Cu, priority 0
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(23.1140 mm, 60.0964 mm): Segment on Edge.Cuts
+    @(25.3051 mm, 71.3075 mm): PCB text '+15V' on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(106.3752 mm, 108.1852 mm): Arc on Edge.Cuts
+    @(106.4260 mm, 92.9640 mm): Segment of J1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(106.3752 mm, 108.1852 mm): Arc on Edge.Cuts
+    @(139.1920 mm, 92.9640 mm): Segment of J1 on F.Silkscreen
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(124.7140 mm, 63.5000 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(45.2120 mm, 84.7090 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(52.9285 mm, 66.4845 mm): Footprint U2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(40.3860 mm, 77.4700 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(49.4030 mm, 62.9412 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(80.0100 mm, 63.5000 mm): Footprint J4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(31.3690 mm, 84.3280 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(41.0845 mm, 61.3918 mm): Footprint FIL2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(38.0365 mm, 83.9470 mm): Footprint FIL3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(106.6800 mm, 58.8264 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(163.3855 mm, 101.4730 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(34.9250 mm, 90.9320 mm): Footprint C2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(47.4980 mm, 74.4855 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(49.1109 mm, 101.3460 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(48.6410 mm, 84.7090 mm): Footprint C6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(48.5140 mm, 91.2495 mm): Footprint C8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(40.3860 mm, 90.2970 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(32.7660 mm, 66.0400 mm): Footprint P1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(30.6832 mm, 88.2650 mm): Footprint VR1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(41.1480 mm, 71.1200 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(41.0845 mm, 65.5320 mm): Footprint FIL1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_base'.
+    Local override; warning
+    @(49.4030 mm, 60.1218 mm): Footprint R2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(44.2722 mm, 58.9280 mm): Segment of FIL2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(25.6205 mm, 88.1124 mm): Reference field of VR1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(41.9100 mm, 68.7070 mm): Segment of C4 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(44.2722 mm, 63.2460 mm): Segment of FIL1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(46.8122 mm, 87.6808 mm): Segment of C6 on F.Silkscreen
+    @(43.1800 mm, 81.0260 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(43.1800 mm, 81.0260 mm): Segment of C7 on F.Silkscreen
+    @(46.8122 mm, 81.0260 mm): Segment of C6 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(46.8122 mm, 87.6808 mm): Segment of C6 on F.Silkscreen
+    @(46.8122 mm, 81.0260 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(50.0380 mm, 87.6808 mm): Segment of C6 on F.Silkscreen
+    @(46.8122 mm, 81.0260 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(46.8122 mm, 81.0260 mm): Segment of C6 on F.Silkscreen
+    @(46.8122 mm, 81.0260 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(46.8122 mm, 87.6808 mm): Segment of C6 on F.Silkscreen
+    @(46.8122 mm, 87.6808 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(50.0380 mm, 87.6808 mm): Segment of C6 on F.Silkscreen
+    @(46.8122 mm, 87.6808 mm): Segment of C7 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(37.4650 mm, 67.6148 mm): Segment of FIL1 on F.Silkscreen
+    @(37.4650 mm, 63.2460 mm): Segment of FIL2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(37.4650 mm, 63.2460 mm): Segment of FIL1 on F.Silkscreen
+    @(37.4650 mm, 63.2460 mm): Segment of FIL2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(37.4650 mm, 67.6148 mm): Segment of FIL1 on F.Silkscreen
+    @(44.2722 mm, 63.2460 mm): Segment of FIL2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(37.4650 mm, 63.2460 mm): Segment of FIL1 on F.Silkscreen
+    @(44.2722 mm, 58.9280 mm): Segment of FIL2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(44.2722 mm, 58.9280 mm): Segment of FIL2 on F.Silkscreen
+    @(44.2722 mm, 63.2460 mm): Segment of FIL1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(37.4650 mm, 63.2460 mm): Segment of FIL1 on F.Silkscreen
+    @(44.2722 mm, 63.2460 mm): Segment of FIL2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(44.2722 mm, 63.2460 mm): Segment of FIL1 on F.Silkscreen
+    @(44.2722 mm, 63.2460 mm): Segment of FIL2 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **
