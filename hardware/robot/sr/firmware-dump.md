@@ -25,7 +25,7 @@ The processor (U1, Intel N80C196KB16) has no program of its own. U6 holds all of
 | Part | Notes |
 |---|---|
 | Reader | See "Readers" below |
-| Adapter, PLCC-32 to **DIP-28** | It must be for the 27C512. See "Adapter". |
+| PLCC-32 adapter | PLCC-32 to DIP-32, or PLCC-32 to DIP-28. The type controls the chip name that you use. See "Adapter". |
 | PLCC extraction tool | Do not use a screwdriver |
 | Anti-static wrist strap | |
 | New AT27C512R-70JU chips | For the test and for a copy. You can write each chip one time, so get some spares. About $3 each in December 2026. |
@@ -42,9 +42,18 @@ There are reports of counterfeit TL866II+ units. Thus, do not buy that older mod
 
 ### Adapter
 
-Many kits include a PLCC-32 to DIP-32 adapter. That type is for larger chips. The DIP version of the 27C512 has 28 pins.
+There are two types. `minipro` has a different chip name for each one:
 
-This table is from the Atmel datasheet (0015O, December 2007). Use it to check the adapter with a meter before you install a chip.
+| Adapter | Connections | Name in `minipro` |
+|---|---|---|
+| PLCC-32 to DIP-32, in many T48 kits | Each pin goes to the pin with the same number | `AT27C512R@PLCC32` |
+| PLCC-32 to DIP-28, for the 27C512 | As in the table below | `AT27C512R@DIP28` |
+
+> **WARNING:** Use the name that agrees with the adapter. The incorrect name puts power on the incorrect pins.
+
+The names come from the `minipro` chip database, December 2026. We think that the `@PLCC32` name is for the DIP-32 adapter, because it uses a different pin protocol from the `@DIP28` name. Make sure with a new chip first.
+
+This table is from the Atmel datasheet (0015O, December 2007). Use it to check a DIP-28 adapter with a meter before you install a chip. For a DIP-32 adapter, make sure that each pin connects to the same number.
 
 | Signal | PLCC-32 | DIP-28 | | Signal | PLCC-32 | DIP-28 |
 |---|---|---|---|---|---|---|
@@ -83,7 +92,7 @@ Do this test with a new AT27C512R-70JU:
 
 These commands are for the T48 with `minipro`.
 
-1. Find the correct chip name. Use the DIP-28 entry, because the adapter changes the pins to that layout.
+1. Make sure that the chip name is in the list. Use the name for your adapter.
 
    ```
    minipro -L AT27C512
@@ -100,7 +109,7 @@ These commands are for the T48 with `minipro`.
 
 > **WARNING:** Do not use the `-w` option while the original chip is in the programmer.
 
-If the software reports an incorrect chip ID, stop. Examine the adapter and the chip position. Do not ignore the error. The ID check puts approximately 12 V on pin A9, so an incorrect adapter can cause damage.
+If the software reports an incorrect chip ID, stop. Examine the adapter and the chip position. Do not ignore the error. The ID check puts approximately 12 V on pin A9, so an incorrect adapter or chip name can cause damage.
 
 ## Examine the files
 
