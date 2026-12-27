@@ -142,7 +142,16 @@ void CDlgPropFloor::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 
     case SB_PAGELEFT:
         nPos = pScrollBar->GetScrollPos();
-        nPos -= cPageInc;
+
+        if (nPos <= cPageInc)
+        {
+            nPos = 0;
+        }
+        else
+        {
+            nPos -= cPageInc;
+        }
+
         pScrollBar->GetScrollRange(&Min, &Max);
 
         if (nPos < (UINT)Min)
