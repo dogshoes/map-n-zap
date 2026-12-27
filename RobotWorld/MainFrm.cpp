@@ -1410,6 +1410,11 @@ void CMainFrame::OnFzcDropdownComFlowzapFile()
         Done = !FindNextFile(FileHandle, &FindFileData);
     }
 
+    if (FileHandle != INVALID_HANDLE_VALUE)
+    {
+        FindClose(FileHandle);
+    }
+
     int OldSelIndex = comFileList->FindString(0, OldSelection);
 
     if (OldSelIndex >= 0)
