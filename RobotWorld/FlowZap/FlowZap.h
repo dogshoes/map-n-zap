@@ -152,6 +152,8 @@ class CFlowZap : public CDialog
         void UnhighlightArrow();
         void ParseFile(CStdioFile *f);
         CFlowZap* m_SubProgramWindow;
+        CFlowZap* m_CallingWindow; // the window whose program runs this one, if any
+        CString m_RepeatedProgram; // the program which was stopped because it would run itself
         int m_OldVScrollPosition;
         int m_ScrollingArea;
         int m_ListHeight;
