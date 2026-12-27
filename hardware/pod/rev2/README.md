@@ -167,7 +167,7 @@ FULLDUPLEX=OFF
 DTRENABLE=OFF
 ```
 
-The program defaults are 4800 baud, `ENCODE=0` and `FULLDUPLEX=ON`.
+The program defaults are 9600 baud, `ENCODE=1` and `FULLDUPLEX=OFF`.
 
 The simulated pod must have this behavior:
 

@@ -121,20 +121,20 @@ BOOL CRRRSrvApp::InitInstance()
     m_sPortName = GetProfileString(GENERAL_SECTION, PORTNAME, "COM1");
     WriteProfileString(GENERAL_SECTION, PORTNAME, m_sPortName);
 
-    m_Encoding = GetProfileInt(GENERAL_SECTION, ENCODE, RRRCom::CHECKSUM_ENCODING);
+    m_Encoding = GetProfileInt(GENERAL_SECTION, ENCODE, RRRCom::CRC_ENCODING);
     switch (m_Encoding)
     {
         case RRRCom::CHECKSUM_ENCODING:
         case RRRCom::CRC_ENCODING:
             break;
         default:
-            m_Encoding = RRRCom::CHECKSUM_ENCODING;
+            m_Encoding = RRRCom::CRC_ENCODING;
             break;
     }
 
     WriteProfileInt(GENERAL_SECTION, ENCODE, m_Encoding);
 
-    m_BaudRate = GetProfileInt(GENERAL_SECTION, BAUDRATE, 4800);
+    m_BaudRate = GetProfileInt(GENERAL_SECTION, BAUDRATE, 9600);
     switch (m_BaudRate)
     {
         case 19200:
@@ -145,7 +145,7 @@ BOOL CRRRSrvApp::InitInstance()
         case 300:
             break;
         default:
-            m_BaudRate = 4800;
+            m_BaudRate = 9600;
             break;
     }
 
@@ -171,7 +171,7 @@ BOOL CRRRSrvApp::InitInstance()
     m_DTROffDelay = GetProfileInt(GENERAL_SECTION, DTROFFDELAY, 3);
     WriteProfileInt(GENERAL_SECTION, DTROFFDELAY, m_DTROffDelay);
 
-    CString FullDuplex = GetProfileString(GENERAL_SECTION, FULLDUPLEX, "ON");
+    CString FullDuplex = GetProfileString(GENERAL_SECTION, FULLDUPLEX, "OFF");
     if ((FullDuplex.CompareNoCase("ON") == 0) || (FullDuplex.CompareNoCase("TRUE") == 0))
     {
         m_FullDuplex = TRUE;
