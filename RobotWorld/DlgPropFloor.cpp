@@ -373,12 +373,13 @@ void CDlgPropFloor::OnButFindSlipCompensation()
     if (TaskResult == TR_TaskComplete)
     {
         m_edtApproximateSlipCompensation.Format("%f", m_Robot->SlipPercent((float)HeadingCorrectionFactor));
-        UpdateData(FALSE);
     }
     else
     {
         m_edtApproximateSlipCompensation = "Error";
     }
+
+    UpdateData(FALSE);
 
     m_butEStop.ShowWindow(SW_HIDE);
     GetDlgItem(IDC_BUT_FIND_SLIP_COMPENSATION)->ShowWindow(SW_SHOW);
