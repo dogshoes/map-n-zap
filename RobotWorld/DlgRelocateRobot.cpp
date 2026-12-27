@@ -200,7 +200,16 @@ void CDlgRelocateRobot::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBa
 
     case SB_PAGELEFT:
         nPos = m_scrRobotHeading.GetScrollPos();
-        nPos -= cPageInc;
+
+        if (nPos <= cPageInc)
+        {
+            nPos = 0;
+        }
+        else
+        {
+            nPos -= cPageInc;
+        }
+
         m_scrRobotHeading.GetScrollRange(&Min, &Max);
 
         if (nPos < (UINT)Min)
