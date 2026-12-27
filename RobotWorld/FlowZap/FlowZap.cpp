@@ -88,6 +88,7 @@ CFlowZap::CFlowZap(CWnd* pParent /*=NULL*/, CExecutableRWGraphicObjectList* Exec
     m_Playing = false;
     m_SubProgramWindow = NULL;
     m_IsSubroutineWindow = false;
+    m_hAccelerators = LoadAccelerators(AfxGetResourceHandle(), MAKEINTRESOURCE(IDR_MENU1));
 
     m_ExecutableObjectList = ExecutableObjectList;
 
@@ -1641,23 +1642,16 @@ void CFlowZap::PaintArrows(CPaintDC *dc)
 
 void CFlowZap::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
-    if (m_SelectedInstruction != NULL)
-    {
-        RemoveInstruction(m_SelectedInstruction);
-    }
-
-    m_SelectedInstruction = NULL;
     CDialog::OnKeyUp(nChar, nRepCnt, nFlags);
 }
 
 void CFlowZap::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
-    if (m_SelectedInstruction != NULL)
+    if (nChar == VK_DELETE)
     {
-        RemoveInstruction(m_SelectedInstruction);
+        OnInstructionDelete();
     }
 
-    m_SelectedInstruction = NULL;
     CDialog::OnKeyDown(nChar, nRepCnt, nFlags);
 }
 
@@ -5064,7 +5058,31 @@ BOOL CFlowZap::PreTranslateMessage(MSG* pMsg)
         // Let the ToolTip process this message.
         m_tooltip.RelayEvent(pMsg);
     }
+
+    if (TranslateShortcut(pMsg))
+    {
+        return TRUE;
+    }
+
     return CDialog::PreTranslateMessage(pMsg);	// CG: This was added by the ToolTips component.
+}
+
+// Runs the menu command for a keyboard shortcut.  The steps and the palette are
+// dialogs which would otherwise use up the key, so they call this as well.
+BOOL CFlowZap::TranslateShortcut(MSG* pMsg)
+{
+    if ((pMsg->message != WM_KEYDOWN) || m_IsSubroutineWindow)
+    {
+        return FALSE;
+    }
+
+    // Ctrl+C copies the text in a text box
+    if ((pMsg->wParam == 'C') && (::SendMessage(pMsg->hwnd, WM_GETDLGCODE, 0, 0) & DLGC_HASSETSEL))
+    {
+        return FALSE;
+    }
+
+    return ::TranslateAccelerator(m_hWnd, m_hAccelerators, pMsg);
 }
 
 

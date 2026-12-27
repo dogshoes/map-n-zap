@@ -227,6 +227,7 @@ class CFlowZap : public CDialog
         TProgramMode m_ProgramMode;
         void AdjustScrollBars(int windowHeight, int ClientHeight);
         virtual BOOL PreTranslateMessage(MSG* pMsg);
+        BOOL TranslateShortcut(MSG* pMsg);
 
 
 
@@ -309,6 +310,7 @@ class CFlowZap : public CDialog
         void SetActiveRobot(CRobot* Robot);
         CRobot* m_ActiveRobot;
         bool m_IsSubroutineWindow;
+        HACCEL m_hAccelerators;
         int m_Origional_Origin;
         CInstruction* MakeExternalOutputFromFile(CStringList* words);
         bool m_Playing;
