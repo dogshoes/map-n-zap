@@ -68,7 +68,7 @@ CDlgJoystickControl::CDlgJoystickControl()
     //{{AFX_DATA_INIT(CDlgJoystickControl)
     m_edtJoystickOrientation = _T("0");
     m_Enable = FALSE;
-    m_RobotCoordinates = -1;
+    m_RobotCoordinates = 0;
     //}}AFX_DATA_INIT
     m_Responsiveness = 0;
     m_TurnGain = 0;
@@ -464,11 +464,7 @@ void CDlgJoystickControl::SetEnable(BOOL Enable)
             m_radRobotCoordinates.EnableWindow(TRUE);
             m_radWorldCoordinates.EnableWindow(TRUE);
             m_sliResponsiveness.EnableWindow(TRUE);
-
-            if (m_RobotCoordinates)
-            {
-                m_sliTurnGain.EnableWindow(TRUE);
-            }
+            m_sliTurnGain.EnableWindow(TRUE);
         }
         else
         {
