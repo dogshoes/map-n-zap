@@ -3415,11 +3415,12 @@ CFlowZap* CFlowZap::OpenSubProgramWindow(CString filename)
     wnd->Create(IDD_FLOWZAP, this);
     CRect r;
     GetWindowRect(&r);
-    wnd->SetWindowText("FlowZap [" + filename + "]");
     wnd->MoveWindow(r.TopLeft().x + 25, r.TopLeft().y + 25, r.Width(), r.Height(), TRUE);
 
 
     wnd->CloseFile();  // Close the default file
+    // Set the title after CloseFile, since CloseFile sets it to empty
+    wnd->SetWindowText("FlowZap [" + filename + "]");
     CStdioFile *file = OpenFileForReading(filename);
 
     if (file != NULL)
