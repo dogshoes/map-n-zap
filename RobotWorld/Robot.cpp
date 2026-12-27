@@ -4155,8 +4155,10 @@ void CRobot::SearchArea(robRECT Area)
         }
     }
 
-    SwatchStart.x += cRRWidth / 2 * cos(NextSwatchHeading) + cRRWidth * cos(SearchHeading);
-    SwatchStart.y += cRRWidth / 2 * sin(NextSwatchHeading) + cRRWidth * sin(SearchHeading);
+    /*Keep each pass away from the ends of the area.  In a small area, stay in the middle.*/
+    double SwatchInset = min(cRRWidth, (CurrentSwatchLine.Vertical ? Area.Height() : Area.Width()) / 2);
+    SwatchStart.x += cRRWidth / 2 * cos(NextSwatchHeading) + SwatchInset * cos(SearchHeading);
+    SwatchStart.y += cRRWidth / 2 * sin(NextSwatchHeading) + SwatchInset * sin(SearchHeading);
     bool done = false;
     int Sign = 1;
 
@@ -4199,8 +4201,8 @@ void CRobot::SearchArea(robRECT Area)
 
         SearchPath = new CCTDPath();
         SearchPath->AddPoint(GetHandlePosition(cFollowCTDPathHandleLength));
-        SwatchStart.x += (Area.Width() - 2 * cRRWidth) * cos(SearchHeading);
-        SwatchStart.y += (Area.Height() - 2 * cRRWidth) * sin(SearchHeading);
+        SwatchStart.x += (Area.Width() - 2 * SwatchInset) * cos(SearchHeading);
+        SwatchStart.y += (Area.Height() - 2 * SwatchInset) * sin(SearchHeading);
         SearchPath->AddPoint(SwatchStart);
         robPOINT P1, P2, BeginningNextPath;
 
