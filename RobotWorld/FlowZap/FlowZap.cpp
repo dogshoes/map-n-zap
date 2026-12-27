@@ -217,8 +217,6 @@ BEGIN_MESSAGE_MAP(CFlowZap, CDialog)
     ON_WM_CANCELMODE()
     ON_WM_PAINT()
     ON_WM_CAPTURECHANGED()
-    ON_WM_KEYUP()
-    ON_WM_KEYDOWN()
     ON_WM_CLOSE()
     ON_COMMAND(ID_VIEW_CONDENSED, OnViewCondensed)
     ON_COMMAND(ID_INSTRUCTION_DELETE, OnInstructionDelete)
@@ -1639,21 +1637,6 @@ void CFlowZap::PaintArrows(CPaintDC *dc)
 }
 
 
-
-void CFlowZap::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
-{
-    CDialog::OnKeyUp(nChar, nRepCnt, nFlags);
-}
-
-void CFlowZap::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
-{
-    if (nChar == VK_DELETE)
-    {
-        OnInstructionDelete();
-    }
-
-    CDialog::OnKeyDown(nChar, nRepCnt, nFlags);
-}
 
 
 
@@ -5076,8 +5059,8 @@ BOOL CFlowZap::TranslateShortcut(MSG* pMsg)
         return FALSE;
     }
 
-    // Ctrl+C copies the text in a text box
-    if ((pMsg->wParam == 'C') && (::SendMessage(pMsg->hwnd, WM_GETDLGCODE, 0, 0) & DLGC_HASSETSEL))
+    // Ctrl+C and Delete copy and delete the text in a text box
+    if (((pMsg->wParam == 'C') || (pMsg->wParam == VK_DELETE)) && (::SendMessage(pMsg->hwnd, WM_GETDLGCODE, 0, 0) & DLGC_HASSETSEL))
     {
         return FALSE;
     }

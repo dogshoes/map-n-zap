@@ -263,8 +263,6 @@ class CFlowZap : public CDialog
         afx_msg void OnCancelMode();
         afx_msg void OnPaint();
         afx_msg void OnCaptureChanged(CWnd *pWnd);
-        afx_msg void OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags);
-        afx_msg void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);
         afx_msg void OnClose();
         afx_msg void OnViewCondensed();
         afx_msg void OnInstructionDelete();
