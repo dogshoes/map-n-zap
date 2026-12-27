@@ -196,8 +196,8 @@ BOOL CGoto::OnInitDialog()
     m_BlackBorder.MoveWindow(0, 0, windRect.Width(), windRect.Height(), TRUE);
 
 
-    m_LabelName.AddString("[CHOOSE TARGET]");
-    m_LabelName.SelectString(-1, "[CHOOSE TARGET]");
+    m_LabelName.AddString("[CHOOSE HOTSPOT]");
+    m_LabelName.SelectString(-1, "[CHOOSE HOTSPOT]");
 
     m_SpeedControl.SetRange(20, 100);
     m_SpeedControl.SetPos(80);
@@ -341,7 +341,7 @@ void CGoto::RemoveLabel(CString OldCaption)
 
     if (currentValue == OldCaption)
     {
-        m_LabelName.SelectString(-1, "[CHOOSE TARGET]");
+        m_LabelName.SelectString(-1, "[CHOOSE HOTSPOT]");
     }
 }
 

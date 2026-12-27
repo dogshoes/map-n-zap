@@ -291,6 +291,9 @@ void CVacuum::ChangeVacuumPatch(CString OldCaption, CString NewCaption)
 
 void CVacuum::RemovePatch(CString OldCaption)
 {
+    CString currentValue;
+    m_PatchList.GetWindowText(currentValue);
+
     int result = m_PatchList.FindStringExact(-1, OldCaption);
 
     if (result != CB_ERR)
@@ -298,6 +301,10 @@ void CVacuum::RemovePatch(CString OldCaption)
         m_PatchList.DeleteString(result);
     }
 
+    if (currentValue == OldCaption)
+    {
+        m_PatchList.SelectString(-1, "[CHOOSE VACUUM PATCH]");
+    }
 }
 
 
