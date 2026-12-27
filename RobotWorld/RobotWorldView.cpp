@@ -3791,6 +3791,8 @@ void CRobotWorldView::New()
     m_SelectedGraphicObject = NULL;
     m_DraggingRect = false;
     m_DragLine = false;
+    m_CurrentLinePath = NULL;
+    m_LinePathFrom = NULL;
     m_MouseMode = mmDefault;
     m_HomeBase = NULL;
 
@@ -5195,6 +5197,19 @@ void CRobotWorldView::DeleteSelectedGraphicObject()
         if (m_SelectedGraphicObject != m_HomeBase)
         {
             GetDocument()->SetModifiedFlag();
+
+            /*An unfinished line path can't go on using the deleted object*/
+            if (m_SelectedGraphicObject == m_CurrentLinePath)
+            {
+                m_CurrentLinePath = NULL;
+                m_LinePathFrom = NULL;
+                m_DragLine = false;
+            }
+            else if (m_SelectedGraphicObject == m_LinePathFrom)
+            {
+                m_LinePathFrom = NULL;
+            }
+
             m_SelectedGraphicObject->OnErase();
             m_ProbabilityGrid->m_RWGraphicObjectList->Remove(m_SelectedGraphicObject);
             m_SelectedGraphicObject = NULL;
