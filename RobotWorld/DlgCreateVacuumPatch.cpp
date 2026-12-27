@@ -285,7 +285,8 @@ void CDlgCreateVacuumPatch::DrawVacuumPatch()
 {
     if (m_VacuumPath != NULL)
     {
-        CDC* pDC = GetDC();
+        CClientDC dc(this);
+        CDC* pDC = &dc;
 
         CBrush ArrowBrush(COLORREF(0));
         //		CBrush BorderBrush(COLORREF(0x0));
