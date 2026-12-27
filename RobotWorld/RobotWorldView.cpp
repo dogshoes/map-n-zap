@@ -3970,7 +3970,8 @@ LRESULT CRobotWorldView::OnRobotShowFindPath(WPARAM state, LPARAM path)
     //	static Path* OldPath = NULL;
     Path* FoundPath = (Path*)path;
 
-    CDC* pdc = GetDC();
+    CClientDC dc(this);
+    CDC* pdc = &dc;
     CPen PathPen(PS_SOLID, 1, cFindPathPenColor);
     CPen* OldPen = pdc->SelectObject(&PathPen);
     int OldROP2 = pdc->SetROP2(R2_XORPEN);
