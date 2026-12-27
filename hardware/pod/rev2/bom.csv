@@ -1,0 +1,25 @@
+ref,qty,value,part or marking,package,confidence,notes
+U1,1,RS-232 transceiver,"Maxim MAX232CWE, date 9936",SO-16 wide,read,one driver and one receiver used
+U2,1,Op-amp follower,A13 = National LMV321M5,SOT-23-5,read,marking confirmed in TI datasheet; drives transmitter DATA at 0-3 V
+U3,1,SPDT RF switch,G1B = NEC uPG152TA,SOT-23-6,read,obsolete; marking and pinout from a search result and NEC datasheet
+U4,1,Hex Schmitt inverter,"ST 74AC14, 90A823",SO-14,read,two of six gates used
+VR1,1,5 V 100 mA regulator,8C = ST L78L05ABU,SOT-89,read,input at least 7 V; supplied by the 9 V adapter
+J1,1,"FM transmitter, 903.37 MHz","Linx TXM-900-HP series, probably HP-II (board marked TAA-1, (c) 199x Linx)",10-pin SIP,inferred,family and pinout match; suffix not visible; obsolete
+J4,1,"FM receiver, 903.37 MHz","Linx RXM-900-HP series, probably HP-II",18-pin SIP,inferred,family and pinout match; suffix not visible; obsolete
+J2,1,Antenna jack,"RP-SMA, vertical, 5-pin through-hole",5.08 mm square posts,read,male pin inside male-thread body = reverse polarity
+P1,1,Serial connector,"4-contact modular jack, right angle",4P4C footprint,read,"0.05 in stagger, two 3.25 mm posts"
+P2,1,DC power jack,"right angle, 3 slots; hole pattern matches CUI PJ-102A within 0.1 mm",through-hole,read,"centre positive; 2.1 mm pin, going by the adapter plug"
+D1,1,Switching diode,1N4148 type,MiniMELF,inferred,cathode band toward U1 receiver output
+R1,1,13k,133,0805,read,matches Linx 13k/20k divider
+R2,1,20k,203,0805,read,
+R3,1,27k,273,0805,read,"transmit hang time, with C14"
+C3,1,22 uF 16 V,22 16A 8A4,SMD aluminium,read,negative stripe toward the ground via
+C2,1,0.1 uF 35 V,V104,tantalum A,read,positive to 5 V
+"C5,C6,C7,C8",4,1 uF 16 V,CA6,tantalum A,read,"MAX232 charge pump; C5 returns to 5 V, not ground. C6 and C8 see about 9 V; use 25 V X7R ceramic in a new build"
+"C1,C4,C15",3,0.1 uF ceramic,"unmarked, tan body",0805,inferred,"decoupling; X7R, 50 V for C1 (sees up to 16.5 V), 16 V or more for the others. ST suggests 0.33 uF for C1 and TI 1 uF for C4; both are fine in a new build"
+C14,1,0.1 uF ceramic,"unmarked, tan body",0805,inferred,"sets transmit hang time with R3; same look as C1/C4/C15 and fits the timing calculation. X7R 10% 16 V or more, not Y5V"
+"C9,C10",2,1000 pF ceramic,"unmarked, brown body",0805,inferred,"RF bypass on the switch control lines; value from the NEC test circuit; X7R or C0G, 50 V"
+"C11,C12,C13",3,51 pF ceramic,"unmarked, pink body",0805,inferred,"series DC blocks at 903 MHz; value from the NEC test circuit; C0G/NP0, 50 V; 47 to 56 pF is equivalent"
+"FIL1,FIL2",2,Ferrite bead,"Steward (now Laird) 28F0121-0SR ferrite bead, unmarked","1612 (4.06 x 3.05 mm)",inferred,"in series with the serial lines; part number from the FCC schematic of the earlier rev 0.1 board"
+PCB,1,"2 layer, 118 x 74 mm",EPD REV 2,,read,six 3.5 mm holes: 44.45 mm apart along the long sides and 63.5 mm across; 1.6 mm thick (measured)
+PS1,1,"Wall adapter, 9 V DC 200 mA, unregulated","CUI Stack DPD090020-P5, model DV-9200",2.1 x 5.5 mm plug,read,off board; plug size from a later datasheet; measure polarity before use

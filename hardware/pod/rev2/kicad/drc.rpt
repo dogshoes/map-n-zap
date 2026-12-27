@@ -1,0 +1,189 @@
+** Drc report for cye_radio_pod_rev2.kicad_pcb **
+** Created on 2026-12-27T02:39:49+0000 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 55 DRC violations **
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(118.1100 mm, 46.9900 mm): Via [RXD] on F.Cu - B.Cu
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(146.2490 mm, 22.2582 mm): Segment on Edge.Cuts
+    @(132.7150 mm, 59.4360 mm): Segment of P2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(146.2490 mm, 22.2582 mm): Segment on Edge.Cuts
+    @(146.1770 mm, 59.4360 mm): Segment of P2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(146.2490 mm, 22.2582 mm): Segment on Edge.Cuts
+    @(146.1770 mm, 71.1200 mm): Segment of P2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(146.2490 mm, 22.2582 mm): Segment on Edge.Cuts
+    @(131.6990 mm, 38.4810 mm): Segment of P1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(146.2490 mm, 22.2582 mm): Segment on Edge.Cuts
+    @(146.1770 mm, 38.4810 mm): Segment of P1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(146.2490 mm, 22.2582 mm): Segment on Edge.Cuts
+    @(146.1770 mm, 53.7210 mm): Segment of P1 on F.Silkscreen
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(114.3000 mm, 43.0530 mm): Footprint D1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(136.4742 mm, 79.2226 mm): Footprint VR1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(136.6308 mm, 63.9445 mm): Footprint P2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(137.3674 mm, 46.2703 mm): Footprint P1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(87.0077 mm, 27.3812 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(81.9150 mm, 57.9120 mm): Footprint C11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(131.4577 mm, 90.8812 mm): Footprint H6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(116.2050 mm, 58.6105 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(89.7890 mm, 48.8950 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(108.5850 mm, 61.3410 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(126.7079 mm, 50.1650 mm): Footprint FIL2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(86.8045 mm, 59.3090 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(108.5850 mm, 55.6260 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(129.5400 mm, 79.5020 mm): Footprint C2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(141.8590 mm, 79.1845 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(75.6539 mm, 52.8320 mm): Footprint C13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(126.7079 mm, 45.0850 mm): Footprint FIL1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(118.1100 mm, 43.5610 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(80.7085 mm, 52.8320 mm): Footprint C10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(114.1730 mm, 29.0830 mm): Footprint U4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(75.6920 mm, 59.6900 mm): Footprint C12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(114.4905 mm, 36.0680 mm): Footprint C15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(87.0077 mm, 90.8812 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(113.0300 mm, 70.2310 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(120.6500 mm, 70.2310 mm): Footprint C8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(42.5577 mm, 27.3812 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(131.4577 mm, 27.3812 mm): Footprint H5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(42.5577 mm, 90.8812 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(121.1580 mm, 36.0680 mm): Footprint C14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(116.8400 mm, 70.2310 mm): Footprint C6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(109.2200 mm, 70.2310 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(77.5462 mm, 56.5150 mm): Footprint U3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(123.8250 mm, 79.1210 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(113.0935 mm, 50.0380 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(54.6100 mm, 63.5000 mm): Footprint J4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(80.6450 mm, 63.5635 mm): Footprint C9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_pod'.
+    Local override; warning
+    @(104.0511 mm, 59.3725 mm): Footprint U2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(79.0878 mm, 59.3864 mm): Reference field of C11
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(83.0072 mm, 55.6260 mm): Segment of C11 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(106.0471 mm, 60.9320 mm): Reference field of R2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(83.1850 mm, 63.5000 mm): Segment of J2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.0072 mm, 60.2742 mm): Segment of C11 on F.Silkscreen
+    @(83.1850 mm, 63.5000 mm): Segment of J2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(84.1248 mm, 53.0098 mm): Segment on F.Silkscreen
+    @(85.4456 mm, 52.4823 mm): Reference field of C10
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(80.8228 mm, 55.6260 mm): Segment of C11 on F.Silkscreen
+    @(83.1850 mm, 63.5000 mm): Segment of J2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(91.4400 mm, 55.2450 mm): Segment of J2 on F.Silkscreen
+    @(92.4043 mm, 59.1898 mm): Reference field of J2
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(83.0072 mm, 55.6260 mm): Segment of C11 on F.Silkscreen
+    @(83.1850 mm, 63.5000 mm): Segment of J2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(81.7118 mm, 61.1378 mm): Segment of C9 on F.Silkscreen
+    @(82.3038 mm, 64.9605 mm): Reference field of C9
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(114.5286 mm, 37.9182 mm): Reference field of C15
+    @(116.9162 mm, 37.2110 mm): Segment of C15 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **
