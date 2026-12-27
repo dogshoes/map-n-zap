@@ -72,12 +72,13 @@ calibration is skipped.*/
 
     Robot->SetTouchedHomeBase(false);
     TTaskResult TaskResult = CWall::Calibrate(Robot, DPosition, DHeading);
-    Robot->ShowCalibrationSuccessfulDialog(*DPosition, *DHeading);
 
     if (TaskResult != TR_TaskComplete)
     {
         return TaskResult;
     }
+
+    Robot->ShowCalibrationSuccessfulDialog(*DPosition, *DHeading);
 
     if (Robot->GetTouchedHomeBase())
     {
@@ -93,7 +94,12 @@ calibration is skipped.*/
     else
     {
         TaskResult = CalibrateCorner(Robot, DPosition, DHeading);
-        Robot->ShowCalibrationSuccessfulDialog(*DPosition, *DHeading);
+
+        if (TaskResult == TR_TaskComplete)
+        {
+            Robot->ShowCalibrationSuccessfulDialog(*DPosition, *DHeading);
+        }
+
         Robot->SetTouchedHomeBase(false);
 
         if ((!m_Docking) && (TaskResult == TR_TaskComplete))
@@ -139,7 +145,12 @@ calibration is skipped.*/
             }
 
             TaskResult = CWall::Calibrate(Robot, DPosition, DHeading);
-            Robot->ShowCalibrationSuccessfulDialog(*DPosition, *DHeading);
+
+            if (TaskResult == TR_TaskComplete)
+            {
+                Robot->ShowCalibrationSuccessfulDialog(*DPosition, *DHeading);
+            }
+
             //			fprintf(stderr, "HomeBase Calibration, %5.2f, %5.2f, %8.5f\n", DPosition->x, DPosition->y, *DHeading);
             //			fprintf(stderr, "HomeBase Calibration, %5.2f, %5.2f, %8.5f\n", DPosition->x, DPosition->y, *DHeading);
             //			fprintf(stderr, "HomeBase Calibration, %5.2f, %5.2f, %8.5f\n", DPosition->x, DPosition->y, *DHeading);

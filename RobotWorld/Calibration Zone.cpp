@@ -1210,7 +1210,11 @@ TTaskResult CCornerWall::Calibrate(CRobot * Robot, robPOINT* DPosition, double* 
     }
 
     TaskResult = CWall::Calibrate(Robot, DPosition, DHeading);
-    Robot->ShowCalibrationSuccessfulDialog(*DPosition, *DHeading);
+
+    if (TaskResult == TR_TaskComplete)
+    {
+        Robot->ShowCalibrationSuccessfulDialog(*DPosition, *DHeading);
+    }
 
     //	fprintf(stderr, "Corner Calibration: %5.2f, %5.2f, %6.3f\n", DPosition->x, DPosition->y, *DHeading);
     //	fprintf(stderr, "Corner Calibration: %5.2f, %5.2f, %6.3f\n", DPosition->x, DPosition->y, *DHeading);
