@@ -196,10 +196,11 @@ float JoyDisplacementToMotionParam(int x, float n, float MinX, float MaxX, float
 
     if (n == 2)
     {
+        bool Negative = x < 0;
         x = ABS(x);
         y = (MaxParam - MinParam) / SQR((MaxX - MinX)) * (SQR(x) - 2 * MinX * x + SQR(MinX)) + MinParam;
 
-        if (x < 0)
+        if (Negative)
         {
             y = -y;
         }
