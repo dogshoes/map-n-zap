@@ -4621,10 +4621,23 @@ void CRobotWorldView::DoModalPropertySheet()
         if (Result == IDOK)
         {
             Robot->SetColor((TRobotColor)m_DlgPropRobotColor.GetRobotColor());
+            TJoystickControlType OldJoystickControlType = m_JoystickControlType;
+            float OldJoystickResponsiveness = m_JoystickResponsiveness;
+            float OldJoystickTurnGain = m_JoystickTurnGain;
             m_JoystickControlType = m_DlgJoystickControl.GetControlType();
             m_JoystickOrientation = m_DlgJoystickControl.GetOrientation();
             m_JoystickResponsiveness = m_DlgJoystickControl.GetResponsiveness();
             m_JoystickTurnGain = m_DlgJoystickControl.GetTurnGain();
+
+            /*The joystick settings are stored in the map*/
+            if ((m_JoystickControlType != OldJoystickControlType) ||
+                    ((m_JoystickControlType != jcNone) &&
+                     ((m_JoystickResponsiveness != OldJoystickResponsiveness) ||
+                      (m_JoystickTurnGain != OldJoystickTurnGain))))
+            {
+                GetDocument()->SetModifiedFlag();
+            }
+
             //		m_DlgMouseControls.GetMotorControlConstants(Kp, Ki, Kd, Kb, KPwm);
             //		Robot->SetMotorControlConstants(Kp, Ki, Kd, Kb, KPwm);
             SetFlipHandle(m_DlgPropGeneral.GetFlipHandle());
