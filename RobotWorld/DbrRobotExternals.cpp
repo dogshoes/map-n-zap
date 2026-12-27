@@ -126,9 +126,8 @@ BOOL CDbrRobotExternals::Create(CWnd *pParentWnd, UINT nIDTemplate, UINT nStyle,
 void CDbrRobotExternals::OnPaint()
 {
     CDialogBar::OnPaint();
-    CPaintDC dc(this); // device context for painting
-    CDC* pDC = GetDC();
-    PaintBackground(pDC);
+    CClientDC dc(this); // CDialogBar::OnPaint has already validated the window, so a CPaintDC would draw nothing
+    PaintBackground(&dc);
 }
 
 
