@@ -1716,20 +1716,24 @@ bool CFlowZap::OpenFile(CString FileName)
 {
     CStdioFile *siof = OpenFileForReading(FileName);
 
-    if (siof != NULL)
+    if ((siof != NULL) && m_FileIsOpen)
     {
-        if (m_FileIsOpen)
-        {
-            int reply = CloseFile();         // if a file is open, close (prompts for save)
+        // let go of the file, since the open program may be about to be saved to it
+        siof->Close();
+        delete siof;
 
-            if (reply == IDCANCEL)
-            {
-                siof->Close();
-                delete siof;
-                return false;
-            }
+        int reply = CloseFile();         // if a file is open, close (prompts for save)
+
+        if (reply == IDCANCEL)
+        {
+            return false;
         }
 
+        siof = OpenFileForReading(FileName);
+    }
+
+    if (siof != NULL)
+    {
         m_CurrentFileName = FileName;
         ParseFile(siof);
         siof->Close();
