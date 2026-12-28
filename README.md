@@ -51,3 +51,5 @@ The **[RobotWorld/FlowZap](RobotWorld/FlowZap)** directory contains the source c
 The **[RRRCom](RRRCom)** directory contains the source code for the CyeCom.ocx control which provides an API to control the Cye robot.
 
 The **[RRRSrv](RRRSrv)** directory contains the source code for the CyeSrv.exe radio interface and communications server.
+
+The **[tools/mock-robot](tools/mock-robot)** directory contains a mock robot for testing Map-N-Zap on Linux without a Cye.
