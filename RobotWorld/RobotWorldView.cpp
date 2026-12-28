@@ -2747,7 +2747,7 @@ void CRobotWorldView::OnLButtonUp(UINT nFlags, CPoint point)
             NewLabel->SetEntryPoint(RobotPoint);
             NewLabel->SetCaption(DlgProperties.GetName());
             NewLabel->SetNumberOfClaps(DlgProperties.GetNumberOfClaps());
-            NewLabel->SetVisible(true);
+            m_ProbabilityGrid->m_RWGraphicObjectList->ShowObjects(goPosition, true);
             RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_UPDATENOW);
             GetDocument()->SetModifiedFlag();
         }
