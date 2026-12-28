@@ -17,8 +17,8 @@ Q?,1,,3-lead part beside J2; marking not visible,"TO-220 size, full plastic body
 Q3,1,NPN transistor,"1AM = MMBT3904LT1, partly clear",SOT-23,inferred,between R27 and R28 at the right encoder
 Q?a,1,NPN transistor,"1AM = MMBT3904LT1, partly clear",SOT-23,inferred,between R29 and R30 at the right encoder; designator hidden
 K1,1,"Relay, 12 V coil",Siemens T7CS5D-12,through-hole,read,"date 9930; D7 is next to it, probably across the coil"
-J1,1,"FM transmitter, 903.37 MHz",Linx TXM-900-HP series (board marked TAA),10-pin SIP,inferred,same family as the pod; carries an LMX2316
-J5,1,"FM receiver, 903.37 MHz",Linx RXM-900-HP series,18-pin SIP,inferred,"same family as the pod; carries an LMX2316 and an SA636DK, like the rev 1 pod receiver"
+J1,1,"FM transmitter, 903.37 MHz","Linx TXM-900-HP series (board marked TAA, (c) Linx)",10-pin SIP,inferred,"same family as the pods; the visible side closely matches the rev 2 pod transmitter (marked TAA-1), not rev 1; carries an LMX2316. HP or HP-II is not known: any label is on the hidden side, and to see it you must desolder the module"
+J5,1,"FM receiver, 903.37 MHz",Linx RXM-900-HP series,18-pin SIP,inferred,"same family as the pods; the visible side closely matches the rev 2 pod receiver; carries an LMX2316, an SA636DK and an M2001. The rev 1 receiver has the same chips on a different board. HP or HP-II is not known, as for J1"
 J2,1,Expansion port,8-contact modular jack,8P8C,read,pinout is in the Probotics FAQ
 J4,1,Battery wire,,wire hole,read,goes to the battery terminal with the red mark; both battery wires are black
 J6,1,Charging contact wire,"bare wire end, black sleeve",wire hole,read,"presses against a case screw, which is the outside charging contact; no solder or terminal. Polarity not measured"
