@@ -1399,8 +1399,6 @@ void CMainFrame::OnFzcDropdownComFlowzapFile()
     bool Done = false;
 
     CComboBox* comFileList = m_wndFlowZapControl.GetComFileList();
-    CString OldSelection;
-    comFileList->GetWindowText(OldSelection);
     comFileList->ResetContent();
 
     //	CStringList FilesList;
@@ -1416,13 +1414,8 @@ void CMainFrame::OnFzcDropdownComFlowzapFile()
         FindClose(FileHandle);
     }
 
-    int OldSelIndex = comFileList->FindString(0, OldSelection);
-
-    if (OldSelIndex >= 0)
-    {
-        comFileList->SetCurSel(OldSelIndex);
-    }
-
+    // The open file may not be in this folder
+    OnFzcChangeFileOpen(m_OldFzcFile);
 
     //	m_wndFlowZapControl.DlgDirListComboBox((char*)FileFilter, ID_COM_FLOWZAP_FILE, 0, 0);
     /*	CComboBox* comFileList = m_wndFlowZapControl.GetComFileList();

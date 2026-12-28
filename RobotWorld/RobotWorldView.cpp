@@ -5132,6 +5132,7 @@ void CRobotWorldView::LoadCyeSample(TCyeSample Sample)
             return;
         }
 
+        OnFlowZapChangeFileOpen(strFlowZapFile.Mid(strFlowZapFile.ReverseFind('\\') + 1));
         m_DlgFlowZap->ShowWindow(SW_SHOW);
 
         AfxGetApp()->WinHelp(HelpId);
