@@ -145,6 +145,7 @@ CFlowZap::CFlowZap(CWnd* pParent /*=NULL*/, CExecutableRWGraphicObjectList* Exec
 
     // this is for executing programs
     m_ExecuteControl = NULL;
+    m_OrigionalPointerLocation = NULL;
 
 
     /*
@@ -5523,6 +5524,15 @@ void CFlowZap::OnPlayStop()
     //	m_PlayButton.SetFocus();
     //	m_PauseButton.EnableWindow(FALSE);
     //	m_StopButton.EnableWindow(FALSE);
+#ifdef ROBOT_WORLD_PROJECT
+
+    // Nothing to stop, and no start marker position to put back.  The active robot stays set until the program has finished.
+    if (!m_Playing && (GetActiveRobot() == NULL))
+    {
+        return;
+    }
+
+#endif
     Stop();
     m_Playing = false;
     m_Pause = false;
