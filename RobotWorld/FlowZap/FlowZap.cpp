@@ -5543,6 +5543,19 @@ void CFlowZap::OnDestroy()
 
     CRect FlowZapRect;
     GetWindowRect(FlowZapRect);
+
+    /*A minimized window is parked off the screen, so save its normal position instead*/
+    if (IsIconic())
+    {
+        WINDOWPLACEMENT Placement;
+        Placement.length = sizeof(Placement);
+
+        if (GetWindowPlacement(&Placement))
+        {
+            FlowZapRect = Placement.rcNormalPosition;
+        }
+    }
+
     AfxGetApp()->WriteProfileInt(FLOWZAP_WINDOW_SECTION, "TOP", FlowZapRect.top);
     AfxGetApp()->WriteProfileInt(FLOWZAP_WINDOW_SECTION, "LEFT", FlowZapRect.left);
     AfxGetApp()->WriteProfileInt(FLOWZAP_WINDOW_SECTION, "BOTTOM", FlowZapRect.bottom);
