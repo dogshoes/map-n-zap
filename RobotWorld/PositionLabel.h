@@ -64,7 +64,7 @@ class CPositionLabel : public CExecutableRWGraphicObject
         void Resize(TFrameSide DragSide, robPOINT point);
         void Move(robPOINT TopCorner);
         virtual void Draw(CRect ProbabilityGridUpdateRect, LPDIRECTDRAWSURFACE3 BackBuffer, CProbabilityGrid* ProbGrid);
-        void EditProperties(void);
+        bool EditProperties(void);
         CPositionLabel();
         void SetBounds(robRECT bounds);
         virtual ~CPositionLabel();

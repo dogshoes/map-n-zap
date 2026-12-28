@@ -64,7 +64,7 @@ class CLinePath : public CExecutableRWGraphicObject
         bool InsideExecuteZone(robPOINT point, float WorldPointsPerPixel);
         bool InsideObject(robPOINT point, float WorldPointsPerPixel);
         TTaskResult SpecialFunction(CRobot * Robot, short Speed);
-        void EditProperties(void);
+        bool EditProperties(void);
         unsigned int GetZLayer(void)
         {
             return 140;

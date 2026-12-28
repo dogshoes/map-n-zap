@@ -5189,10 +5189,13 @@ void CRobotWorldView::EditSelectedGraphicObject()
 {
     if (m_SelectedGraphicObject != NULL)
     {
-        m_SelectedGraphicObject->EditProperties();
+        if (m_SelectedGraphicObject->EditProperties())
+        {
+            GetDocument()->SetModifiedFlag();
+        }
+
         m_SelectedGraphicObject->SetEditMode(emNone);
         m_SelectedGraphicObject = NULL;
-        GetDocument()->SetModifiedFlag();
         RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_NOERASE | RDW_UPDATENOW);
     }
 }

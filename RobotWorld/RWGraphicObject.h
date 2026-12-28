@@ -107,9 +107,9 @@ class CRWGraphicObject : public CObject
         {
             m_IsVisible = Visible;
         };
-        virtual void EditProperties(void)
+        virtual bool EditProperties(void)	// returns true if the object was changed
         {
-            return;
+            return false;
         };
         virtual unsigned short MinWidth(void)
         {

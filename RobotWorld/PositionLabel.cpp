@@ -73,7 +73,7 @@ CPositionLabel::~CPositionLabel()
     }
 }
 
-void CPositionLabel::EditProperties()
+bool CPositionLabel::EditProperties()
 {
     CDlgExecutableObjectGeneralProperties DlgProperties;
     DlgProperties.SetName(m_Caption);
@@ -85,7 +85,10 @@ void CPositionLabel::EditProperties()
         /*Change the label name*/
         SetCaption(DlgProperties.GetName());
         SetNumberOfClaps(DlgProperties.GetNumberOfClaps());
+        return true;
     }
+
+    return false;
 
     //	CDlgLabelName DlgLabelName;
     //	DlgLabelName.m_edtLabelName = m_Caption;
