@@ -174,7 +174,7 @@ BOOL CDlgAddHomeBase::OnInitDialog()
     //	SetCornerSize(m_CornerSize);
     if (m_dcDisplayMemory.GetSafeHdc() == NULL)
     {
-        if (!m_dcDisplayMemory.CreateCompatibleDC(GetDC()))
+        if (!m_dcDisplayMemory.CreateCompatibleDC(NULL))
         {
             AfxMessageBox("CreateCalibrationWall1 CreateCompatibleDC failed");
         }
@@ -215,7 +215,7 @@ void CDlgAddHomeBase::DrawRobot(double Heading)
 {
     UpdateData(TRUE);
     //	if (!m_chkCornerCalibration) return;
-    CDC* dc = GetDC(); // device context for painting
+    CClientDC dc(this); // device context for painting
     //	if (Heading == 360) Heading = 0;
     //	Heading = DegreeToRadian(Heading);
     //	Heading = BringAngleInRange(Heading);
@@ -247,7 +247,7 @@ void CDlgAddHomeBase::DrawRobot(double Heading)
         AfxMessageBox("FindHomebaseCorner SelectObject Error");
     }
 
-    dc->BitBlt(xCenter, yCenter, rcRect.Width(), rcRect.Height(), &m_dcDisplayMemory, rcRect.left, rcRect.top, SRCCOPY);
+    dc.BitBlt(xCenter, yCenter, rcRect.Width(), rcRect.Height(), &m_dcDisplayMemory, rcRect.left, rcRect.top, SRCCOPY);
     //	dc->BitBlt(0, 0, ClientRect.Width(), ClientRect.Height(), &m_dcDisplayMemory, 0, 0, SRCCOPY );
     m_dcDisplayMemory.SelectObject(temp);
 }
