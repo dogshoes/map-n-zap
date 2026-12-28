@@ -80,7 +80,7 @@ BOOL CDlgOrientHomebase::OnInitDialog()
 
     if (m_dcDisplayMemory.GetSafeHdc() == NULL)
     {
-        if (!m_dcDisplayMemory.CreateCompatibleDC(GetDC()))
+        if (!m_dcDisplayMemory.CreateCompatibleDC(NULL))
         {
             AfxMessageBox("Relocate Robot CreateCompatibleDC failed");
         }
@@ -112,7 +112,7 @@ void CDlgOrientHomebase::UpdateHeading(double Heading)
     const unsigned long cBmpFramePerLine = 5;
     const unsigned long cTotalFrames = 40;
 
-    CDC* dc = GetDC(); // device context for painting
+    CClientDC dc(this); // device context for painting
     //	if (Heading == 360) Heading = 0;
     //	Heading = DegreeToRadian(Heading);
     //	Heading = BringAngleInRange(Heading);
@@ -141,7 +141,7 @@ void CDlgOrientHomebase::UpdateHeading(double Heading)
         AfxMessageBox("OrientHomebase SelectObject Error");
     }
 
-    dc->BitBlt(ClientRect.left, ClientRect.top, rcRect.Width(), rcRect.Height(), &m_dcDisplayMemory, rcRect.left, rcRect.top, SRCCOPY);
+    dc.BitBlt(ClientRect.left, ClientRect.top, rcRect.Width(), rcRect.Height(), &m_dcDisplayMemory, rcRect.left, rcRect.top, SRCCOPY);
     m_dcDisplayMemory.SelectObject(temp);
 }
 

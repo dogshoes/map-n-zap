@@ -100,7 +100,7 @@ BOOL CDlgRelocateRobot::OnInitDialog()
 
     if (m_dcDisplayMemory.GetSafeHdc() == NULL)
     {
-        if (!m_dcDisplayMemory.CreateCompatibleDC(GetDC()))
+        if (!m_dcDisplayMemory.CreateCompatibleDC(NULL))
         {
             AfxMessageBox("Relocate Robot CreateCompatibleDC failed");
         }
@@ -330,7 +330,7 @@ void CDlgRelocateRobot::UpdateHeading(float Heading)
     const unsigned long cBmpFramePerLine = 5;
     const unsigned long cTotalFrames = 40;
 
-    CDC* dc = GetDC(); // device context for painting
+    CClientDC dc(this); // device context for painting
 
     if (Heading == 360)
     {
@@ -360,7 +360,7 @@ void CDlgRelocateRobot::UpdateHeading(float Heading)
         AfxMessageBox("Relocate Robot SelectObject Error");
     }
 
-    dc->BitBlt(ClientRect.left, ClientRect.top, rcRect.Width(), rcRect.Height(), &m_dcDisplayMemory, rcRect.left, rcRect.top, SRCCOPY);
+    dc.BitBlt(ClientRect.left, ClientRect.top, rcRect.Width(), rcRect.Height(), &m_dcDisplayMemory, rcRect.left, rcRect.top, SRCCOPY);
     m_dcDisplayMemory.SelectObject(temp);
     /*Update the view's robot*/
     robPOINT RobotPosition;
