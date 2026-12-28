@@ -100,6 +100,7 @@ class CBranch : public CInstruction
         afx_msg void OnLButtonUp(UINT nFlags, CPoint point);
         afx_msg void OnSelchangeCondition();
         afx_msg void OnChangeTime();
+        afx_msg void OnKillfocusTime();
         afx_msg void OnSelchangeTimeLength();
         afx_msg void OnSelchangeWaitForInput();
         afx_msg void OnChangeWaitTriggerLevel();
