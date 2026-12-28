@@ -301,7 +301,15 @@ void CCue::OnMouseMove(UINT nFlags, POINT point)
 void CCue::OnLButtonDbClk(CPoint point)
 {
     CFlowZap *fc = ((CFlowZap *)m_Parent);
-    ptr = fc->GetInstructionAtPixel(point);
+    CInstruction *in = fc->GetInstructionAtPixel(point);
+
+    // the click may be below the last step
+    if (in == NULL)
+    {
+        return;
+    }
+
+    ptr = in;
     CString SoundPath = GetApplicationPath();
     SoundPath += "/sounds/choice.wav";
 
