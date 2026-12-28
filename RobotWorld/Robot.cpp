@@ -2459,8 +2459,8 @@ TTaskResult CRobot::CalibrateFloorSurface(int* HCF, bool ShowEStop)
 {
     ASSERT(HCF != NULL);
     TState OldState = GetState();
-    m_UpdateProbabilityGrid = false;
     TRobotInfo OldRobotInfo = GetRobotInfo();
+    m_UpdateProbabilityGrid = false;
     SetEStopVisible(ShowEStop);
     SetEnableRepositionOnUnknownObstacle(false);
     SetState(stCalibrating);
