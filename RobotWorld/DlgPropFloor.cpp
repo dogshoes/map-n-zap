@@ -298,9 +298,9 @@ void CDlgPropFloor::SetNormalSlipPercent(float Slip)
 
 void CDlgPropFloor::SetThickSlipPercent(float Slip)
 {
-    if (Slip < 0)
+    if (Slip < cMinSlipPercent)
     {
-        Slip = 0;
+        Slip = cMinSlipPercent;
     }
     else if (Slip > cMaxSlipPercent)
     {
