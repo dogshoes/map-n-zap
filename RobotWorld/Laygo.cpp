@@ -372,11 +372,6 @@ void CLaygo::OnCancel()
         Configure(lgoComPortSearch + 1);
         break;
 
-    case lgoHomeBaseCreateState:
-    case lgoHomeBaseCreate2State:
-        CreateHomeBase();
-        break;
-
     default:
         CDialog::OnCancel();
         break;
