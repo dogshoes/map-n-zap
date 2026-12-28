@@ -72,6 +72,7 @@ void CRepeatLoop::CalculateLocation(CDialog *parent, int index, int maxIndex, in
     m_Top.SetRect(spine - 1, y2 - 1, 25 + w, y2 + 1);
     m_Bot.SetRect(spine - 1, y1 - 1, 25 + w, y1 + 1);
     m_Spine.SetRect(spine - 1, y2 - 1, spine + 1, y1 + 1);
+    m_Spine.NormalizeRect();	// y1 is above y2 when pointing to an earlier step
     m_Pointer.SetRect(25 + w - 12, y1 - 4, 25 + w, y1 + 4);
 
     m_ArrowVertices[0].x = 25 + w;
