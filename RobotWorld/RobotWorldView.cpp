@@ -3486,11 +3486,6 @@ void CRobotWorldView::Serialize(CArchive & ar)
             CStringList* LinePaths = new CStringList;
             m_ProbabilityGrid->m_ExecutableObjectList->GetCaptionLists(PositionLabelNames, CalibrationZoneLabelNames, VacuumPatchLabelNames, LinePaths);
 
-            if (m_HomeBase != NULL)
-            {
-                PositionLabelNames->AddHead(m_HomeBase->GetCaption());
-            }
-
             m_DlgFlowZap->SetLabelNames(PositionLabelNames);
             m_DlgFlowZap->SetVacuumPatches(VacuumPatchLabelNames);
             m_DlgFlowZap->SetCalibrationZones(CalibrationZoneLabelNames);
