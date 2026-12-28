@@ -4620,6 +4620,10 @@ void CRobotWorldView::DoModalPropertySheet()
 
         if (Result == IDOK)
         {
+            TRobotColor OldColor = Robot->GetColor();
+            bool OldShowCalibration = Robot->GetShowCalibrationSuccessfulDialog();
+            bool OldLearnRoom = Robot->GetLearnRoom();
+            TFloorType OldFloorType = Robot->GetFloorType();
             Robot->SetColor((TRobotColor)m_DlgPropRobotColor.GetRobotColor());
             TJoystickControlType OldJoystickControlType = m_JoystickControlType;
             float OldJoystickResponsiveness = m_JoystickResponsiveness;
@@ -4666,6 +4670,15 @@ void CRobotWorldView::DoModalPropertySheet()
             case 2:
                 Robot->SetFloorType(ftThickCarpet);
                 break;
+            }
+
+            /*These are stored in the map too*/
+            if ((Robot->GetColor() != OldColor) ||
+                    (Robot->GetShowCalibrationSuccessfulDialog() != OldShowCalibration) ||
+                    (Robot->GetLearnRoom() != OldLearnRoom) ||
+                    (Robot->GetFloorType() != OldFloorType))
+            {
+                GetDocument()->SetModifiedFlag();
             }
 
             //		if (m_DlgPropGeneral.GetTurnOffRobot()) Robot->TurnOffPower();
