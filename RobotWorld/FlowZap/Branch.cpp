@@ -270,12 +270,12 @@ CString CBranch::ToString()
         break;
 
     case bcInputGreater:
-        InstructionString.Format("If %s %s %3.1f V within %s %s then do step %d", cstrIfInput, cstrIfInputGreater, m_TriggerLevel, length, units,
+        InstructionString.Format("If %s %s %.2f V within %s %s then do step %d", cstrIfInput, cstrIfInputGreater, m_TriggerLevel, length, units,
                                  m_Loop->m_End->GetIndex() + 1);
         break;
 
     case bcInputLess:
-        InstructionString.Format("If %s %s %3.1f V within %s %s then do step %d", cstrIfInput, cstrIfInputLess, m_TriggerLevel, length, units,
+        InstructionString.Format("If %s %s %.2f V within %s %s then do step %d", cstrIfInput, cstrIfInputLess, m_TriggerLevel, length, units,
                                  m_Loop->m_End->GetIndex() + 1);
         break;
     }

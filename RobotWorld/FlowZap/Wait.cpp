@@ -253,12 +253,12 @@ CString CWait::ToString()
 
     case wcWaitUntilInputGreater:
         InputTrigger = m_TriggerLevel;
-        Selection.Format("%s %s %3.1f Volts", cstrWaitUntilInput, cstrWaitUntilInputIsGreater, InputTrigger);
+        Selection.Format("%s %s %.2f Volts", cstrWaitUntilInput, cstrWaitUntilInputIsGreater, InputTrigger);
         break;
 
     case wcWaitUntilInputLess:
         InputTrigger = m_TriggerLevel;
-        Selection.Format("%s %s %3.1f Volts", cstrWaitUntilInput, cstrWaitUntilInputIsLess, InputTrigger);
+        Selection.Format("%s %s %.2f Volts", cstrWaitUntilInput, cstrWaitUntilInputIsLess, InputTrigger);
         break;
 
     default:
