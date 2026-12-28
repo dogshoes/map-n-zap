@@ -271,7 +271,7 @@ void CCalibrate::ChangeCalibrationZone(CString OldCaption, CString NewCaption)
     CString oldValue = " ";
     m_Czones.GetWindowText(oldValue);
     m_Czones.AddString(NewCaption);
-    m_Czones.DeleteString(m_Czones.FindStringExact(-1, OldCaption));
+    m_Czones.DeleteString(FindStringExactCase(m_Czones, OldCaption));
 
 
     /*
@@ -292,7 +292,7 @@ void CCalibrate::ChangeCalibrationZone(CString OldCaption, CString NewCaption)
 
 void CCalibrate::RemoveZone(CString OldCaption)
 {
-    int result = m_Czones.FindStringExact(-1, OldCaption);
+    int result = FindStringExactCase(m_Czones, OldCaption);
 
     if (result != CB_ERR)
     {

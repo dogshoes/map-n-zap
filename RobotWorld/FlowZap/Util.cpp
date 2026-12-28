@@ -204,6 +204,25 @@ BOOL StringToBool(CString string)
 }
 
 
+// Like CComboBox::FindStringExact, which ignores case
+int FindStringExactCase(CComboBox& list, CString string)
+{
+    CString entry;
+
+    for (int i = 0; i < list.GetCount(); i ++)
+    {
+        list.GetLBText(i, entry);
+
+        if (entry == string)
+        {
+            return i;
+        }
+    }
+
+    return CB_ERR;
+}
+
+
 // Like CComboBox::SelectString, which also matches entries that only start with the string
 int SelectStringExact(CComboBox& list, CString string)
 {
@@ -212,7 +231,7 @@ int SelectStringExact(CComboBox& list, CString string)
         return list.SelectString(-1, string);
     }
 
-    int index = list.FindStringExact(-1, string);
+    int index = FindStringExactCase(list, string);
 
     if (index != CB_ERR)
     {

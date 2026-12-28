@@ -269,7 +269,7 @@ void CVacuum::ChangeVacuumPatch(CString OldCaption, CString NewCaption)
     CString oldValue = " ";
     m_PatchList.GetWindowText(oldValue);
     m_PatchList.AddString(NewCaption);
-    m_PatchList.DeleteString(m_PatchList.FindStringExact(-1, OldCaption));
+    m_PatchList.DeleteString(FindStringExactCase(m_PatchList, OldCaption));
 
 
     /*
@@ -291,7 +291,7 @@ void CVacuum::ChangeVacuumPatch(CString OldCaption, CString NewCaption)
 
 void CVacuum::RemovePatch(CString OldCaption)
 {
-    int result = m_PatchList.FindStringExact(-1, OldCaption);
+    int result = FindStringExactCase(m_PatchList, OldCaption);
 
     if (result != CB_ERR)
     {
