@@ -46,6 +46,8 @@ int Power(int num, int power);
 
 int Abs(int num);
 
+void DDX_TriggerLevel(CDataExchange* pDX, int nIDC, float& Level);  // an input voltage, limited to 0 to 5
+
 
 CStdioFile* OpenFileForReading(CString FileName);
 CStdioFile* OpenFileForWriting(CString FileName);

@@ -279,3 +279,35 @@ CString GetApplicationPath()
     return Directory.Left(Directory.ReverseFind('\\'));
 #endif
 }
+
+
+void DDX_TriggerLevel(CDataExchange* pDX, int nIDC, float& Level)
+{
+    if (pDX->m_bSaveAndValidate)
+    {
+        // Keep the last valid voltage if this isn't one
+        CString Text;
+        float NewLevel;
+        char Extra;
+        pDX->m_pDlgWnd->GetDlgItemText(nIDC, Text);
+
+        if ((sscanf(Text, "%f %c", &NewLevel, &Extra) == 1) && (NewLevel >= 0.0f) && (NewLevel <= 5.0f))
+        {
+            Level = NewLevel;
+        }
+    }
+    else
+    {
+        // A file may hold any number
+        if (Level < 0.0f)
+        {
+            Level = 0.0f;
+        }
+        else if (Level > 5.0f)
+        {
+            Level = 5.0f;
+        }
+
+        DDX_Text(pDX, nIDC, Level);
+    }
+}
