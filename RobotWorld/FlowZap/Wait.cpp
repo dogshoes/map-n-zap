@@ -657,6 +657,9 @@ void CWait::OnSetfocusWaitMin()
 
 void CWait::OnUpdateWaitMin()
 {
+    //record that a change has been made in the file
+    CFlowZap *fc = (CFlowZap*)m_fc;
+    fc->ChangeMadeInFile();
 
     CString val;
     m_WaitMin.GetWindowText(val);
@@ -676,6 +679,9 @@ void CWait::OnUpdateWaitMin()
 
 void CWait::OnUpdateWaitHour()
 {
+    //record that a change has been made in the file
+    CFlowZap *fc = (CFlowZap*)m_fc;
+    fc->ChangeMadeInFile();
 
     CString val;
     m_WaitHour.GetWindowText(val);
