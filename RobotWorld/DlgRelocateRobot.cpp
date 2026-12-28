@@ -245,7 +245,7 @@ void CDlgRelocateRobot::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBa
 
     m_scrRobotHeading.SetScrollPos(nPos, TRUE);
     char buffer[cMaxHeadingChars];
-    m_RobotHeading = ScrollPosToHeading(nPos);
+    m_RobotHeading = Round(ScrollPosToHeading(nPos));
     m_edtRobotHeading = _itoa((int)m_RobotHeading, buffer, 10);
     UpdateData(FALSE);
     UpdateHeading((float)ScrollPosToHeading(nPos));
@@ -394,6 +394,7 @@ BOOL CDlgRelocateRobot::Create(UINT idDialogID, CRobotWorldView* View, double Ro
     m_InitialHeading = Heading;
     m_View = View;
     m_RobotHeading = RadianToDegree(Heading);
+    m_RobotHeading = Round(m_RobotHeading) % 360;
     m_InitialDegreeHeading = (unsigned int)m_RobotHeading;
     m_RobotX = RobotX;
     m_RobotY = RobotY;
@@ -423,6 +424,7 @@ int CDlgRelocateRobot::DoModal(CRobotWorldView * View, double RobotX, double Rob
     m_RobotY = RobotY;
     m_InitialHeading = Heading;
     m_RobotHeading = RadianToDegree(Heading);
+    m_RobotHeading = Round(m_RobotHeading) % 360;
     m_InitialDegreeHeading = (unsigned int)m_RobotHeading;
     char buffer[cMaxHeadingChars];
     m_edtRobotHeading = _itoa((int)m_RobotHeading, buffer, 10);
