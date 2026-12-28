@@ -754,8 +754,7 @@ void CPMotion::SWait(short Seconds)				//waits n seconds
         CTime StartTime = CTime::GetCurrentTime();
         CTimeSpan TimeDiff = WaitUntilTime - StartTime;
 
-        if ((TimeDiff.GetHours() == 0) && (TimeDiff.GetMinutes() == 0) &&
-                (TimeDiff.GetSeconds() <= 0))
+        if (TimeDiff.GetTotalSeconds() <= 0)
         {
             done = true;
         }
@@ -775,8 +774,7 @@ bool CPMotion::RWait(short Seconds)				//waits n seconds or exit on nudge
         CTime StartTime = CTime::GetCurrentTime();
         CTimeSpan TimeDiff = WaitUntilTime - StartTime;
 
-        if ((TimeDiff.GetHours() == 0) && (TimeDiff.GetMinutes() == 0) &&
-                (TimeDiff.GetSeconds() <= 0))
+        if (TimeDiff.GetTotalSeconds() <= 0)
         {
             done = true;
         }
