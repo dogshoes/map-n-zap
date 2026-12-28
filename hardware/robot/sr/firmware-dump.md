@@ -131,17 +131,29 @@ sha256sum cye-sr-*.bin
 
 ## Replacement chips
 
-| Chip | Result |
-|---|---|
-| Microchip AT27C512R-70JU | Correct replacement: same size, package and pins, and faster |
-| SST27SF512-70-3C-NHE | You can erase it and write it again. It appears to be discontinued. Compare the pins with the datasheet before you use it. |
-| SST39SF010A | Do not use. The pins are different. |
-| W27C512 | We found only the DIP-28 package, which does not fit the socket |
+Stock and production status are from December 2026. Nobody has tried any of these chips in a Cye.
+
+| Chip | Can erase | Fits the socket | Notes |
+|---|---|---|---|
+| Microchip AT27C512R-70JU | No | Yes | Use this chip for the permanent copy. It has the same size, package and pins as the original, and it is faster. DigiKey shows it as active. |
+| Winbond W27C512P-45Z | Yes, at 14 V | Yes | Good for experiments. It appears to be out of production, and we found it at resellers only. Chips sold as new can be used or have false marks. Erase, write and verify each one before use. |
+| SST27SF512-70-3C-NHE | Yes, at 12 V | Yes | The datasheet gives a minimum of 1,000 write cycles. It appears to be out of production. |
+| Greenliant GLS27SF512-70-3C-NHE | Yes | Yes, as for the SST chip | Sources do not agree about whether it is still made. Ask Greenliant. |
+| Microchip SST39SF010A-70-4C-NHE | Yes | **No** | It is still made, but the pins are different. It needs an adapter board, which we have not designed. Do not install it directly in the socket. |
+
+We compared the pins of the W27C512P and the SST27SF512 with the table in "Adapter". All the signals are on the same pins.
+
+- The "P" in W27C512P is important. The W27C512 without the "P" is usually the DIP-28 package, which does not fit the socket.
+- Do not buy chips that are sold as "programmed". You cannot write an AT27C512R again.
+- With a PLCC-32 to DIP-32 adapter, the `minipro` names are `W27C512@PLCC32` and `SST27SF512@PLCC32`.
 
 ## Sources
 
 - [AT27C512R datasheet, copy at 100y.com.tw](https://www.100y.com.tw/pdf_file/34-ATMEL-AT27C512R.pdf)
 - [AT27C512R at Microchip](https://microchip.com/en-us/product/AT27C512R)
 - [AT27C512R-70JU at DigiKey](https://www.digikey.com/en/products/detail/microchip-technology/AT27C512R-70JU/1008619)
+- [W27C512 datasheet, Winbond, January 2006](https://www.rcscomponents.kiev.ua/datasheets/W27C512-45Z.pdf)
+- [SST27SF512 datasheet, SST, September 2008](https://static.moates.net/zips/27SF512.pdf)
+- GLS27SF512 status: [Octopart](https://octopart.com/gls27sf512-70-3c-nhe-greenliant-19659472) and [Datasheets.com](https://www.datasheets.com/greenliant)
 - [minipro manual](https://www.mankier.com/1/minipro)
 - [Parts list for this board](bom.csv)
