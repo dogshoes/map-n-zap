@@ -5462,7 +5462,7 @@ float CRobot::GetSoftwareRevision()
 
     if (m_SoftwareRevision == 0.0f)
     {
-        ((CRobotWorldApp*)AfxGetApp())->GetRobotSoftwareRevision();
+        Revision = ((CRobotWorldApp*)AfxGetApp())->GetRobotSoftwareRevision();
     }
     else
     {
