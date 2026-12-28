@@ -33,9 +33,9 @@ CyeSrv registers itself each time it starts.  Under Wine, Map-N-Zap can't connec
 
 #### Running
 
-Start the mock robot before CyeSrv and Map-N-Zap.  This runs it for 10 minutes:
+Start the mock robot before CyeSrv and Map-N-Zap.  Press Ctrl+C to stop it.
 
-    DRIVE=1 START=0,0 python3 -W ignore tools/mock-robot/mock_robot.py 600 COM1
+    python3 tools/mock-robot/mock_robot.py COM1
 
 Then, from the directory containing Map-N-Zap:
 
@@ -44,43 +44,36 @@ Then, from the directory containing Map-N-Zap:
 
 Messages about the shim having the wrong ELF class are harmless.  They come from Wine's 64-bit programs.
 
-The first argument is how many seconds to run for.  It is followed by one or more ports, from COM1 to COM4:
+The mock robot prints what it is told to do, with the time in seconds since it started.
+
+You can give it more than one port, from COM1 to COM4.  All of them share one robot.
 
 | Port | Effect |
 |---|---|
 | `COM1` | Available from the start |
-| `COM1@10` | Becomes available after 10 seconds |
+| `COM1@10` | Appears after 10 seconds |
 | `COM1-30` | Is unplugged after 30 seconds |
 | `COM1!` | Receives messages but never answers |
 
-All of the ports share one robot position.
-
 #### Options
 
-These are environment variables.  Without `DRIVE`, the mock robot only connects and acknowledges messages, and the other options have no effect.
-
-| Variable | Effect |
+| Option | Effect |
 |---|---|
-| `DRIVE=1` | Follow routes and report the position |
-| `START=x,y` | Starting position, in tenths of an inch.  Without it, the robot starts where Map-N-Zap says it is. |
-| `H0` | Starting heading, in radians |
-| `REV` | Software revision to report.  CyeSrv only reads `CHG` from revision 9 or later. |
-| `BAT` | Battery reading from 0 to 255.  The voltage is 9.7 + 0.01919 x `BAT`. |
-| `BATAT` | Seconds until `BAT` applies |
-| `CHG` | Charge state.  1 and 2 mean the robot is on its charger. |
-| `VEL=1` | Turn as directed by wheel speeds and turn commands |
-| `TURN=1` | Turn when given a heading |
-| `NOCAL=1` | Never finish a check-in |
-| `PHYS=1` | Imitate hitting a wall, and the errors measured by the slip calibration |
-| `TRUETICKS` | The size of the error for `PHYS`.  The default is 1210. |
-| `ODD` | Messages to send, in hexadecimal and separated by commas.  Each starts with the command character. |
-| `ODDAT` | Seconds until the first `ODD` message.  The default is 22. |
-| `TUNE=1`, `TUNEEND=1` | Send an `X` message for each group of notes, or a task result after the last one |
-| `LOGALL=1` | Log every command, not only the main ones |
+| `--start X,Y[,DEGREES]` | Starting position, in tenths of an inch, and heading.  The default is 0,0,0.  If X is negative, write it as `--start=-5,0`. |
+| `--battery N` | Battery reading from 0 to 255.  The voltage is 9.7 + 0.01919 x N. |
+| `--charge N` | Charge state.  1 and 2 mean the robot is on its charger.  This also needs `--revision 9` or later. |
+| `--revision N` | Software revision to report when Map-N-Zap connects |
+| `--no-wall` | Never finish a check-in |
+| `--send SECONDS:HEX` | Send a message at this time.  You can use it more than once. |
+| `--verbose` | Print every command |
+
+Messages for `--send` start with the command character.  For example, `--send 30:4f0101` reports an obstacle after 30 seconds, because `4f` is the letter O.  The characters are listed in `RRRSrv/RRRConst.h`.
 
 #### Limits
 
 * It only supports `ENCODE=1`, and doesn't check the baud rate.
-* The radio pod and lost or damaged messages aren't imitated.
-* It moves from point to point along a route without imitating speed or acceleration.
-* Obstacles on the map don't stop it.
+* The radio pod and lost messages aren't imitated.
+* It moves along a route at a steady rate, whatever speed it is given.  Turns, check-ins and driving to a single point happen at once.
+* Obstacles and walls on the map don't stop it.
+* It doesn't imitate wheel slip, so it can't be used to test the slip calibration.
+* It acknowledges commands that it doesn't imitate.  Use `--verbose` to see them.
