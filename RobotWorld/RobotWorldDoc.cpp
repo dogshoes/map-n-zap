@@ -84,6 +84,7 @@ END_INTERFACE_MAP()
 CRobotWorldDoc::CRobotWorldDoc()
 {
     /*Do Initializations of member variables*/
+    m_LoadFailed = false;
 
     EnableAutomation();
 
@@ -119,7 +120,7 @@ BOOL CRobotWorldDoc::OnNewDocument()
 void CRobotWorldDoc::Serialize(CArchive& ar)
 {
     ar.m_pDocument = this;
-    GetRobotWorldApp()->SetCurrentFile(ar.GetFile()->GetFilePath());
+    m_LoadFailed = false;
 
     if (ar.IsStoring())
     {
@@ -135,6 +136,7 @@ void CRobotWorldDoc::Serialize(CArchive& ar)
     TRY
     {
         pView->Serialize(ar);
+        GetRobotWorldApp()->SetCurrentFile(ar.GetFile()->GetFilePath());
     }
     CATCH_ALL(e)
     {
@@ -145,6 +147,7 @@ void CRobotWorldDoc::Serialize(CArchive& ar)
         }
 
         OnNewDocument();
+        m_LoadFailed = true;
         TRY
         {
             ReportSaveLoadException(ar.GetFile()->GetFilePath(), e,
@@ -153,6 +156,19 @@ void CRobotWorldDoc::Serialize(CArchive& ar)
         END_TRY
     }
     END_CATCH_ALL
+}
+
+void CRobotWorldDoc::OnDocumentEvent(DocumentEvent deEvent)
+{
+    CDocument::OnDocumentEvent(deEvent);
+
+    // The empty map has just been given the name of the file that failed to load, so a save would overwrite it.
+    // Failing the open instead would close the program when this happens at startup.
+    if ((deEvent == onAfterOpenDocument) && m_LoadFailed)
+    {
+        m_strPathName.Empty();
+        GetDocTemplate()->SetDefaultTitle(this);
+    }
 }
 
 /////////////////////////////////////////////////////////////////////////////

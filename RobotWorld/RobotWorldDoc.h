@@ -48,6 +48,7 @@ class CRobotWorldDoc : public CDocument
         virtual BOOL OnNewDocument();
         virtual void Serialize(CArchive& ar);
         //}}AFX_VIRTUAL
+        virtual void OnDocumentEvent(DocumentEvent deEvent);
 
         // Implementation
     public:
@@ -75,6 +76,7 @@ class CRobotWorldDoc : public CDocument
         DECLARE_DISPATCH_MAP()
         DECLARE_INTERFACE_MAP()
     private:
+        bool m_LoadFailed;
 };
 
 /////////////////////////////////////////////////////////////////////////////

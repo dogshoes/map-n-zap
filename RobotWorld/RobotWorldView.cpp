@@ -3423,7 +3423,7 @@ void CRobotWorldView::Serialize(CArchive & ar)
         if (nVersion > VERSION_NUMBER)
         {
             AfxMessageBox("This file is not compatible with this version of Map-N-Zap");
-            return;
+            AfxThrowUserException();  // The user has already been told
         }
         else if (nVersion < VERSION_NUMBER)
         {
