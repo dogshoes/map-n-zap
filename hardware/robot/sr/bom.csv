@@ -34,7 +34,7 @@ FU1,1,Resettable fuse,yellow radial part,radial,inferred,rating not visible. Bet
 ICL1,1,"Resettable fuse, 0.75 A","LF075, probably Littelfuse",SMD,inferred,"green body; current from the marking. It is in the ground wire of J2, with FIL1"
 "D1,D2,D3",3,"Schottky diode, 1 A 20 V",SK12,SMB,read,"D1 has a rough solder spike on one end, so it was possibly soldered by hand later"
 "D4,D5,D6,D7,D9",5,Switching diode,1N4148 type,MiniMELF,inferred,D4 and D5: relay watchdog. D6: limits the J2 output to +12V. D7: across the relay coil. D9: J2 input
-"D11,D12",2,Small-signal diode,"orange body, green band",MiniMELF,unresolved,"band colour differs from D4-D7 and D9, so may be another type; near U13. Both are in the sound detector circuit"
+"D11,D12",2,Small-signal diode,"orange body, green band",MiniMELF,unresolved,"band colour differs from D4-D7 and D9, so may be another type; near U13. D11 is in the sound detector. The purpose of D12 is not known"
 D8,1,"Rectifier diode, 2 A 50 V","S2A, second line LT06",SMB,read,"in the wide track between J3 and the charger regulator, with the band at the regulator end. Reverse protection for the charging input. Value from the S2A type code"
 D10,1,"Rectifier diode, 1 A 50 V",GA 95 = Vishay / General Semiconductor GF1A,DO-214BA,read,GA is the type code in the GF1 datasheet; next to K1. Joins the charger output to the relay contact; one end is hidden
 R1,1,13k,133,0805,read,
@@ -42,15 +42,15 @@ R4,1,20k,203,0805,read,
 R5,1,150R,151,0805,read,
 "R6,R8,R35,R47",4,1k,102,0805,read,
 "R11,R14",2,0.1R,R10,2512,read,"motor current sense, from the U8 sense pins to ground. By position, R11 is on U8 pin 5 (left motor) and R14 is on pin 8 (right motor)"
-"R2,R7,R12,R22,R34,R36",6,100k,1003,0805,read,"R7 with R46 measures +12V, and R12 with R13 measures the charging input, for the processor. R2 is the reset pull-up. R22 sets the watchdog time with C17. R34 and R36 are in the sound detector"
+"R2,R7,R12,R22,R34,R36",6,100k,1003,0805,read,"R7 with R46 measures +12V, and R12 with R13 measures the charging input, for the processor. R2 is the reset pull-up. R22 sets the watchdog time with C17. R34 is in the sound detector. The purpose of R36 is not known"
 "R17,R18,R20,R21",4,3k,302,0805,read,next to U11
 "R23,R44,R48,R49",4,1k,102,0805,read,next to U11
 "R13,R46",2,30.1k 1%,3012,0805,read,with 100k gives 21.6 V in for 5 V out
 "R25,R26",2,10k 1%,1002,0805,read,
 R9,1,301R 1%,3010,0805,read,
-R31,1,2.37k 1%,2371,0805,read,near the microphone
+R31,1,2.37k 1%,2371,0805,read,feeds the microphone from 5 V; confirmed by meter
 "R10,R15,R19",3,105R 1%,1050,0805,read,R10 and R15 are next to R11 and R14; R19 is near VR2 and the right encoder
-"R32,R33",2,3k,302,0805,read,near the microphone; connected to each other
+"R32,R33",2,3k,302,0805,read,halve the microphone signal for U13; confirmed by meter
 R16,1,221R 1%,2210,0805,read,"between R24 and R45, partly under the charger regulator"
 R45,1,2.37k 1%,2371,0805,read,"beside R16, partly under the charger regulator; designator hidden. R45 is the missing number"
 R3,1,8.2k,822,0805,read,"pull-down on the received data line, J5 pin 18"
@@ -69,6 +69,6 @@ XU6,1,PLCC-32 socket,"AMP, brown body",PLCC-32,read,"holds U6; XU6 is our name. 
 PCB,1,,"Probotics, Inc. CYE Robot Board; VPC-2 94V-0; 39-99",,read,"probably made in week 39 of 1999; the back says EPD, REV 4 and SOLDER SIDE, the front says COMP SIDE, and has 3635-102 by hand in black marker (meaning not known). 86.6 mm deep (front to back) and 1.6 mm thick, measured. About 227 mm wide without the motor tabs, from the photos"
 BT1,1,12 V 2.9 Ah sealed lead-acid battery,Power-Sonic PS-1229,,read,"off board; the capacity comes from the model number. Measured 0 V, so do not use or charge it. It is not known if it is the original battery"
 DISC1,2,"Encoder disc, 5 teeth",cardboard,,read,"off board; one glued to each motor shaft, ahead of the gearing, so it turns many times per wheel turn (38.3:1 in the Probotics FAQ); turns through the optical sensors. 36 mm outside and 24 mm at the slot bottoms; teeth taper from about 11 mm at the rim to 8 mm (photo fit). 1.2 mm thick. Shaft 3.9 mm; drawing in encoder-disc/. DISC1 is our name"
-"M1,M2",2,"12 V DC gear motor, 38.3:1","Pittman GM9432K311-R2, 08-18-98",,read,"off board; both labels are the same. The terminals go through slots in rectangular pads at the board edge, and are soldered directly to them. The label marks terminal 1 in red and terminal 2 in black. The terminal nearer the board corner is 2 on the right motor and 1 on the left motor. The joints on the back are rough, with peaks, and the solder does not cover the full pads. They are dry and make bad contact, so they must be soldered again. A thin wire goes through each motor terminal, inside the joint. The terminals are probably 2.8 mm (0.110 in) spade tabs. This size is an estimate from photos, with the 8 mm sensor slot as the scale. It is not known if they are original. U8 pin 6 goes to left terminal 1, pin 4 to left terminal 2, pin 9 to right terminal 1 and pin 7 to right terminal 2 (from photos). M names are ours. The pads of the left motor look as if somebody removed the solder, and have a brown residue"
+"M1,M2",2,"12 V DC gear motor, 38.3:1","Pittman GM9432K311-R2, 08-18-98",,read,"off board; both labels are the same. The terminals go through slots in rectangular pads at the board edge, and are soldered directly to them. The label marks terminal 1 in red and terminal 2 in black. The terminal nearer the board corner is 2 on the right motor and 1 on the left motor. The joints on the back are rough, with peaks, and the solder does not cover the full pads. They are dry and make bad contact, so they must be soldered again. A thin wire goes through each motor terminal, inside the joint. The terminals measure about 2.85 mm wide, which fits the 2.8 mm (0.110 in) spade size. They measure 0.6 mm thick, probably a 0.5 mm tab with solder on it. It is not known if they are original. U8 pin 6 goes to left terminal 1, pin 4 to left terminal 2, pin 9 to right terminal 1 and pin 7 to right terminal 2 (from photos). M names are ours. The pads of the left motor look as if somebody removed the solder, and have a brown residue"
 HS1,1,"Metal plate, 3 holes",two socket-head screws and nuts fitted,,read,"bolted to the U8 tab, so it is the U8 heatsink; HS1 is our name"
 BAR1,1,"Front metal bar, 2 holes",,,read,loose on this robot. Must not touch both charging screws; BAR1 is our name

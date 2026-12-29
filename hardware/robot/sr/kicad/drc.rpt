@@ -1,20 +1,20 @@
 ** Drc report for cye_robot_sr.kicad_pcb **
-** Created on 2026-12-28T23:58:35+0000 **
+** Created on 2026-12-29T03:58:23+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 241 DRC violations **
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
-    @(102.0800 mm, 60.1000 mm): Via [GND] on F.Cu - B.Cu
+    @(173.6200 mm, 80.0800 mm): Via [GND] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
-    @(173.6500 mm, 77.6200 mm): Via [GND] on F.Cu - B.Cu
+    @(102.0800 mm, 60.1000 mm): Via [GND] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
     @(118.6500 mm, 97.9000 mm): Via [GND] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
-    @(173.6200 mm, 80.0800 mm): Via [GND] on F.Cu - B.Cu
+    @(173.6500 mm, 77.6200 mm): Via [GND] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
     @(219.1500 mm, 108.6200 mm): Via [+5V] on F.Cu - B.Cu
@@ -23,10 +23,10 @@
     @(236.9800 mm, 111.8500 mm): Via [+5V] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
-    @(200.4200 mm, 50.6200 mm): Via [+12V] on F.Cu - B.Cu
+    @(240.9000 mm, 73.5500 mm): Via [+12V] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
-    @(240.9000 mm, 73.5500 mm): Via [+12V] on F.Cu - B.Cu
+    @(200.4200 mm, 50.6200 mm): Via [+12V] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
     @(188.1800 mm, 50.6700 mm): Via [+12V] on F.Cu - B.Cu
@@ -44,16 +44,16 @@
     @(178.0700 mm, 93.3000 mm): Via [HSO2] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
-    @(181.3000 mm, 78.9000 mm): Via [HID_240] on F.Cu - B.Cu
-[via_dangling]: Via is not connected or connected on only one layer
-    Local override; warning
     @(183.2200 mm, 95.2000 mm): Via [HID_240] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
-    @(189.6800 mm, 95.1800 mm): Via [HID_254] on F.Cu - B.Cu
+    @(181.3000 mm, 78.9000 mm): Via [HID_240] on F.Cu - B.Cu
 [via_dangling]: Via is not connected or connected on only one layer
     Local override; warning
     @(189.8000 mm, 82.8700 mm): Via [HID_254] on F.Cu - B.Cu
+[via_dangling]: Via is not connected or connected on only one layer
+    Local override; warning
+    @(189.6800 mm, 95.1800 mm): Via [HID_254] on F.Cu - B.Cu
 [isolated_copper]: Isolated copper fill
     Local override; warning
     @(102.8000 mm, 39.6000 mm): Zone [GND] on B.Cu, priority 0
@@ -66,514 +66,442 @@
 [isolated_copper]: Isolated copper fill
     Local override; warning
     @(102.8000 mm, 39.6000 mm): Zone [GND] on B.Cu, priority 0
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; warning
-    @(198.9000 mm, 116.6000 mm): Segment on Edge.Cuts
-    @(182.9000 mm, 116.0000 mm): Reference field of C28
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(198.9000 mm, 116.6000 mm): Segment on Edge.Cuts
     @(196.0000 mm, 116.0000 mm): Reference field of C31
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
-    @(257.3000 mm, 56.0000 mm): Segment on Edge.Cuts
-    @(256.6000 mm, 56.4000 mm): Reference field of R29
+    @(198.9000 mm, 116.6000 mm): Segment on Edge.Cuts
+    @(182.9000 mm, 116.0000 mm): Reference field of C28
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(84.6000 mm, 114.1000 mm): Segment on Edge.Cuts
     @(88.6000 mm, 114.1000 mm): Segment of J5 on F.Silkscreen
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(156.5500 mm, 66.9400 mm): Footprint U2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(242.6667 mm, 56.1167 mm): Footprint Q3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(147.3000 mm, 53.6500 mm): Footprint D5
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(158.3000 mm, 95.5000 mm): Footprint FIL1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(129.8500 mm, 97.3000 mm): Footprint R45
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(199.9000 mm, 111.8000 mm): Footprint J6
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(208.0750 mm, 98.1900 mm): Footprint U3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(226.8000 mm, 56.8500 mm): Footprint R21
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(146.7000 mm, 74.0500 mm): Footprint R6
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(125.9750 mm, 74.2600 mm): Footprint U7
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(48.6900 mm, 48.8400 mm): Footprint OP1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(245.3500 mm, 85.7000 mm): Footprint ALM1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(40.6000 mm, 59.6000 mm): Footprint C59
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(178.5500 mm, 65.4000 mm): Footprint C14
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(217.8000 mm, 56.5900 mm): Footprint U11
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(238.6200 mm, 48.8000 mm): Footprint OP3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(47.2000 mm, 58.4000 mm): Footprint R19
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(160.7000 mm, 107.6000 mm): Footprint R33
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(129.8500 mm, 94.2500 mm): Footprint R16
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(172.9000 mm, 107.1000 mm): Footprint C29
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(155.1500 mm, 73.9500 mm): Footprint C8
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(224.0000 mm, 87.3500 mm): Footprint C26
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(129.9000 mm, 87.6333 mm): Footprint Q5
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(146.7000 mm, 64.5500 mm): Footprint C16
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(206.4000 mm, 104.4500 mm): Footprint C7
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(115.5000 mm, 97.4333 mm): Footprint Q2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(132.6000 mm, 104.1000 mm): Footprint FIL2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(157.4000 mm, 111.5000 mm): Footprint C24
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(146.7000 mm, 70.9500 mm): Footprint R46
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(146.7167 mm, 77.8333 mm): Footprint Q1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(83.8500 mm, 54.3750 mm): Footprint R14
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(96.4000 mm, 52.5500 mm): Footprint R10
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(178.6000 mm, 56.9000 mm): Footprint C2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(96.6000 mm, 69.0000 mm): Footprint D7
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(56.3500 mm, 111.7000 mm): Footprint R3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(34.6000 mm, 60.4000 mm): Footprint C55
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(51.6000 mm, 58.4000 mm): Footprint C54
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(126.1500 mm, 54.1700 mm): Footprint U10
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(222.9000 mm, 83.1000 mm): Footprint C4
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(167.0000 mm, 91.8000 mm): Footprint D9
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(200.8000 mm, 66.4000 mm): Footprint C10
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(185.8000 mm, 104.7000 mm): Footprint C1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(146.7000 mm, 61.4000 mm): Footprint R22
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(166.3000 mm, 65.9500 mm): Footprint C32
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(245.9000 mm, 66.5050 mm): Footprint U12
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(178.6000 mm, 54.1000 mm): Footprint C3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(185.2000 mm, 101.4500 mm): Footprint C18
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(186.1000 mm, 114.2000 mm): Footprint C28
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(112.8500 mm, 79.1500 mm): Footprint D10
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(124.9000 mm, 112.3000 mm): Footprint VR3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(149.4000 mm, 89.6000 mm): Footprint FIL7
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(143.2750 mm, 96.1750 mm): Footprint LED1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(252.1000 mm, 67.0000 mm): Footprint C23
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(158.9600 mm, 100.1000 mm): Footprint ICL1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(187.0000 mm, 60.5000 mm): Footprint D1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(125.9600 mm, 65.0500 mm): Footprint R26
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(167.5000 mm, 98.7000 mm): Footprint R9
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(226.8000 mm, 59.7500 mm): Footprint R23
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(79.6000 mm, 52.2000 mm): Footprint R15
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(147.3000 mm, 81.7000 mm): Footprint D6
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(157.6000 mm, 88.7500 mm): Footprint C20
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(182.9000 mm, 69.6000 mm): Footprint C25
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(179.1500 mm, 113.1000 mm): Footprint R35
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(126.0500 mm, 50.8500 mm): Footprint R4
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(137.9500 mm, 59.2000 mm): Footprint C17
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(225.8094 mm, 102.4406 mm): Footprint XU6
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(86.0000 mm, 111.7000 mm): Footprint J3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(207.1500 mm, 88.1500 mm): Footprint C5
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(158.2000 mm, 114.8000 mm): Footprint R31
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(165.8000 mm, 73.5000 mm): Footprint C56
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(88.7300 mm, 44.7500 mm): Footprint U8
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(30.5500 mm, 45.8000 mm): Footprint M2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(125.8500 mm, 80.5500 mm): Footprint C9
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(147.3000 mm, 57.2000 mm): Footprint D4
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(170.1500 mm, 60.5000 mm): Footprint D2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(194.9000 mm, 114.2000 mm): Footprint C31
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(168.9000 mm, 49.2000 mm): Footprint J4
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(245.2000 mm, 56.3500 mm): Footprint R27
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(165.4000 mm, 111.7500 mm): Footprint MIC1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(143.5000 mm, 89.6000 mm): Footprint FIL3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(171.5000 mm, 65.4000 mm): Footprint C13
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(254.4000 mm, 56.3500 mm): Footprint R29
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(146.7000 mm, 67.7500 mm): Footprint R7
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(113.8000 mm, 113.4500 mm): Footprint D8
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(156.6000 mm, 59.1500 mm): Footprint FIL6
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(157.8500 mm, 85.6000 mm): Footprint U9
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(191.4000 mm, 61.1000 mm): Footprint C12
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(115.4000 mm, 106.7500 mm): Footprint R12
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(256.1000 mm, 46.4000 mm): Footprint M1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(179.0000 mm, 60.5000 mm): Footprint D3
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(179.0500 mm, 50.0000 mm): Footprint X1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(111.1500 mm, 67.4000 mm): Footprint FU1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(226.8000 mm, 62.7500 mm): Footprint R20
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(115.4000 mm, 100.4000 mm): Footprint R8
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(199.3500 mm, 61.9000 mm): Footprint VR1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(238.6200 mm, 42.8800 mm): Footprint OP4
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(55.6625 mm, 58.0500 mm): Footprint VR2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(179.1500 mm, 107.9000 mm): Footprint R34
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(157.6000 mm, 91.8500 mm): Footprint R5
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(208.8000 mm, 59.5500 mm): Footprint R44
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(257.3000 mm, 55.8000 mm): Segment on Edge.Cuts
+    @(256.6000 mm, 56.4000 mm): Reference field of R29
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
     @(135.7000 mm, 75.2000 mm): Footprint FIL4
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(183.5525 mm, 85.1050 mm): Footprint U1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(137.6000 mm, 89.6000 mm): Footprint FIL5
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(226.2000 mm, 74.9350 mm): Footprint U4
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(112.2000 mm, 42.9000 mm): Footprint J9
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(194.8500 mm, 110.7000 mm): Footprint D12
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(129.8500 mm, 91.2000 mm): Footprint R24
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(129.9000 mm, 84.4500 mm): Footprint R47
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(48.6900 mm, 42.7600 mm): Footprint OP2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(115.4000 mm, 103.7000 mm): Footprint R13
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(185.2000 mm, 107.9000 mm): Footprint C27
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(251.9000 mm, 56.1167 mm): Footprint Q4
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(45.5242 mm, 76.3000 mm): Footprint J1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(208.8000 mm, 62.6000 mm): Footprint R17
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(209.9000 mm, 77.4950 mm): Footprint U5
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(239.3500 mm, 56.2500 mm): Footprint R28
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(153.7000 mm, 87.3000 mm): Footprint R2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(173.1750 mm, 112.6550 mm): Footprint U13
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(194.3000 mm, 107.9000 mm): Footprint R36
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(98.3200 mm, 79.7200 mm): Footprint K1
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(64.9000 mm, 89.5030 mm): Footprint J5
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(208.8000 mm, 56.5000 mm): Footprint R18
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(71.0000 mm, 55.0000 mm): Footprint C15
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(248.5000 mm, 56.3500 mm): Footprint R30
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(143.1340 mm, 104.0920 mm): Footprint J2
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
     @(208.8000 mm, 53.4500 mm): Footprint R48
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(157.6000 mm, 80.6000 mm): Footprint C19
+    @(200.8000 mm, 66.4000 mm): Footprint C10
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(239.1500 mm, 102.5000 mm): Footprint C6
-[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
-    Local override; warning
-    @(255.0000 mm, 32.9000 mm): Footprint H2
+    @(194.9000 mm, 114.2000 mm): Footprint C31
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
     @(216.0500 mm, 63.4000 mm): Footprint C22
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(92.2500 mm, 54.3750 mm): Footprint R11
+    @(179.1500 mm, 107.9000 mm): Footprint R34
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(186.0000 mm, 110.7000 mm): Footprint D11
+    @(224.0000 mm, 87.3500 mm): Footprint C26
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(165.9000 mm, 70.9500 mm): Footprint C21
+    @(96.4000 mm, 52.5500 mm): Footprint R10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(239.3500 mm, 56.2500 mm): Footprint R28
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(129.9000 mm, 84.4500 mm): Footprint R47
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(226.8000 mm, 56.8500 mm): Footprint R21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(146.7000 mm, 70.9500 mm): Footprint R46
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(143.2750 mm, 96.1750 mm): Footprint LED1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(126.0500 mm, 50.8500 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(168.9000 mm, 49.2000 mm): Footprint J4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(173.1750 mm, 112.6550 mm): Footprint U13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(179.0500 mm, 50.0000 mm): Footprint X1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(226.2000 mm, 74.9350 mm): Footprint U4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(157.6000 mm, 80.6000 mm): Footprint C19
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(251.9000 mm, 56.1167 mm): Footprint Q4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(124.9000 mm, 112.3000 mm): Footprint VR3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(222.9000 mm, 83.1000 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(239.1500 mm, 102.5000 mm): Footprint C6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(179.0000 mm, 60.5000 mm): Footprint D3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(226.8000 mm, 62.7500 mm): Footprint R20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(185.8000 mm, 104.7000 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(56.3500 mm, 111.7000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(129.8500 mm, 91.2000 mm): Footprint R24
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(146.7167 mm, 77.8333 mm): Footprint Q1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(31.7500 mm, 32.6000 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(112.2000 mm, 42.9000 mm): Footprint J9
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
     @(155.0000 mm, 107.6000 mm): Footprint R32
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(165.2000 mm, 79.5500 mm): Footprint C60
+    @(146.7000 mm, 61.4000 mm): Footprint R22
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(48.6900 mm, 48.8400 mm): Footprint OP1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(47.2000 mm, 58.4000 mm): Footprint R19
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(34.6000 mm, 60.4000 mm): Footprint C55
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(170.1500 mm, 60.5000 mm): Footprint D2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(155.1500 mm, 73.9500 mm): Footprint C8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(226.8000 mm, 59.7500 mm): Footprint R23
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(186.1000 mm, 114.2000 mm): Footprint C28
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
     @(126.0500 mm, 48.2500 mm): Footprint R1
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(165.8000 mm, 76.2500 mm): Footprint C11
+    @(178.6000 mm, 56.9000 mm): Footprint C2
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(156.6000 mm, 55.1500 mm): Footprint R25
+    @(199.3500 mm, 61.9000 mm): Footprint VR1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(132.6000 mm, 104.1000 mm): Footprint FIL2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(30.5500 mm, 45.8000 mm): Footprint M2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(208.0750 mm, 98.1900 mm): Footprint U3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(156.6000 mm, 59.1500 mm): Footprint FIL6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(178.6000 mm, 54.1000 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(143.5000 mm, 89.6000 mm): Footprint FIL3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(137.9500 mm, 59.2000 mm): Footprint C17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(207.1500 mm, 88.1500 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(51.6000 mm, 58.4000 mm): Footprint C54
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(115.4000 mm, 100.4000 mm): Footprint R8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(208.8000 mm, 59.5500 mm): Footprint R44
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(166.3000 mm, 65.9500 mm): Footprint C32
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(115.5000 mm, 97.4333 mm): Footprint Q2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(245.9000 mm, 66.5050 mm): Footprint U12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(183.5525 mm, 85.1050 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(158.9600 mm, 100.1000 mm): Footprint ICL1
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
     @(226.8000 mm, 53.9000 mm): Footprint R49
 [lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(31.7500 mm, 32.6000 mm): Footprint H1
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(157.8500 mm, 85.6000 mm): Footprint U9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(39.8000 mm, 46.2000 mm): Segment of OP1 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(165.2000 mm, 79.5500 mm): Footprint C60
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(38.0000 mm, 57.4000 mm): Segment of C59 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(252.1000 mm, 67.0000 mm): Footprint C23
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(43.2000 mm, 61.8000 mm): Segment of C59 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(143.1340 mm, 104.0920 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(176.3500 mm, 68.0000 mm): Segment of C14 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(206.4000 mm, 104.4500 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(180.7500 mm, 62.8000 mm): Segment of C14 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(96.6000 mm, 69.0000 mm): Footprint D7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(230.0000 mm, 45.6000 mm): Segment of OP3 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(194.8500 mm, 110.7000 mm): Footprint D12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(170.7000 mm, 109.7000 mm): Segment of C29 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(165.9000 mm, 70.9500 mm): Footprint C21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(175.1000 mm, 104.5000 mm): Segment of C29 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(153.7000 mm, 87.3000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(131.5000 mm, 88.6000 mm): Segment of Q5 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(115.4000 mm, 103.7000 mm): Footprint R13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(117.1000 mm, 97.6000 mm): Segment of Q2 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(167.5000 mm, 98.7000 mm): Footprint R9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(130.3500 mm, 100.7000 mm): Segment of FIL2 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(45.5242 mm, 76.3000 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(134.8500 mm, 107.5000 mm): Segment of FIL2 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(137.6000 mm, 89.6000 mm): Footprint FIL5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(148.3000 mm, 78.8000 mm): Segment of Q1 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(171.5000 mm, 65.4000 mm): Footprint C13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(168.1000 mm, 62.5500 mm): Segment of C32 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(129.8500 mm, 97.3000 mm): Footprint R45
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(147.1500 mm, 86.2000 mm): Segment of FIL7 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(156.6000 mm, 55.1500 mm): Footprint R25
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(151.6500 mm, 93.0000 mm): Segment of FIL7 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(64.9000 mm, 89.5030 mm): Footprint J5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(153.4000 mm, 101.2000 mm): Reference field of ICL1
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(156.5500 mm, 66.9400 mm): Footprint U2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(141.2500 mm, 86.2000 mm): Segment of FIL3 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(86.0000 mm, 111.7000 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(145.7500 mm, 93.0000 mm): Segment of FIL3 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(209.9000 mm, 77.4950 mm): Footprint U5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(169.3000 mm, 68.0000 mm): Segment of C13 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(147.3000 mm, 57.2000 mm): Footprint D4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(173.7000 mm, 62.8000 mm): Segment of C13 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(125.9600 mm, 65.0500 mm): Footprint R26
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(246.6000 mm, 45.3000 mm): Segment of OP4 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(172.9000 mm, 107.1000 mm): Footprint C29
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(57.6000 mm, 55.8000 mm): Segment of VR2 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
+    @(254.4000 mm, 56.3500 mm): Footprint R29
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
     Local override; warning
-    @(177.0000 mm, 108.0000 mm): Reference field of R34
+    @(187.0000 mm, 60.5000 mm): Footprint D1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(147.3000 mm, 53.6500 mm): Footprint D5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(248.5000 mm, 56.3500 mm): Footprint R30
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(208.8000 mm, 56.5000 mm): Footprint R18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(245.3500 mm, 85.7000 mm): Footprint ALM1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(79.6000 mm, 52.2000 mm): Footprint R15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(185.2000 mm, 107.9000 mm): Footprint C27
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(112.8500 mm, 79.1500 mm): Footprint D10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(217.8000 mm, 56.5900 mm): Footprint U11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(160.7000 mm, 107.6000 mm): Footprint R33
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(194.3000 mm, 107.9000 mm): Footprint R36
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(165.4000 mm, 111.7500 mm): Footprint MIC1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(129.8500 mm, 94.2500 mm): Footprint R16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(178.5500 mm, 65.4000 mm): Footprint C14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(92.2500 mm, 54.3750 mm): Footprint R11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(158.2000 mm, 114.8000 mm): Footprint R31
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(255.0000 mm, 32.9000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(83.8500 mm, 54.3750 mm): Footprint R14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(48.6900 mm, 42.7600 mm): Footprint OP2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(113.8000 mm, 113.4500 mm): Footprint D8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(157.4000 mm, 111.5000 mm): Footprint C24
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(167.0000 mm, 91.8000 mm): Footprint D9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(146.7000 mm, 74.0500 mm): Footprint R6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(157.6000 mm, 91.8500 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(125.8500 mm, 80.5500 mm): Footprint C9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(165.8000 mm, 73.5000 mm): Footprint C56
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(40.6000 mm, 59.6000 mm): Footprint C59
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(242.6667 mm, 56.1167 mm): Footprint Q3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(208.8000 mm, 62.6000 mm): Footprint R17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(158.3000 mm, 95.5000 mm): Footprint FIL1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(146.7000 mm, 64.5500 mm): Footprint C16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(157.6000 mm, 88.7500 mm): Footprint C20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(115.4000 mm, 106.7500 mm): Footprint R12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(245.2000 mm, 56.3500 mm): Footprint R27
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(129.9000 mm, 87.6333 mm): Footprint Q5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(186.0000 mm, 110.7000 mm): Footprint D11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(146.7000 mm, 67.7500 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(256.1000 mm, 46.4000 mm): Footprint M1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(238.6200 mm, 48.8000 mm): Footprint OP3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(185.2000 mm, 101.4500 mm): Footprint C18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(55.6625 mm, 58.0500 mm): Footprint VR2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(179.1500 mm, 113.1000 mm): Footprint R35
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(191.4000 mm, 61.1000 mm): Footprint C12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(125.9750 mm, 74.2600 mm): Footprint U7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(225.8094 mm, 102.4406 mm): Footprint XU6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(147.3000 mm, 81.7000 mm): Footprint D6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(165.8000 mm, 76.2500 mm): Footprint C11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(149.4000 mm, 89.6000 mm): Footprint FIL7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(88.7300 mm, 44.7500 mm): Footprint U8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(182.9000 mm, 69.6000 mm): Footprint C25
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(199.9000 mm, 111.8000 mm): Footprint J6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(98.3200 mm, 79.7200 mm): Footprint K1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(111.1500 mm, 67.4000 mm): Footprint FU1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(126.1500 mm, 54.1700 mm): Footprint U10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(238.6200 mm, 42.8800 mm): Footprint OP4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'cye_sr'.
+    Local override; warning
+    @(71.0000 mm, 55.0000 mm): Footprint C15
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(133.4500 mm, 71.8000 mm): Segment of FIL4 on F.Silkscreen
@@ -582,16 +510,7 @@
     @(137.9500 mm, 78.6000 mm): Segment of FIL4 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(187.5000 mm, 71.0000 mm): Reference field of U1
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(135.3500 mm, 86.2000 mm): Segment of FIL5 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(139.8500 mm, 93.0000 mm): Segment of FIL5 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(56.4000 mm, 45.3000 mm): Segment of OP2 on F.Silkscreen
+    @(177.0000 mm, 108.0000 mm): Reference field of R34
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(253.4000 mm, 53.0000 mm): Reference field of Q4
@@ -603,75 +522,164 @@
     @(252.0000 mm, 54.5000 mm): Segment of Q4 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
+    @(148.3000 mm, 78.8000 mm): Segment of Q1 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(39.8000 mm, 46.2000 mm): Segment of OP1 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(130.3500 mm, 100.7000 mm): Segment of FIL2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(134.8500 mm, 107.5000 mm): Segment of FIL2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(141.2500 mm, 86.2000 mm): Segment of FIL3 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(145.7500 mm, 93.0000 mm): Segment of FIL3 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.1000 mm, 62.5500 mm): Segment of C32 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(117.1000 mm, 97.6000 mm): Segment of Q2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(187.5000 mm, 71.0000 mm): Reference field of U1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(153.4000 mm, 101.2000 mm): Reference field of ICL1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(161.8000 mm, 70.9000 mm): Reference field of C21
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(135.3500 mm, 86.2000 mm): Segment of FIL5 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(139.8500 mm, 93.0000 mm): Segment of FIL5 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(169.3000 mm, 68.0000 mm): Segment of C13 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(173.7000 mm, 62.8000 mm): Segment of C13 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(170.7000 mm, 109.7000 mm): Segment of C29 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(175.1000 mm, 104.5000 mm): Segment of C29 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(176.3500 mm, 68.0000 mm): Segment of C14 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(180.7500 mm, 62.8000 mm): Segment of C14 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(56.4000 mm, 45.3000 mm): Segment of OP2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(38.0000 mm, 57.4000 mm): Segment of C59 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(43.2000 mm, 61.8000 mm): Segment of C59 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
     @(213.4000 mm, 62.6000 mm): Reference field of R17
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
+    @(131.5000 mm, 88.6000 mm): Segment of Q5 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(230.0000 mm, 45.6000 mm): Segment of OP3 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(57.6000 mm, 55.8000 mm): Segment of VR2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(147.1500 mm, 86.2000 mm): Segment of FIL7 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(151.6500 mm, 93.0000 mm): Segment of FIL7 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
     @(89.2000 mm, 72.0000 mm): Segment of K1 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(246.6000 mm, 45.3000 mm): Segment of OP4 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(65.9000 mm, 60.5000 mm): Segment of C15 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(76.1000 mm, 49.5000 mm): Segment of C15 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(161.8000 mm, 70.9000 mm): Reference field of C21
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(184.4000 mm, 62.5000 mm): Reference field of D1
-    @(184.8500 mm, 64.5000 mm): Segment of D1 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(182.0000 mm, 57.4000 mm): Reference field of D3
-    @(181.0000 mm, 58.1000 mm): Segment of C2 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(181.0000 mm, 55.7000 mm): Segment of C2 on F.Silkscreen
-    @(182.0000 mm, 57.4000 mm): Reference field of D3
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(185.3000 mm, 68.4000 mm): Segment of C25 on F.Silkscreen
-    @(187.2000 mm, 69.4000 mm): Reference field of C25
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(196.0000 mm, 116.0000 mm): Reference field of C31
-    @(198.3000 mm, 115.9500 mm): Segment of C31 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(182.9000 mm, 116.0000 mm): Reference field of C28
-    @(182.7000 mm, 115.9500 mm): Segment of C28 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
     @(182.9000 mm, 116.0000 mm): Reference field of C28
     @(189.5000 mm, 115.9500 mm): Segment of C28 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(213.6500 mm, 64.6000 mm): Segment of C22 on F.Silkscreen
+    @(182.9000 mm, 116.0000 mm): Reference field of C28
+    @(182.7000 mm, 115.9500 mm): Segment of C28 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(198.3000 mm, 115.9500 mm): Segment of C31 on F.Silkscreen
+    @(196.0000 mm, 116.0000 mm): Reference field of C31
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
     @(213.4000 mm, 62.6000 mm): Reference field of R17
+    @(213.6500 mm, 64.6000 mm): Segment of C22 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(204.0000 mm, 58.9000 mm): Reference field of R44
+    @(194.5000 mm, 58.0000 mm): Segment of VR1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(204.0000 mm, 58.9000 mm): Reference field of R44
+    @(205.0000 mm, 58.0000 mm): Segment of VR1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(181.0000 mm, 55.7000 mm): Segment of C2 on F.Silkscreen
+    @(182.0000 mm, 57.4000 mm): Reference field of D3
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(184.4000 mm, 62.5000 mm): Reference field of D1
+    @(184.8500 mm, 64.5000 mm): Segment of D1 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
     @(213.4000 mm, 62.6000 mm): Reference field of R17
     @(213.6500 mm, 62.2000 mm): Segment of C22 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(194.5000 mm, 58.0000 mm): Segment of VR1 on F.Silkscreen
-    @(204.0000 mm, 58.9000 mm): Reference field of R44
+    @(178.4000 mm, 69.0000 mm): Reference field of C14
+    @(180.7500 mm, 68.0000 mm): Segment of C14 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(205.0000 mm, 58.0000 mm): Segment of VR1 on F.Silkscreen
-    @(204.0000 mm, 58.9000 mm): Reference field of R44
+    @(176.3500 mm, 62.8000 mm): Segment of C14 on F.Silkscreen
+    @(183.0000 mm, 62.6500 mm): Segment of D3 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(164.5000 mm, 62.5500 mm): Segment of C32 on F.Silkscreen
+    @(176.3500 mm, 68.0000 mm): Segment of C14 on F.Silkscreen
+    @(183.0000 mm, 62.6500 mm): Segment of D3 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(180.7500 mm, 62.8000 mm): Segment of C14 on F.Silkscreen
+    @(183.0000 mm, 62.6500 mm): Segment of D3 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
     @(166.1500 mm, 62.6500 mm): Segment of D2 on F.Silkscreen
+    @(164.5000 mm, 62.5500 mm): Segment of C32 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
     @(164.5000 mm, 62.5500 mm): Segment of C32 on F.Silkscreen
     @(174.1500 mm, 62.6500 mm): Segment of D2 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(168.1000 mm, 62.5500 mm): Segment of C32 on F.Silkscreen
     @(174.1500 mm, 62.6500 mm): Segment of D2 on F.Silkscreen
+    @(168.1000 mm, 62.5500 mm): Segment of C32 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
     @(174.1500 mm, 62.6500 mm): Segment of D2 on F.Silkscreen
@@ -682,92 +690,84 @@
     @(174.1500 mm, 62.6500 mm): Segment of D2 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(173.7000 mm, 62.8000 mm): Segment of C13 on F.Silkscreen
     @(174.1500 mm, 62.6500 mm): Segment of D2 on F.Silkscreen
+    @(173.7000 mm, 62.8000 mm): Segment of C13 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(176.3500 mm, 62.8000 mm): Segment of C14 on F.Silkscreen
-    @(183.0000 mm, 62.6500 mm): Segment of D3 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(183.0000 mm, 62.6500 mm): Segment of D3 on F.Silkscreen
-    @(176.3500 mm, 68.0000 mm): Segment of C14 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(180.7500 mm, 62.8000 mm): Segment of C14 on F.Silkscreen
-    @(183.0000 mm, 62.6500 mm): Segment of D3 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(180.7500 mm, 68.0000 mm): Segment of C14 on F.Silkscreen
-    @(178.4000 mm, 69.0000 mm): Reference field of C14
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(163.4000 mm, 74.7000 mm): Segment of C56 on F.Silkscreen
-    @(161.6000 mm, 73.6000 mm): Reference field of C56
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(163.4000 mm, 74.7000 mm): Segment of C56 on F.Silkscreen
-    @(163.5000 mm, 72.1500 mm): Segment of C21 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(163.4000 mm, 74.7000 mm): Segment of C56 on F.Silkscreen
-    @(168.3000 mm, 72.1500 mm): Segment of C21 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(168.2000 mm, 72.3000 mm): Segment of C56 on F.Silkscreen
-    @(168.3000 mm, 69.7500 mm): Segment of C21 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(168.2000 mm, 72.3000 mm): Segment of C56 on F.Silkscreen
-    @(168.3000 mm, 72.1500 mm): Segment of C21 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(163.5000 mm, 72.1500 mm): Segment of C21 on F.Silkscreen
-    @(161.8000 mm, 70.9000 mm): Reference field of C21
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(163.4000 mm, 72.3000 mm): Segment of C56 on F.Silkscreen
-    @(163.5000 mm, 72.1500 mm): Segment of C21 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(163.4000 mm, 72.3000 mm): Segment of C56 on F.Silkscreen
-    @(168.3000 mm, 69.7500 mm): Segment of C21 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(163.4000 mm, 72.3000 mm): Segment of C56 on F.Silkscreen
-    @(168.3000 mm, 72.1500 mm): Segment of C21 on F.Silkscreen
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(144.3000 mm, 60.2000 mm): Segment of R22 on F.Silkscreen
     @(142.4000 mm, 59.6000 mm): Reference field of R22
+    @(144.3000 mm, 60.2000 mm): Segment of R22 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
     @(144.3000 mm, 62.6000 mm): Segment of R22 on F.Silkscreen
     @(142.4000 mm, 59.6000 mm): Reference field of R22
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
+    @(161.6000 mm, 73.6000 mm): Reference field of C56
+    @(163.4000 mm, 74.7000 mm): Segment of C56 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.4000 mm, 72.3000 mm): Segment of C56 on F.Silkscreen
+    @(168.3000 mm, 72.1500 mm): Segment of C21 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.3000 mm, 72.1500 mm): Segment of C21 on F.Silkscreen
+    @(163.4000 mm, 74.7000 mm): Segment of C56 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.3000 mm, 72.1500 mm): Segment of C21 on F.Silkscreen
+    @(168.2000 mm, 72.3000 mm): Segment of C56 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.5000 mm, 72.1500 mm): Segment of C21 on F.Silkscreen
+    @(163.4000 mm, 72.3000 mm): Segment of C56 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.3000 mm, 69.7500 mm): Segment of C21 on F.Silkscreen
+    @(163.4000 mm, 72.3000 mm): Segment of C56 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.5000 mm, 72.1500 mm): Segment of C21 on F.Silkscreen
+    @(163.4000 mm, 74.7000 mm): Segment of C56 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(168.3000 mm, 69.7500 mm): Segment of C21 on F.Silkscreen
+    @(168.2000 mm, 72.3000 mm): Segment of C56 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.5000 mm, 72.1500 mm): Segment of C21 on F.Silkscreen
+    @(161.8000 mm, 70.9000 mm): Reference field of C21
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(181.0000 mm, 58.1000 mm): Segment of C2 on F.Silkscreen
+    @(182.0000 mm, 57.4000 mm): Reference field of D3
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(187.2000 mm, 69.4000 mm): Reference field of C25
+    @(185.3000 mm, 68.4000 mm): Segment of C25 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(170.7000 mm, 109.7000 mm): Segment of C29 on F.Silkscreen
+    @(169.4000 mm, 108.8000 mm): Reference field of MIC1
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
     @(151.6000 mm, 88.6000 mm): Reference field of R2
     @(151.6500 mm, 86.2000 mm): Segment of FIL7 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(33.4000 mm, 62.8000 mm): Segment of C55 on F.Silkscreen
-    @(32.6000 mm, 60.4000 mm): Reference field of C55
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(224.4000 mm, 52.7000 mm): Segment of R49 on F.Silkscreen
-    @(224.8000 mm, 51.9000 mm): Reference field of R49
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(155.0600 mm, 102.2000 mm): Segment of ICL1 on F.Silkscreen
     @(153.4000 mm, 101.2000 mm): Reference field of ICL1
+    @(155.0600 mm, 102.2000 mm): Segment of ICL1 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
     @(154.0000 mm, 114.9000 mm): Reference field of R31
     @(155.8000 mm, 116.0000 mm): Segment of R31 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(170.7000 mm, 109.7000 mm): Segment of C29 on F.Silkscreen
-    @(169.4000 mm, 108.8000 mm): Reference field of MIC1
+    @(224.4000 mm, 52.7000 mm): Segment of R49 on F.Silkscreen
+    @(224.8000 mm, 51.9000 mm): Reference field of R49
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(33.4000 mm, 62.8000 mm): Segment of C55 on F.Silkscreen
+    @(32.6000 mm, 60.4000 mm): Reference field of C55
 
 ** Found 0 unconnected pads **
 

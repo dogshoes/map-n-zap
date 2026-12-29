@@ -548,9 +548,9 @@ J3,wire,1,56.0,81.7,3.4,3.4,1.8,circle,,52 81.7 0
 J4,wire,1,138.9,19.2,3.4,3.4,1.8,circle,,139.3 15.9 0
 J6,wire,1,169.9,81.8,3.2,3.2,1.8,circle,,173.8 81.3 0
 J9,wire,1,82.2,12.9,3.4,3.4,1.8,circle,,86 12.9 0
-M1,motor terminals,1,226.1,12.6,4.8,3.9,2.8x0.8,rect,,222 16.4 90
-M1,motor terminals,2,226.1,20.2,4.8,3.9,2.8x0.8,rect,,
-M2,motor terminals,1,0.55,19.7,4.8,3.9,2.8x0.8,rect,,5 15.8 90
-M2,motor terminals,2,0.55,11.9,4.8,4.2,2.8x0.8,rect,,
-H1,mounting hole,,1.75,2.6,3.5,3.5,npth,circle,,
-H2,mounting hole,,225.0,2.9,3.5,3.5,npth,circle,,
+M1,motor terminals,1,226.1,12.6,4.8,3.9,3.0x0.8,rect,,222 16.4 90
+M1,motor terminals,2,226.1,20.2,4.8,3.9,3.0x0.8,rect,,
+M2,motor terminals,1,0.55,19.7,4.8,3.9,3.0x0.8,rect,,5 15.8 90
+M2,motor terminals,2,0.55,11.9,4.8,4.2,3.0x0.8,rect,,
+H1,mounting hole,,1.75,2.6,3.0,3.0,npth,circle,,
+H2,mounting hole,,225.0,2.9,3.0,3.0,npth,circle,,

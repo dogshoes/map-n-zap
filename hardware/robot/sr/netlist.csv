@@ -1,7 +1,7 @@
 net,pins,confidence,notes
 (no connection),U3.13 U11.8 U12.13 U12.16 U13.7 U1.3 U1.4 U1.23 U1.30 U1.35 U1.41 U1.42 U1.43 U1.64 U1.65 XU6.1 XU6.12 XU6.17 XU6.26 J5.14 J5.17 J1.6 J1.NC,inferred,"no track seen on these pins. J1.NC is the two empty pads in the J1 row. U1 pins 3, 4, 30, 35, 41, 42, 43, 64 and 65 can have hidden tracks"
 +12V,FU1.1 C15.1 VR2.3 C54.2 U8.10 D7.1 K1.B VR1.1 C10.2 U12.1 C23.2 R28.2 R30.2 FIL3.1 D6.1 R7.1,inferred,"after FU1. Back copper read; the links to VR1, C10, D7 and U12 are read, but R7 and D6 are read from one photo"
-+5V,VR1.3 C12.1 D1.1 U1.1 U1.13 U1.37 C25.2 C60.1 C1.1 C18.2 C27.2 U2.14 U3.14 U4.20 U5.28 XU6.32 U7.14 U11.14 U10.5 C4.1 C5.1 C6.2 C7.1 C8.1 C9.1 C22.1 C26.1 C19.1 U9.2 R2.1 R25.2 R26.1 OP1.C OP2.C OP3.C OP4.C U13.6 R32.1 FIL2.1,inferred,"main tracks read. Hidden: U1 pins 1 and 13, C12, the sensors on the left, R32, U13 pin 6 and the feed to FIL2"
++5V,VR1.3 C12.1 D1.1 U1.1 U1.13 U1.37 C25.2 C60.1 C1.1 C18.2 C27.2 U2.14 U3.14 U4.20 U5.28 XU6.32 U7.14 U11.14 U10.5 C4.1 C5.1 C6.2 C7.1 C8.1 C9.1 C22.1 C26.1 C19.1 U9.2 R2.1 R25.2 R26.1 OP1.C OP2.C OP3.C OP4.C U13.6 R31.1 FIL2.1,inferred,"main tracks read. Hidden: U1 pins 1 and 13, C12, the sensors on the left, U13 pin 6 and the feed to FIL2. R31 confirmed by meter"
 A0,U4.2 U5.10 XU6.11,inferred,agrees with the datasheets; the end under the U6 socket is hidden
 A1,U4.5 U5.9 XU6.10,inferred,agrees with the datasheets; the end under the U6 socket is hidden
 A10,U1.50 U5.21 XU6.25,inferred,agrees with the datasheets; the end under the U6 socket is hidden
@@ -30,6 +30,7 @@ AD7,U1.53 U5.19 U4.18 XU6.22,inferred,"U1, U4 and U5 agree with the datasheets; 
 ALE,U1.62 U4.11,inferred,partly hidden
 ALM_A,U12.10 U12.12 U12.15 ALM1.1,inferred,link under U12 is hidden
 ALM_B,U12.2 U12.4 U12.6 ALM1.2,read,
+AMP_IN,U13.3 R32.2 R33.1,read,"confirmed by meter. R33 goes to ground, so R32 and R33 halve the signal"
 BATT+,J4.1 K1.COM,read,"battery positive, before the fuse"
 BATT_SENSE,R7.2 R46.2 C11.2 U1.11,read,"+12V level, ACH4"
 BUZZ,U1.27 U11.5 R27.1,inferred,U1 pin hidden; HSO.5 from the track order. The end at R27 is under a sensor and could be swapped with BUZZ_N
@@ -69,9 +70,9 @@ EXT_OUT_DRV,R6.1 U7.4,read,
 EXT_TX,FIL4.1 U7.5 R26.2,read,
 EXT_TXON,FIL6.1 R25.1 U2.12,read,
 EXT_TX_N,U7.6 U2.9,read,
-GAIN1,U13.1 C29.1,inferred,hidden under C29
+GAIN1,U13.1 C29.1,read,confirmed by meter
 GAIN8,U13.8 C29.2,read,
-GND,J6.1 J9.1 J1.9 J1.5 J1.4 J1.3 J1.1 J5.2 J5.3 J5.4 J5.5 J5.6 J5.7 J5.8 J5.9 J5.10 J5.11 J5.12 J5.15 U8.1 R11.2 R14.2 C15.2 VR2.2 C54.1 R19.2 C55.2 C59.2 R3.1 VR1.2 C12.2 D1.2 C10.1 C25.1 C2.1 C3.1 C56.1 C21.1 C11.1 C60.2 C32.2 C13.2 C14.2 D2.2 D3.2 U1.2 U1.12 U1.14 U1.36 U1.68 C1.2 C18.1 C27.1 C28.2 C31.2 MIC1.2 U13.2 U13.4 R31.2 C24.2 R46.1 C17.2 D4.2 R22.1 U7.7 C9.2 U10.2 R4.1 Q1.2 Q2.2 Q5.2 R13.2 R45.1 ICL1.2 R5.2 C20.2 U9.3 C19.2 C8.2 U2.7 U3.7 U3.11 U3.12 U5.14 XU6.16 U11.7 U11.9 C22.2 R17.1 R18.1 R20.2 R21.2 C4.2 C5.2 C6.1 C7.2 C26.2 U12.8 C23.1 Q3.2 Q4.2 U4.10 U4.1,inferred,"ground areas read. Hidden: U1 pins 14 and 68, U11 pin 9 (unused input), MIC1, C24, R31, U13, C55 and C59"
+GND,J6.1 J9.1 J1.9 J1.5 J1.4 J1.3 J1.1 J5.2 J5.3 J5.4 J5.5 J5.6 J5.7 J5.8 J5.9 J5.10 J5.11 J5.12 J5.15 U8.1 R11.2 R14.2 C15.2 VR2.2 C54.1 R19.2 C55.2 C59.2 R3.1 VR1.2 C12.2 D1.2 C10.1 C25.1 C2.1 C3.1 C56.1 C21.1 C11.1 C60.2 C32.2 C13.2 C14.2 D2.2 D3.2 U1.2 U1.12 U1.14 U1.36 U1.68 C1.2 C18.1 C27.1 C28.2 C31.2 MIC1.2 U13.2 U13.4 R33.2 R46.1 C17.2 D4.2 R22.1 U7.7 C9.2 U10.2 R4.1 Q1.2 Q2.2 Q5.2 R13.2 R45.1 ICL1.2 R5.2 C20.2 U9.3 C19.2 C8.2 U2.7 U3.7 U3.11 U3.12 U5.14 XU6.16 U11.7 U11.9 C22.2 R17.1 R18.1 R20.2 R21.2 C4.2 C5.2 C6.1 C7.2 C26.2 U12.8 C23.1 Q3.2 Q4.2 U4.10 U4.1,inferred,"ground areas read. Hidden: U1 pins 14 and 68, U11 pin 9 (unused input), MIC1, U13 pin 2, C55 and C59. U13 pin 4 and R33 confirmed by meter"
 HID_240,,unresolved,a track with both ends under U1; pins not known
 HID_254,,unresolved,a track with both ends under U1; pins not known
 HSO2,U1.34,inferred,one end is U1 pin 34; the other end is under U1 and not known
@@ -94,8 +95,8 @@ LED_C,OP2.K R19.1,inferred,hidden under the encoder disc
 LED_CPU,U1.32 U2.2 U2.3,inferred,port P1.7. End under U2 hidden
 LED_K,LED1.K R5.1,read,
 LED_MID,OP3.K OP4.A,read,
-MIC,MIC1.1 R33.2 R31.1 U13.3,inferred,hidden under the microphone
-MIC_BIAS,R32.2 R33.1 C24.1,inferred,R32 to R33 read; C24 hidden
+MIC,MIC1.1 R31.2 C24.1,inferred,R31 to C24 confirmed by meter. R31 feeds the microphone from 5 V. The link to MIC1 is not checked
+MIC_AC,C24.2 R32.1,read,confirmed by meter. C24 blocks the DC voltage of the microphone
 M_LEFT_1,U8.6 M1.1,read,
 M_LEFT_2,U8.4 M1.2,read,
 M_RIGHT_1,U8.9 M2.1,read,
@@ -105,6 +106,7 @@ PHASE_R,U8.12 U1.20,inferred,"direction, port P1.1. The track under the heatsink
 PWM_T2,U1.39 U1.44,read,PWM output to the timer 2 clock input
 RADIO_8V,VR2.1 OP1.A C55.1 C59.1 J1.8 J5.16,inferred,"VR2 to OP1, C55 and C59 read on the back. Track to J1 pin 8 partly seen; J5 pin 16 hidden. 8 V is from the 8G marking, not measured"
 RAM_CS_N,U3.10 U5.20,inferred,end under U5 hidden
+RC2,C31.1 D12.2,read,"confirmed by meter. Not connected to U13 pin 5 (13 kohm), U1 pin 7 or R35. Purpose not known"
 RD_N,U1.61 U5.22 XU6.24,inferred,the U1 end and the socket end are hidden
 RELAY_BASE,Q2.1 R8.1,read,
 RELAY_DRV,R8.2 U7.2,inferred,hidden under the charger regulator
@@ -117,10 +119,10 @@ ROM_CS_N,U3.4 U3.8 U3.9 XU6.23,inferred,pins 8 and 9 joined: read. Links under U
 RXD,U1.17 J5.18 R3.2 FIL5.1,inferred,track under J5 hidden; pin 18 is the data output on the pod receiver
 SENSE_L,U8.5 R11.1 R10.1,read,U8 pin 5 current sense
 SENSE_R,U8.8 R14.1 R15.1,read,U8 pin 8 current sense
-SOUND,U13.5 R35.2 C31.1 D12.2 R36.1 U1.7,inferred,U13 output. The U1 pin and the D12 link are hidden; U1 pins 7 and 8 could be swapped. C31 seems to load this output directly; check it
+SOUND,U13.5 R35.2 R36.1 U1.7,read,amplifier output. All pins confirmed by meter
 SOUND_CTL,R36.2 D12.1,inferred,R36 read; D12 link and U1 pin hidden. The U1 pin is not known
 SOUND_LP,R35.1 R34.2 D11.2 C28.1,read,
-SOUND_PK,R34.1 D11.1 U1.8 C32.1,inferred,held sound peak. The link to U1 pin 8 is hidden; C32 to pin 8 is read. C32 is needed here to hold the peak of a clap
+SOUND_PK,R34.1 D11.1 U1.8 C32.1,read,held sound peak. R34 to U1 pin 8 confirmed by meter
 TXD,U1.18 U7.9,inferred,ends under U9 and U7 hidden
 TXD_N,U7.8 U2.8,inferred,end under U7 hidden
 TX_3V,R1.1 R4.2 U10.1,read,

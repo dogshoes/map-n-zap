@@ -2,7 +2,7 @@
 
 This is the main board of a Probotics Cye SR robot. We reconstructed these files in December 2026 from photographs of one original board.
 
-**Status:** This is a first version. The parts are mostly read from the board. About half of the nets have at least one hidden link, which we worked out from the circuit. Nobody has checked the nets with a meter, applied power to the board, or made a board from these files. **Do not order a board from these files yet.** Do the [meter checks](#meter-checks) first.
+**Status:** This is a first version. The parts are mostly read from the board. About half of the nets have at least one hidden link, which we worked out from the circuit. Meter checks have started, and some disagree with the netlist (see [Not known](#not-known)). Nobody has applied power to the board, or made a board from these files. **Do not order a board from these files yet.** Do the [meter checks](#meter-checks) first.
 
 | File | Contents |
 |---|---|
@@ -27,7 +27,7 @@ This is the main board of a Probotics Cye SR robot. We reconstructed these files
 - **Encoders:** Each motor has two optical sensors. U11 cleans the four signals and sends them to the processor.
 - **Radio:** The circuit is almost the same as in the [rev 2 pod](../../pod/rev2/README.md). U2 mixes the data from the processor with the data from J2. The receiver turns off while the transmitter is on.
 - **Memory:** U4 holds the low address byte. U3 selects the EPROM (U6) for all program reads and for data below 8000 hex. It selects the RAM (U5) for data from 8000 to FFFF hex (inferred in part).
-- **Sound:** U12 drives the buzzer from both sides. U13 amplifies the microphone, and a diode detector (D11, C32, R34) holds the peak of a loud sound, such as a clap, for about 0.1 s so that the processor can read it (partly inferred).
+- **Sound:** U12 drives the buzzer from both sides. R31 feeds the microphone from 5 V. C24 passes its sound, through R32 and R33, to U13, which amplifies it. A diode detector (D11, C32, R34) holds the peak of a loud sound, such as a clap, for about 0.1 s so that the processor can read it (partly inferred).
 
 ### Processor pins
 
@@ -47,16 +47,18 @@ This is the main board of a Probotics Cye SR robot. We reconstructed these files
 | J2 input pull-up | 21 | P1.2 | read |
 | LED1 | 32 | P1.7 | inferred |
 | Buzzer | 27 | HSO.5 | inferred |
-| Sound: amplifier output, held peak | 7, 8 | P0.2, P0.3 | inferred |
+| Sound: amplifier output, held peak | 7, 8 | P0.2, P0.3 | read |
 | PWM to timer 2 clock | 39 to 44 | P2.5 to P2.3 | read |
 
 ## Accuracy
 
 - **Board:** 86.6 mm deep and 1.6 mm thick, measured with a ruler. The width, about 227 mm without the motor tabs, comes from the photos.
 - **Back copper:** Every link follows a track in the photos. Track widths and the edges of the ground areas are simplified.
+- **Motor tabs:** Each tab at the board ends is 3 mm by 19 mm, measured. Its position comes from the photos.
+- **Mounting holes and motor slots:** The two corner holes are 3 mm in diameter, and the motor slots are about 3 mm long, measured on the board. The slot width, 0.8 mm, is an estimate.
 - **Vias:** The positions come from the photos.
 - **Front copper:** Most front tracks are **not** copies of the original paths. A router drew them as short, straight tracks that are easy to follow, between the same pins and vias. We drew a few long tracks by hand from the photos. `copper.csv` tells where each track comes from: "back photo", "front photo", "part hidden" (drawn by hand, partly under a part), or "path is ours".
-- **Pads:** The photos do not show the pads under small parts. We set their size to fit standard parts. Hole and via sizes are estimates.
+- **Pads:** The photos do not show the pads under small parts. We set their size to fit standard parts. Other hole and via sizes are estimates.
 - **Sensors:** The pin order of OP1 to OP4 comes from the circuit, not from a datasheet.
 - **Our names:** VR3, R45, Q4, OP3 and OP4 have hidden labels. We chose these names from the gaps in the numbers.
 - **Lettering:** The original board maker's marks are not included.
@@ -74,7 +76,7 @@ The report (`kicad/drc.rpt`) still has these warnings:
 
 - **Three tracks under U1:** Two tracks have both ends under U1 (`HID_240`, `HID_254`). One end of `HSO2` is also hidden.
 - **`SOUND_CTL`:** Its processor pin is hidden.
-- **Sound detector:** C31 seems to connect directly to the output of U13. This is unusual, so check it. We put C32 on the peak detector because a clap is short and the detector needs a capacitor to hold it. The links to U1 pins 7 and 8 are hidden and could be swapped.
+- **Sound circuit:** The input of U13 is confirmed by meter, except the link to the microphone itself. The output, U13 pin 5, goes to U1 pin 7, R35 and R36, also confirmed. The purpose of R36, D12 and C31 is not known. R35 and C28 pass little of the sound of a clap as we drew them, so check that part again.
 - **Buzzer:** We do not know which of R27 and R29 gets the inverted signal. The buzzer operates the same way in both cases.
 - **Capacitors:** Most of the small tan capacitors have no marking, and nobody has measured them.
 
@@ -94,9 +96,31 @@ Do these checks with the battery disconnected and the power off. You do not have
 | U11 pin 5 to U1 pin 27 | connected | not checked |
 | R47 to U1 pin 22 | connected at one end | not checked |
 | R9 to U1 pin 9 | connected at one end | not checked |
-| U13 pin 5 to U1 pin 7 | connected | not checked |
-| R34 to U1 pin 8 | connected at one end | not checked |
-| U13 pin 5 to C31 | connected at one end | not checked |
+| U13 pin 5 to U1 pin 7 | connected | confirmed. A first reading was on the wrong leg |
+| R34 to U1 pin 8 | connected at one end | confirmed |
+| U13 pin 5 to C31 | not connected | confirmed, 13 kohm |
+| U13 pin 5 to R36, end toward C27 | connected | confirmed |
+| U13 pin 5 to R35 | connected | confirmed |
+| R35 to C31 | connected at one end | **not** connected |
+| U1 pin 7 to C31 | connected at one end | **not** connected |
+| C31 to D12 | connected at one end | confirmed |
+| C29 to U13 pin 1 | connected at one end | confirmed |
+| U13 pin 3 to R33 | connected at one end | **not** connected; R33 goes to U13 pin 4 |
+| U13 pin 3 to R31 | connected at one end | **not** connected, 5 kohm |
+| R32 to C24 | connected at one end | **not** connected, 3 kohm |
+| C24, stripe end, to R32, end toward J2 | our guess | **not** connected |
+| C24, plain end, to R31, both ends | our guess | **not** connected |
+| C24, plain end, to U13 pin 3 | our guess | **not** connected |
+| U13 pin 4 to ground (J9) | connected | confirmed |
+| R33, end toward the microphone, to ground (J9) | **not** connected | connected, netlist corrected |
+| U13 pin 3 to the join of R32 and R33 | **not** connected | connected, netlist corrected |
+| R32, end toward J2, to 5 V | connected | **not** connected, 8 kohm, netlist corrected |
+| C24, stripe end, to ground | not connected | about 1 kohm. A first reading of 543 kohm was probably poor contact |
+| C24, plain end, to ground | connected | **not** connected, 5 kohm, netlist corrected |
+| C24, plain end, to R32, end toward J2 | connected | confirmed |
+| C24, stripe end, to R31, end toward the microphone | connected | confirmed |
+| R31, end toward J2, to 5 V (VR1 pin 3) | connected | confirmed |
+| R31, both ends, to ground | one end connected | **not** connected, 1 kohm and 500 ohm |
 | R36 to each U1 pin | find the pin | not checked |
 | U1 pin 34 to U1 pins 3, 4, 30, 35, 41, 42, 43, 64 and 65 | find the pin | not checked |
 | U3 pin 6 to U1 pin 63 | connected | not checked |
