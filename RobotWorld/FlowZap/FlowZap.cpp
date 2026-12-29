@@ -3478,6 +3478,26 @@ CInstruction* CFlowZap::GetInstructionToExecute(BOOL test)
     {
         CBranch* cb = (CBranch*)ptr;
         next = cb->GetLoopDestination();
+
+        // Any repeat loop left by this jump starts over the next time it's reached
+        int From = ptr->GetIndex();
+        int To = next->GetIndex();
+
+        for (int i = From + 1; i < GetInstructionsSize(); i++)
+        {
+            CInstruction* in = GetInstructionAtIndex(i);
+
+            if (in->IsKindOf(RUNTIME_CLASS(CRepeat)))
+            {
+                CRepeat* rp = (CRepeat*)in;
+                int First = rp->GetLoopDestination()->GetIndex();
+
+                if ((First <= From) && ((To < First) || (To > i)))
+                {
+                    rp->Reset();
+                }
+            }
+        }
     }
     else if (ptr->IsKindOf(RUNTIME_CLASS(CSub)))
     {
