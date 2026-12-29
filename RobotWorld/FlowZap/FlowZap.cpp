@@ -230,7 +230,6 @@ BEGIN_MESSAGE_MAP(CFlowZap, CDialog)
     ON_COMMAND(ID_FILE_SAVE, OnFileSave)
     ON_COMMAND(ID_FILE_NEW, OnFileNew)
     ON_COMMAND(ID_FILE_OPEN, OnFileOpen)
-    ON_UPDATE_COMMAND_UI(ID_VIEW_CONDENSED, OnUpdateViewCondensed)
     ON_WM_SIZING()
     ON_COMMAND(ID_INSTRUCTION_DISABLE, OnInstructionDisable)
     ON_COMMAND(ID_INSTRUCTION_ENABLE, OnInstructionEnable)
@@ -392,7 +391,14 @@ void CFlowZap::OnLButtonDblClk(UINT nFlags, CPoint point)
 
     if (m_Cue->Contains(point))
     {
+        CInstruction* Previous = m_Cue->GetInstructionAtPointer();
         m_Cue->OnLButtonDbClk(point);
+
+        if (m_Cue->GetInstructionAtPointer() != Previous)
+        {
+            ChangeMadeInFile();
+        }
+
         RedrawWindow(m_Cue->m_Loc, NULL, RDW_ERASE | RDW_INVALIDATE);
     }
 
@@ -2609,18 +2615,22 @@ void CFlowZap::OnEditPreferences()
 
 void CFlowZap::OnViewCondensed()
 {
-    MakeViewExpanded(FALSE);
-}
+    if (m_FileIsOpen && m_ExpandedView)
+    {
+        ChangeMadeInFile();
+    }
 
-
-void CFlowZap::OnUpdateViewCondensed(CCmdUI* pCmdUI)
-{
     MakeViewExpanded(FALSE);
 }
 
 
 void CFlowZap::OnViewExpanded()
 {
+    if (m_FileIsOpen && !m_ExpandedView)
+    {
+        ChangeMadeInFile();
+    }
+
     MakeViewExpanded(TRUE);
 }
 
@@ -2962,6 +2972,11 @@ void CFlowZap::OnInstructionSetCue()
     if (m_SelectedInstruction == NULL)
     {
         return;
+    }
+
+    if (m_Cue->GetInstructionAtPointer() != m_SelectedInstruction)
+    {
+        ChangeMadeInFile();
     }
 
     m_Cue->SetCueToInstruction(m_SelectedInstruction);

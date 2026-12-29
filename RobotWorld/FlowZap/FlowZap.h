@@ -275,7 +275,6 @@ class CFlowZap : public CDialog
         afx_msg void OnFileSave();
         afx_msg void OnFileNew();
         afx_msg void OnFileOpen();
-        afx_msg void OnUpdateViewCondensed(CCmdUI* pCmdUI);
         afx_msg void OnSizing(UINT fwSide, LPRECT pRect);
         afx_msg void OnInstructionDisable();
         afx_msg void OnInstructionEnable();
