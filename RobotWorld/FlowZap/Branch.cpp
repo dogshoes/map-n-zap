@@ -88,6 +88,7 @@ BEGIN_MESSAGE_MAP(CBranch, CDialog)
     ON_WM_LBUTTONUP()
     ON_CBN_SELCHANGE(IDC_CONDITION, OnSelchangeCondition)
     ON_EN_CHANGE(IDC_TIME, OnChangeTime)
+    ON_EN_KILLFOCUS(IDC_TIME, OnKillfocusTime)
     ON_CBN_SELCHANGE(IDC_TIME_LENGTH, OnSelchangeTimeLength)
     ON_CBN_SELCHANGE(IDC_WAIT_FOR_INPUT, OnSelchangeWaitForInput)
     ON_EN_CHANGE(IDC_WAIT_TRIGGER_LEVEL, OnChangeWaitTriggerLevel)
@@ -495,6 +496,18 @@ void CBranch::OnSelchangeCondition()
 
 
 
+void CBranch::OnKillfocusTime()
+{
+    CString Time;
+    m_Time.GetWindowText(Time);
+
+    // 0 would mean no limit
+    if (atoi(Time) < 1)
+    {
+        m_Time.SetWindowText("1");
+    }
+}
+
 void CBranch::OnChangeTime()
 {
     /*
@@ -531,6 +544,7 @@ TTaskResult CBranch::Execute(CRobot * Robot, CExecutableRWGraphicObjectList * Ex
     CString length;
     CString units;
 
+    OnKillfocusTime();  // The program may have been saved with a time of 0
     m_Condition.GetWindowText(condition);
     m_Time.GetWindowText(length);
     m_TimeLength.GetWindowText(units);
