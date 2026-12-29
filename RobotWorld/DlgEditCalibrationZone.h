@@ -45,6 +45,10 @@ class CDlgEditCalibrationZone : public CDialog
         void SetCornerSize(float Size);
         float GetCornerSize(void);
         void SetHasCorner(bool Corner);
+        void SetNameEditable(bool Editable)
+        {
+            m_NameEditable = Editable;
+        };
         bool GetAdjustCheckPoint(void)
         {
             return m_AdjustCheckPoint;
@@ -87,6 +91,7 @@ class CDlgEditCalibrationZone : public CDialog
         UINT CornerSizeToScrollPos(float CornerSize);
         float m_CornerSize;
         bool m_HasCorner;
+        bool m_NameEditable;
 };
 
 //{{AFX_INSERT_LOCATION}}

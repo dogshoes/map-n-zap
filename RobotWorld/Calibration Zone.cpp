@@ -889,6 +889,7 @@ void CCalibrationZone::EditProperties()
     bool HasCorner = false;
     HasCorner = IsKindOf(RUNTIME_CLASS(CCornerWall)) && !IsKindOf(RUNTIME_CLASS(CHomeBase));
     EditCalZone.SetHasCorner(HasCorner);
+    EditCalZone.SetNameEditable(!IsKindOf(RUNTIME_CLASS(CHomeBase)));	// The home base's name is fixed
 
     if (HasCorner)
     {

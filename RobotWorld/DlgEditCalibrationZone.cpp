@@ -52,6 +52,7 @@ CDlgEditCalibrationZone::CDlgEditCalibrationZone(CWnd* pParent /*=NULL*/)
     m_AdjustCheckPoint = false;
     m_CornerSize = 0.0f;
     m_HasCorner = false;
+    m_NameEditable = true;
 }
 
 
@@ -275,6 +276,7 @@ void CDlgEditCalibrationZone::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pSc
 BOOL CDlgEditCalibrationZone::OnInitDialog()
 {
     CDialog::OnInitDialog();
+    GetDlgItem(IDC_EDT_CALZONE_NAME)->EnableWindow(m_NameEditable);
 
     if (m_HasCorner)
     {
