@@ -27,7 +27,7 @@ This is the main board of a Probotics Cye SR robot. We reconstructed these files
 - **Encoders:** Each motor has two optical sensors. U11 cleans the four signals and sends them to the processor.
 - **Radio:** The circuit is almost the same as in the [rev 2 pod](../../pod/rev2/README.md). U2 mixes the data from the processor with the data from J2. The receiver turns off while the transmitter is on.
 - **Memory:** U4 holds the low address byte. U3 selects the EPROM (U6) for all program reads and for data below 8000 hex. It selects the RAM (U5) for data from 8000 to FFFF hex (inferred in part).
-- **Sound:** U12 drives the buzzer from both sides. R31 feeds the microphone from 5 V. C24 passes its sound, through R32 and R33, to U13, which amplifies it. A diode detector (D11, C32, R34) holds the peak of a loud sound, such as a clap, for about 0.1 s so that the processor can read it (partly inferred).
+- **Sound:** U12 drives the buzzer from both sides. R31 feeds the microphone from 5 V. C24 passes its sound, through R32 and R33, to U13, which amplifies it. A diode detector (D11, C32, R34) holds the peak of a loud sound, such as a clap, for about 0.1 s so that the processor can read it.
 
 ### Processor pins
 
@@ -36,18 +36,19 @@ This is the main board of a Probotics Cye SR robot. We reconstructed these files
 | Left motor direction, enable | 19, 28 | P1.0, HSO.0 | 19 read, 28 inferred |
 | Right motor direction, enable | 20, 29 | P1.1, HSO.1 | inferred |
 | Left, right motor current | 6, 5 | P0.0, P0.1 | read |
-| Right encoder | 24, 25 | HSI.0, HSI.1 | inferred |
-| Left encoder | 15, 26 | EXTINT, HSI.2 | 15 read, 26 inferred |
+| Right encoder | 24, 25 | HSI.0, HSI.1 | read |
+| Left encoder | 15, 26 | EXTINT, HSI.2 | read |
 | Charging voltage, +12V voltage | 10, 11 | P0.5, P0.4 | read |
-| Charge voltage select | 22 | P1.3 | inferred |
+| Charge voltage select | 35 | HSO.3 | read |
 | Relay watchdog | 33 | P2.6 | read |
-| Radio data out, in | 18, 17 | P2.0, P2.1 | inferred |
+| Radio data out, in | 18, 17 | P2.0, P2.1 | read |
 | Transmitter on | 31 | P1.6 | read |
 | J2 output, input | 38, 9 | P2.7, P0.7 | 38 read, 9 inferred |
 | J2 input pull-up | 21 | P1.2 | read |
 | LED1 | 32 | P1.7 | inferred |
 | Buzzer | 27 | HSO.5 | inferred |
-| Sound: amplifier output, held peak | 7, 8 | P0.2, P0.3 | read |
+| Sound: amplifier output, held peak | 7, 8 | P0.2, P0.6 | read |
+| Sound: amplifier output through R36 | 4 | P0.3 | read |
 | PWM to timer 2 clock | 39 to 44 | P2.5 to P2.3 | read |
 
 ## Accuracy
@@ -70,13 +71,12 @@ There are no unconnected pads, short circuits, or copper clearance errors, with 
 The report (`kicad/drc.rpt`) still has these warnings:
 
 - Silkscreen that touches pads or other text, and footprints that are not in a KiCad library. These do not change the circuit.
-- Vias with a track on only one side. Six are the unknown ends below. The others are on power, ground and charge select nets, where our front track takes a different path.
+- Vias with a track on only one side. Five are the unknown ends below. The others are on power, ground and charge select nets, where our front track takes a different path.
 
 ## Not known
 
 - **Three tracks under U1:** Two tracks have both ends under U1 (`HID_240`, `HID_254`). One end of `HSO2` is also hidden.
-- **`SOUND_CTL`:** Its processor pin is hidden.
-- **Sound circuit:** The input of U13 is confirmed by meter, except the link to the microphone itself. The output, U13 pin 5, goes to U1 pin 7, R35 and R36, also confirmed. The purpose of R36, D12 and C31 is not known. R35 and C28 pass little of the sound of a clap as we drew them, so check that part again.
+- **Sound circuit:** The amplifier and the peak detector are confirmed by meter, except the link to the microphone itself. R36 and D12 go to U1 pin 4. C31 connects only to D12 and ground, so it probably has another link that we have not found.
 - **Buzzer:** We do not know which of R27 and R29 gets the inverted signal. The buzzer operates the same way in both cases.
 - **Capacitors:** Most of the small tan capacitors have no marking, and nobody has measured them.
 
@@ -90,16 +90,21 @@ Do these checks with the battery disconnected and the power off. You do not have
 | U8 pin 3 to U1 pin 28 | connected | not checked |
 | U8 pin 11 to U1 pin 29 | connected | not checked |
 | U8 pin 12 to U1 pin 20 | connected | not checked |
-| R44 to U1 pin 24 | connected at one end | not checked |
-| R48 to U1 pin 25 | connected at one end | not checked |
-| R49 to U1 pin 26 | connected at one end | not checked |
+| R44 to U1 pin 24 | connected at one end | confirmed |
+| R48 to U1 pin 25 | connected at one end | confirmed |
+| R49 to U1 pin 26 | connected at one end | confirmed |
 | U11 pin 5 to U1 pin 27 | connected | not checked |
-| R47 to U1 pin 22 | connected at one end | not checked |
+| R47 to U1 pin 22 | connected at one end | **not** connected, 400 kohm. The pin was our guess |
+| R47 to U1 pin 35 | not known | connected |
 | R9 to U1 pin 9 | connected at one end | not checked |
 | U13 pin 5 to U1 pin 7 | connected | confirmed. A first reading was on the wrong leg |
 | R34 to U1 pin 8 | connected at one end | confirmed |
 | U13 pin 5 to C31 | not connected | confirmed, 13 kohm |
 | U13 pin 5 to R36, end toward C27 | connected | confirmed |
+| R36, end away from C27, to D12, end away from D11 | connected | confirmed |
+| D11 to R34, both ends | connected | confirmed |
+| C32 to U1 pin 8 | connected at one end | confirmed |
+| C28 and C31, plain ends, to ground | connected | confirmed |
 | U13 pin 5 to R35 | connected | confirmed |
 | R35 to C31 | connected at one end | **not** connected |
 | U1 pin 7 to C31 | connected at one end | **not** connected |
@@ -121,19 +126,24 @@ Do these checks with the battery disconnected and the power off. You do not have
 | C24, stripe end, to R31, end toward the microphone | connected | confirmed |
 | R31, end toward J2, to 5 V (VR1 pin 3) | connected | confirmed |
 | R31, both ends, to ground | one end connected | **not** connected, 1 kohm and 500 ohm |
-| R36 to each U1 pin | find the pin | not checked |
-| U1 pin 34 to U1 pins 3, 4, 30, 35, 41, 42, 43, 64 and 65 | find the pin | not checked |
+| R36, end away from C27, to U1 pin 4 | not known | connected |
+| U1 pin 34 to U1 pins 3, 22, 23, 30, 41, 42, 43, 64 and 65 | find the pin | not checked |
 | U3 pin 6 to U1 pin 63 | connected | not checked |
 | U3 pin 6 to U1 pin 61 | **not** connected | not checked |
 | U3 pin 4 to U3 pin 8 | connected | not checked |
 | U3 pin 10 to U5 pin 20 | connected | not checked |
-| U7 pin 13 to C17 | connected at one end | not checked |
-| U7 pin 12 to U7 pin 1 | connected | not checked |
-| U7 pin 2 to R8 | connected at one end | not checked |
-| U7 pin 11 to J5 pin 13 | connected | not checked |
-| U7 pin 10 to J1 pin 7 | connected | not checked |
-| J5 pin 16 to J1 pin 8 | connected | not checked |
-| J5 pin 18 to U1 pin 17 | connected | not checked |
+| U7 pin 13 to C17 | connected at one end | confirmed |
+| U7 pin 12 to U7 pin 1 | connected | confirmed |
+| U7 pin 2 to R8 | connected at one end | confirmed |
+| U7 pin 9 to U1 pin 18 | connected | confirmed |
+| U7 pin 8 to U2 pin 8 | connected | confirmed in two steps |
+| U7 pin 11 to U2 pin 13 | connected | confirmed in two steps |
+| U7 pin 11 to J5 pin 13 | connected | confirmed |
+| U7 pin 10 to J1 pin 7 | connected | confirmed |
+| J5 pin 16 to J1 pin 8 | connected | confirmed |
+| J5 pin 18 to U1 pin 17 | connected | confirmed |
+| U10 pin 4 to J1 pin 10 | connected | confirmed |
+| VR2 pin 1 to J1 pin 8 | connected | confirmed |
 
 U5 has two round marks. Pin 1 is at the end with the notch, beside the round mark on that end.
 

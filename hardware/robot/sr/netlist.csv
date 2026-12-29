@@ -1,5 +1,5 @@
 net,pins,confidence,notes
-(no connection),U3.13 U11.8 U12.13 U12.16 U13.7 U1.3 U1.4 U1.23 U1.30 U1.35 U1.41 U1.42 U1.43 U1.64 U1.65 XU6.1 XU6.12 XU6.17 XU6.26 J5.14 J5.17 J1.6 J1.NC,inferred,"no track seen on these pins. J1.NC is the two empty pads in the J1 row. U1 pins 3, 4, 30, 35, 41, 42, 43, 64 and 65 can have hidden tracks"
+(no connection),U3.13 U11.8 U12.13 U12.16 U13.7 U1.3 U1.22 U1.23 U1.30 U1.41 U1.42 U1.43 U1.64 U1.65 XU6.1 XU6.12 XU6.17 XU6.26 J5.14 J5.17 J1.6 J1.NC,inferred,"no track seen on these pins. J1.NC is the two empty pads in the J1 row. U1 pins 3, 22, 23, 30, 41, 42, 43, 64 and 65 can have hidden tracks"
 +12V,FU1.1 C15.1 VR2.3 C54.2 U8.10 D7.1 K1.B VR1.1 C10.2 U12.1 C23.2 R28.2 R30.2 FIL3.1 D6.1 R7.1,inferred,"after FU1. Back copper read; the links to VR1, C10, D7 and U12 are read, but R7 and D6 are read from one photo"
 +5V,VR1.3 C12.1 D1.1 U1.1 U1.13 U1.37 C25.2 C60.1 C1.1 C18.2 C27.2 U2.14 U3.14 U4.20 U5.28 XU6.32 U7.14 U11.14 U10.5 C4.1 C5.1 C6.2 C7.1 C8.1 C9.1 C22.1 C26.1 C19.1 U9.2 R2.1 R25.2 R26.1 OP1.C OP2.C OP3.C OP4.C U13.6 R31.1 FIL2.1,inferred,"main tracks read. Hidden: U1 pins 1 and 13, C12, the sensors on the left, U13 pin 6 and the feed to FIL2. R31 confirmed by meter"
 A0,U4.2 U5.10 XU6.11,inferred,agrees with the datasheets; the end under the U6 socket is hidden
@@ -44,22 +44,22 @@ CHG_BASE,Q5.1 R47.1,read,
 CHG_FLOAT,R24.1 Q5.3,read,
 CHG_IN,J3.1 D8.2,read,charging contact
 CHG_REG_IN,D8.1 VR3.3 R12.1,read,
-CHG_SEL,R47.2 U1.22,inferred,selects the charge voltage. The U1 pin is hidden; P1.3 is the nearest free pin
+CHG_SEL,R47.2 U1.35,read,selects the charge voltage. R47 to U1 pin 35 (HSO.3) confirmed by meter
 CHG_SENSE,R12.2 R13.1 C56.2 U1.10,read,"charging input voltage, ACH5"
 CPU_TXON,U1.31 U2.11,read,port P1.6
 ENABLE_L,U8.3 U1.28,inferred,HSO.0. Hidden under the heatsink
 ENABLE_R,U8.11 U1.29,inferred,HSO.1. Hidden under the heatsink
 ENC1,OP1.E U11.13 R17.2,read,"OP1, right wheel"
-ENC1_CPU,R44.2 U1.24,inferred,U1 pin hidden; HSI.0 from the track order
+ENC1_CPU,R44.2 U1.24,read,"U1 pin confirmed by meter, HSI.0"
 ENC1_N,U11.12 R44.1,read,
 ENC2,OP2.E U11.11 R18.2,read,"OP2, right wheel"
-ENC2_CPU,R48.1 U1.25,inferred,U1 pin hidden; HSI.1 from the track order
+ENC2_CPU,R48.1 U1.25,read,"U1 pin confirmed by meter, HSI.1"
 ENC2_N,U11.10 R48.2,read,
 ENC3,OP3.E U11.1 R20.1,read,left wheel
 ENC3_CPU,R23.2 U1.15,read,EXTINT
 ENC3_N,U11.2 R23.1,read,
 ENC4,OP4.E U11.3 R21.1,read,left wheel
-ENC4_CPU,R49.2 U1.26,inferred,U1 pin hidden; HSI.2 from the track order
+ENC4_CPU,R49.2 U1.26,read,"U1 pin confirmed by meter, HSI.2"
 ENC4_N,U11.4 R49.1,read,
 EXT_IN,R9.1 D9.1 C21.2 U1.9,inferred,the U1 pin is hidden; ACH7 is beside the via and has filter C21
 EXT_IN_PULL,U1.21 D9.2,read,port P1.2
@@ -104,37 +104,37 @@ M_RIGHT_2,U8.7 M2.2,read,
 PHASE_L,U8.2 U1.19,read,"direction, port P1.0"
 PHASE_R,U8.12 U1.20,inferred,"direction, port P1.1. The track under the heatsink is hidden; the order fits the pins"
 PWM_T2,U1.39 U1.44,read,PWM output to the timer 2 clock input
-RADIO_8V,VR2.1 OP1.A C55.1 C59.1 J1.8 J5.16,inferred,"VR2 to OP1, C55 and C59 read on the back. Track to J1 pin 8 partly seen; J5 pin 16 hidden. 8 V is from the 8G marking, not measured"
+RADIO_8V,VR2.1 OP1.A C55.1 C59.1 J1.8 J5.16,read,"VR2 to J1 pin 8 and J5 pin 16 confirmed by meter. 8 V is from the 8G marking, not measured"
 RAM_CS_N,U3.10 U5.20,inferred,end under U5 hidden
-RC2,C31.1 D12.2,read,"confirmed by meter. Not connected to U13 pin 5 (13 kohm), U1 pin 7 or R35. Purpose not known"
+RC2,C31.1 D12.2,read,"confirmed by meter. C31 goes to ground. Not connected to U13 pin 5 (13 kohm), U1 pin 7 or R35. Purpose not known"
 RD_N,U1.61 U5.22 XU6.24,inferred,the U1 end and the socket end are hidden
 RELAY_BASE,Q2.1 R8.1,read,
-RELAY_DRV,R8.2 U7.2,inferred,hidden under the charger regulator
+RELAY_DRV,R8.2 U7.2,read,confirmed by meter
 RELAY_LOW,K1.A D7.2 Q2.3,inferred,Q2 track goes under K1
 RELAY_NC,K1.NC D10.2,inferred,track goes under K1
 RESET,U9.1 R2.2 C20.1 U1.16,read,U9 is probably a reset detector
 RF_RX,J5.1,read,antenna wire
 RF_TX,J1.2,read,antenna wire
 ROM_CS_N,U3.4 U3.8 U3.9 XU6.23,inferred,pins 8 and 9 joined: read. Links under U3 and U6 hidden
-RXD,U1.17 J5.18 R3.2 FIL5.1,inferred,track under J5 hidden; pin 18 is the data output on the pod receiver
+RXD,U1.17 J5.18 R3.2 FIL5.1,read,J5 to U1 confirmed by meter. Pin 18 is the data output on the pod receiver
 SENSE_L,U8.5 R11.1 R10.1,read,U8 pin 5 current sense
 SENSE_R,U8.8 R14.1 R15.1,read,U8 pin 8 current sense
 SOUND,U13.5 R35.2 R36.1 U1.7,read,amplifier output. All pins confirmed by meter
-SOUND_CTL,R36.2 D12.1,inferred,R36 read; D12 link and U1 pin hidden. The U1 pin is not known
-SOUND_LP,R35.1 R34.2 D11.2 C28.1,read,
-SOUND_PK,R34.1 D11.1 U1.8 C32.1,read,held sound peak. R34 to U1 pin 8 confirmed by meter
-TXD,U1.18 U7.9,inferred,ends under U9 and U7 hidden
-TXD_N,U7.8 U2.8,inferred,end under U7 hidden
+SOUND_CTL,R36.2 D12.1 U1.4,read,"amplifier output through R36, to analog input P0.3. Confirmed by meter"
+SOUND_LP,R35.1 R34.2 D11.2 C28.1,read,confirmed by meter. C28 goes to ground
+SOUND_PK,R34.1 D11.1 U1.8 C32.1,read,held sound peak. All pins confirmed by meter
+TXD,U1.18 U7.9,read,confirmed by meter
+TXD_N,U7.8 U2.8,read,"confirmed by meter in two steps, through the via near R26"
 TX_3V,R1.1 R4.2 U10.1,read,
-TX_DATA,U10.3 U10.4 J1.10,inferred,track under J5 and J1 partly hidden; the pin is the same as on the pod
-TX_EN,U7.10 J1.7,inferred,ends under U7 and J1 hidden
+TX_DATA,U10.3 U10.4 J1.10,read,confirmed by meter; the pin is the same as on the pod
+TX_EN,U7.10 J1.7,read,confirmed by meter
 TX_LOGIC,U2.10 R1.2,read,
-TX_OFF,U2.13 U7.11 J5.13,inferred,ends under U7 and J5 hidden; turns the receiver off while the transmitter is on
+TX_OFF,U2.13 U7.11 J5.13,read,confirmed by meter. Turns the receiver off while the transmitter is on
 VSYS,K1.NO FU1.2 VR3.2 D10.1 R16.1,read,battery side of FU1; also the charger output. K1 closes it to the battery
 WD_AC,C16.2 U2.4,read,
 WD_CLK,U1.33 U2.5 U2.6,read,port P2.6
-WD_HOLD,U7.13 C17.1 D5.1 R22.2,inferred,end under U7 hidden
-WD_OUT,U7.12 U7.1,inferred,hidden under U7
+WD_HOLD,U7.13 C17.1 D5.1 R22.2,read,U7 to C17 confirmed by meter
+WD_OUT,U7.12 U7.1,read,confirmed by meter
 WD_PUMP,D5.2 D4.1 C16.1,read,"D4, D5, C16, C17 and R22 are a pulse detector (watchdog)"
 WR_N,U1.40 U5.27,read,
 XTAL1,X1.2 C3.2 U1.67,read,
