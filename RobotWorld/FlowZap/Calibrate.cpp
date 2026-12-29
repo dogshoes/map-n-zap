@@ -206,7 +206,7 @@ void CCalibrate::InsertCalibrationZones(CStringList * zones)
     m_Czones.GetWindowText(oldValue);
     m_Czones.ResetContent();
     CString zone;
-    m_Czones.AddString("[CHOOSE ZONE]");
+    m_Czones.AddString("[CHOOSE CHECKPOINT]");
 
     for (int i = 0; i < zones->GetCount(); i ++)
     {
