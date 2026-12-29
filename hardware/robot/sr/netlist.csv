@@ -1,0 +1,139 @@
+net,pins,confidence,notes
+(no connection),U3.13 U11.8 U12.13 U12.16 U13.7 U1.3 U1.4 U1.23 U1.30 U1.35 U1.41 U1.42 U1.43 U1.64 U1.65 XU6.1 XU6.12 XU6.17 XU6.26 J5.14 J5.17 J1.6 J1.NC,inferred,"no track seen on these pins. J1.NC is the two empty pads in the J1 row. U1 pins 3, 4, 30, 35, 41, 42, 43, 64 and 65 can have hidden tracks"
++12V,FU1.1 C15.1 VR2.3 C54.2 U8.10 D7.1 K1.B VR1.1 C10.2 U12.1 C23.2 R28.2 R30.2 FIL3.1 D6.1 R7.1,inferred,"after FU1. Back copper read; the links to VR1, C10, D7 and U12 are read, but R7 and D6 are read from one photo"
++5V,VR1.3 C12.1 D1.1 U1.1 U1.13 U1.37 C25.2 C60.1 C1.1 C18.2 C27.2 U2.14 U3.14 U4.20 U5.28 XU6.32 U7.14 U11.14 U10.5 C4.1 C5.1 C6.2 C7.1 C8.1 C9.1 C22.1 C26.1 C19.1 U9.2 R2.1 R25.2 R26.1 OP1.C OP2.C OP3.C OP4.C U13.6 R32.1 FIL2.1,inferred,"main tracks read. Hidden: U1 pins 1 and 13, C12, the sensors on the left, R32, U13 pin 6 and the feed to FIL2"
+A0,U4.2 U5.10 XU6.11,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A1,U4.5 U5.9 XU6.10,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A10,U1.50 U5.21 XU6.25,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A11,U1.49 U5.23 XU6.27,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A12,U1.48 U5.2 XU6.3,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A13,U1.47 U5.26 XU6.30,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A14,U1.46 U5.1 XU6.31,inferred,links under U5 and U3 hidden
+A15,U1.45 XU6.2 U3.2 U3.3,inferred,links under U3 and U6 hidden
+A15_N,U3.1 U3.5,read,U3 pins 1 and 5
+A2,U4.6 U5.8 XU6.9,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A3,U4.9 U5.7 XU6.8,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A4,U4.12 U5.6 XU6.7,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A5,U4.15 U5.5 XU6.6,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A6,U4.16 U5.4 XU6.5,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A7,U4.19 U5.3 XU6.4,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A8,U1.52 U5.25 XU6.29,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+A9,U1.51 U5.24 XU6.28,inferred,agrees with the datasheets; the end under the U6 socket is hidden
+AD0,U1.60 U5.11 U4.3 XU6.13,inferred,"U1, U4 and U5 agree with the datasheets; the end under the U6 socket is hidden"
+AD1,U1.59 U5.12 U4.4 XU6.14,inferred,"U1, U4 and U5 agree with the datasheets; the end under the U6 socket is hidden"
+AD2,U1.58 U5.13 U4.7 XU6.15,inferred,"U1, U4 and U5 agree with the datasheets; the end under the U6 socket is hidden"
+AD3,U1.57 U5.15 U4.8 XU6.18,inferred,"U1, U4 and U5 agree with the datasheets; the end under the U6 socket is hidden"
+AD4,U1.56 U5.16 U4.13 XU6.19,inferred,"U1, U4 and U5 agree with the datasheets; the end under the U6 socket is hidden"
+AD5,U1.55 U5.17 U4.14 XU6.20,inferred,"U1, U4 and U5 agree with the datasheets; the end under the U6 socket is hidden"
+AD6,U1.54 U5.18 U4.17 XU6.21,inferred,"U1, U4 and U5 agree with the datasheets; the end under the U6 socket is hidden"
+AD7,U1.53 U5.19 U4.18 XU6.22,inferred,"U1, U4 and U5 agree with the datasheets; the end under the U6 socket is hidden"
+ALE,U1.62 U4.11,inferred,partly hidden
+ALM_A,U12.10 U12.12 U12.15 ALM1.1,inferred,link under U12 is hidden
+ALM_B,U12.2 U12.4 U12.6 ALM1.2,read,
+BATT+,J4.1 K1.COM,read,"battery positive, before the fuse"
+BATT_SENSE,R7.2 R46.2 C11.2 U1.11,read,"+12V level, ACH4"
+BUZZ,U1.27 U11.5 R27.1,inferred,U1 pin hidden; HSO.5 from the track order. The end at R27 is under a sensor and could be swapped with BUZZ_N
+BUZZ_A,Q3.3 R28.1 U12.9 U12.11 U12.14,read,
+BUZZ_B1,R27.2 Q3.1,inferred,hidden
+BUZZ_B2,R29.2 Q4.1,inferred,Q4 and R29 are hidden by the motor
+BUZZ_C,Q4.3 R30.1 U12.3 U12.5 U12.7,inferred,Q4 end and the link under U12 are hidden
+BUZZ_N,U11.6 R29.1,inferred,the end at R29 is hidden and could be swapped with BUZZ
+CHG_ADJ,VR3.1 R16.2 R45.2 R24.2,inferred,"links between R16, R45, R24 and the via are hidden under VR3"
+CHG_BASE,Q5.1 R47.1,read,
+CHG_FLOAT,R24.1 Q5.3,read,
+CHG_IN,J3.1 D8.2,read,charging contact
+CHG_REG_IN,D8.1 VR3.3 R12.1,read,
+CHG_SEL,R47.2 U1.22,inferred,selects the charge voltage. The U1 pin is hidden; P1.3 is the nearest free pin
+CHG_SENSE,R12.2 R13.1 C56.2 U1.10,read,"charging input voltage, ACH5"
+CPU_TXON,U1.31 U2.11,read,port P1.6
+ENABLE_L,U8.3 U1.28,inferred,HSO.0. Hidden under the heatsink
+ENABLE_R,U8.11 U1.29,inferred,HSO.1. Hidden under the heatsink
+ENC1,OP1.E U11.13 R17.2,read,"OP1, right wheel"
+ENC1_CPU,R44.2 U1.24,inferred,U1 pin hidden; HSI.0 from the track order
+ENC1_N,U11.12 R44.1,read,
+ENC2,OP2.E U11.11 R18.2,read,"OP2, right wheel"
+ENC2_CPU,R48.1 U1.25,inferred,U1 pin hidden; HSI.1 from the track order
+ENC2_N,U11.10 R48.2,read,
+ENC3,OP3.E U11.1 R20.1,read,left wheel
+ENC3_CPU,R23.2 U1.15,read,EXTINT
+ENC3_N,U11.2 R23.1,read,
+ENC4,OP4.E U11.3 R21.1,read,left wheel
+ENC4_CPU,R49.2 U1.26,inferred,U1 pin hidden; HSI.2 from the track order
+ENC4_N,U11.4 R49.1,read,
+EXT_IN,R9.1 D9.1 C21.2 U1.9,inferred,the U1 pin is hidden; ACH7 is beside the via and has filter C21
+EXT_IN_PULL,U1.21 D9.2,read,port P1.2
+EXT_OUT,FIL7.1 Q1.3 D6.2,read,D6 clamps to +12V
+EXT_OUT_BASE,Q1.1 R6.2,read,
+EXT_OUT_CPU,U1.38 U7.3,read,port P2.7
+EXT_OUT_DRV,R6.1 U7.4,read,
+EXT_TX,FIL4.1 U7.5 R26.2,read,
+EXT_TXON,FIL6.1 R25.1 U2.12,read,
+EXT_TX_N,U7.6 U2.9,read,
+GAIN1,U13.1 C29.1,inferred,hidden under C29
+GAIN8,U13.8 C29.2,read,
+GND,J6.1 J9.1 J1.9 J1.5 J1.4 J1.3 J1.1 J5.2 J5.3 J5.4 J5.5 J5.6 J5.7 J5.8 J5.9 J5.10 J5.11 J5.12 J5.15 U8.1 R11.2 R14.2 C15.2 VR2.2 C54.1 R19.2 C55.2 C59.2 R3.1 VR1.2 C12.2 D1.2 C10.1 C25.1 C2.1 C3.1 C56.1 C21.1 C11.1 C60.2 C32.2 C13.2 C14.2 D2.2 D3.2 U1.2 U1.12 U1.14 U1.36 U1.68 C1.2 C18.1 C27.1 C28.2 C31.2 MIC1.2 U13.2 U13.4 R31.2 C24.2 R46.1 C17.2 D4.2 R22.1 U7.7 C9.2 U10.2 R4.1 Q1.2 Q2.2 Q5.2 R13.2 R45.1 ICL1.2 R5.2 C20.2 U9.3 C19.2 C8.2 U2.7 U3.7 U3.11 U3.12 U5.14 XU6.16 U11.7 U11.9 C22.2 R17.1 R18.1 R20.2 R21.2 C4.2 C5.2 C6.1 C7.2 C26.2 U12.8 C23.1 Q3.2 Q4.2 U4.10 U4.1,inferred,"ground areas read. Hidden: U1 pins 14 and 68, U11 pin 9 (unused input), MIC1, C24, R31, U13, C55 and C59"
+HID_240,,unresolved,a track with both ends under U1; pins not known
+HID_254,,unresolved,a track with both ends under U1; pins not known
+HSO2,U1.34,inferred,one end is U1 pin 34; the other end is under U1 and not known
+INST,U1.63 U3.6,inferred,the U1 end is hidden; RD# is the other candidate
+ISENSE_L,R10.2 D2.1 C13.1 U1.6,read,left motor current to analog input ACH0
+ISENSE_R,R15.2 D3.1 C14.1 U1.5,read,right motor current to analog input ACH1
+J2_12V,J2.3 FIL3.2,read,
+J2_5V,J2.2 FIL2.2,read,
+J2_GND,ICL1.1 FIL1.2,read,ICL1 is in the ground wire of J2
+J2_GND_F,FIL1.1 J2.1,inferred,J2 pin 1 end hidden
+J2_IN,J2.8 R9.2,inferred,J2 end hidden; from the FAQ pinout
+J2_OUT,J2.7 FIL7.2,read,
+J2_RX,J2.5 FIL5.2,read,data out to the accessory
+J2_TX,J2.4 FIL4.2,read,data in from the accessory
+J2_TXON,J2.6 FIL6.2,inferred,J2 end hidden; from the FAQ pinout
+LED_A,OP1.K OP3.A,inferred,four sensor LEDs in series. Both front tracks are read; which sensor each one reaches is hidden
+LED_AN,U2.1 LED1.A,inferred,end under LED1 hidden
+LED_B,OP4.K OP2.A,inferred,see LED_A
+LED_C,OP2.K R19.1,inferred,hidden under the encoder disc
+LED_CPU,U1.32 U2.2 U2.3,inferred,port P1.7. End under U2 hidden
+LED_K,LED1.K R5.1,read,
+LED_MID,OP3.K OP4.A,read,
+MIC,MIC1.1 R33.2 R31.1 U13.3,inferred,hidden under the microphone
+MIC_BIAS,R32.2 R33.1 C24.1,inferred,R32 to R33 read; C24 hidden
+M_LEFT_1,U8.6 M1.1,read,
+M_LEFT_2,U8.4 M1.2,read,
+M_RIGHT_1,U8.9 M2.1,read,
+M_RIGHT_2,U8.7 M2.2,read,
+PHASE_L,U8.2 U1.19,read,"direction, port P1.0"
+PHASE_R,U8.12 U1.20,inferred,"direction, port P1.1. The track under the heatsink is hidden; the order fits the pins"
+PWM_T2,U1.39 U1.44,read,PWM output to the timer 2 clock input
+RADIO_8V,VR2.1 OP1.A C55.1 C59.1 J1.8 J5.16,inferred,"VR2 to OP1, C55 and C59 read on the back. Track to J1 pin 8 partly seen; J5 pin 16 hidden. 8 V is from the 8G marking, not measured"
+RAM_CS_N,U3.10 U5.20,inferred,end under U5 hidden
+RD_N,U1.61 U5.22 XU6.24,inferred,the U1 end and the socket end are hidden
+RELAY_BASE,Q2.1 R8.1,read,
+RELAY_DRV,R8.2 U7.2,inferred,hidden under the charger regulator
+RELAY_LOW,K1.A D7.2 Q2.3,inferred,Q2 track goes under K1
+RELAY_NC,K1.NC D10.2,inferred,track goes under K1
+RESET,U9.1 R2.2 C20.1 U1.16,read,U9 is probably a reset detector
+RF_RX,J5.1,read,antenna wire
+RF_TX,J1.2,read,antenna wire
+ROM_CS_N,U3.4 U3.8 U3.9 XU6.23,inferred,pins 8 and 9 joined: read. Links under U3 and U6 hidden
+RXD,U1.17 J5.18 R3.2 FIL5.1,inferred,track under J5 hidden; pin 18 is the data output on the pod receiver
+SENSE_L,U8.5 R11.1 R10.1,read,U8 pin 5 current sense
+SENSE_R,U8.8 R14.1 R15.1,read,U8 pin 8 current sense
+SOUND,U13.5 R35.2 C31.1 D12.2 R36.1 U1.7,inferred,U13 output. The U1 pin and the D12 link are hidden; U1 pins 7 and 8 could be swapped. C31 seems to load this output directly; check it
+SOUND_CTL,R36.2 D12.1,inferred,R36 read; D12 link and U1 pin hidden. The U1 pin is not known
+SOUND_LP,R35.1 R34.2 D11.2 C28.1,read,
+SOUND_PK,R34.1 D11.1 U1.8 C32.1,inferred,held sound peak. The link to U1 pin 8 is hidden; C32 to pin 8 is read. C32 is needed here to hold the peak of a clap
+TXD,U1.18 U7.9,inferred,ends under U9 and U7 hidden
+TXD_N,U7.8 U2.8,inferred,end under U7 hidden
+TX_3V,R1.1 R4.2 U10.1,read,
+TX_DATA,U10.3 U10.4 J1.10,inferred,track under J5 and J1 partly hidden; the pin is the same as on the pod
+TX_EN,U7.10 J1.7,inferred,ends under U7 and J1 hidden
+TX_LOGIC,U2.10 R1.2,read,
+TX_OFF,U2.13 U7.11 J5.13,inferred,ends under U7 and J5 hidden; turns the receiver off while the transmitter is on
+VSYS,K1.NO FU1.2 VR3.2 D10.1 R16.1,read,battery side of FU1; also the charger output. K1 closes it to the battery
+WD_AC,C16.2 U2.4,read,
+WD_CLK,U1.33 U2.5 U2.6,read,port P2.6
+WD_HOLD,U7.13 C17.1 D5.1 R22.2,inferred,end under U7 hidden
+WD_OUT,U7.12 U7.1,inferred,hidden under U7
+WD_PUMP,D5.2 D4.1 C16.1,read,"D4, D5, C16, C17 and R22 are a pulse detector (watchdog)"
+WR_N,U1.40 U5.27,read,
+XTAL1,X1.2 C3.2 U1.67,read,
+XTAL2,X1.1 C2.2 U1.66,read,

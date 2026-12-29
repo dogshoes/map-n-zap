@@ -1,59 +1,62 @@
 ref,qty,value,part or marking,package,confidence,notes
-U1,1,"16-bit microcontroller, 16 MHz","Intel N80C196KB16, L933QA41G",PLCC-68,read,soldered; program is in U6
-U6,1,64K x 8 one-time-programmable EPROM,"Atmel AT27C512R-90JC, date 9904",PLCC-32 in socket,read,holds the firmware; no window; dump before any other work
-U5,1,32K x 8 static RAM,"Hitachi HM62256BLFPI-10T, date 9910",SOP-28,read,
-U4,1,Octal latch,ST 74HC373,SO-20 wide,read,probably the low address latch for U5 and U6
-"U2,U3",2,Quad NOR gate,ST 74AC02,SO-14,read,
-"U7,U11",2,Hex Schmitt inverter,ST 74AC14,SO-14,read,U11 is near the right encoder and U7 near the middle of the board
-U8,1,Motor driver,hidden under the metal plate,,unresolved,function inferred from the R11 and R14 current-sense resistors
-U9,1,,3A D9 (one line may be a date),SOT-89,unresolved,"regulator or voltage reference; next to R2, R5, C19 and C20"
+U1,1,"16-bit microcontroller, 16 MHz","Intel N80C196KB16, L933QA41G",PLCC-68,read,"soldered; program is in U6. VREF, VPP and VCC all connect to 5 V"
+U6,1,64K x 8 one-time-programmable EPROM,"Atmel AT27C512R-90JC, date 9904",PLCC-32 in socket,read,"holds the firmware; no window; dump before any other work. Holds all code, and data below 8000 hex"
+U5,1,32K x 8 static RAM,"Hitachi HM62256BLFPI-10T, date 9910",SOP-28,read,data at 8000 to FFFF hex (from the U3 wiring)
+U4,1,Octal latch,ST 74HC373,SO-20 wide,read,low address latch for U5 and U6
+"U2,U3",2,Quad NOR gate,ST 74AC02,SO-14,read,"U2: radio data and enable, serial to J2, watchdog buffer and LED1. U3: memory select for U5 and U6; one gate is spare"
+"U7,U11",2,Hex Schmitt inverter,ST 74AC14,SO-14,read,"U7, near the middle: radio data and enable, J2 serial and output, relay watchdog. U11, near the left wheel: cleans the four encoder signals, and inverts the buzzer signal"
+U8,1,"Dual full-bridge motor driver, 2 A continuous, 50 V","Allegro UDN2998W, date 9648",12-pin power-tab SIP,read,"the back tracks agree with the UDN2998W datasheet (29319.6B): pin 1 ground, pin 2 a signal, pins 4 and 6 to the left motor, pins 7 and 9 to the right motor, pin 10 a wide supply track. Pins 5 and 8 are the current-sense pins, to R11 and R14. There is an amber blob, possibly glue or flux, at the middle pins"
+U9,1,Reset detector,3A D9 (one line may be a date),SOT-89,inferred,"type from the circuit only: pin 1 pulls the U1 reset pin low, with R2 and C20; pin 2 and the tab are 5 V; pin 3 is ground"
 U10,1,Op-amp follower,A13 = National LMV321M5,SOT-23-5,read,"same circuit as the rev 2 pod transmitter DATA follower, with R1 and R4"
-U12,1,Hex inverting buffer,"Fairchild CD4049UBCM, P95AD",SO-16,read,near the buzzer and right encoder
-U13,1,Audio amplifier,"National LM386M-1, N87AR",SO-8,read,"beside the microphone, so probably its amplifier"
-VR1,1,,marking faces away,TO-220,unresolved,probably the main 5 V regulator
-VR2,1,"Fixed regulator, voltage unknown",8G J4,SOT-89,unresolved,"8G is the mark of the 8 V NJM78L08UA (New Japan Radio), but the maker here is not known; measure the output"
-"Q1,Q2,Q5",3,NPN transistor,1AM = MMBT3904LT1,SOT-23,read,the Probotics FAQ gives MMBT3904LT1 for the external output
-Q?,1,,3-lead part beside J2; marking not visible,"TO-220 size, full plastic body",unresolved,"reference designator is hidden; one lead connects through D8 to J3, so probably switches the charging current"
-Q3,1,NPN transistor,"1AM = MMBT3904LT1, partly clear",SOT-23,inferred,between R27 and R28 at the right encoder
-Q?a,1,NPN transistor,"1AM = MMBT3904LT1, partly clear",SOT-23,inferred,between R29 and R30 at the right encoder; designator hidden
-K1,1,"Relay, 12 V coil",Siemens T7CS5D-12,through-hole,read,"date 9930; D7 is next to it, probably across the coil"
-J1,1,"FM transmitter, 903.37 MHz","Linx TXM-900-HP series (board marked TAA, (c) Linx)",10-pin SIP,inferred,"same family as the pods; the visible side closely matches the rev 2 pod transmitter (marked TAA-1), not rev 1; carries an LMX2316. HP or HP-II is not known: any label is on the hidden side, and to see it you must desolder the module"
+U12,1,Hex inverting buffer,"Fairchild CD4049UBCM, P95AD",SO-16,read,"buzzer driver. Two groups of gates drive the two sides of ALM1 in opposite directions, from Q3 and Q4. The supply is +12V, after FU1"
+U13,1,Audio amplifier,"National LM386M-1, N87AR",SO-8,read,"amplifies MIC1. C29 connects to pin 8, a gain pin. The output goes to R35 and C28, then to D11 and R34, which are a sound level detector"
+VR1,1,5 V regulator,"Motorola MC7805CT, QCT918",TO-220,read,main 5 V supply; no heatsink fitted
+VR2,1,"Fixed regulator, voltage unknown",8G J4,SOT-89,unresolved,"8G is the mark of the 8 V NJM78L08UA (New Japan Radio), but the maker here is not known; measure the output. From photos, the output (the lead beside the 8G mark) goes to a pin of OP1, and from there on the back to C55, C59 and J1 pin 8. Thus VR2 probably supplies the transmitter. It also feeds J5 pin 16 and the four sensor LEDs, in series through R19"
+"Q1,Q2,Q5",3,NPN transistor,1AM = MMBT3904LT1,SOT-23,read,"the Probotics FAQ gives MMBT3904LT1 for the external output. Q1 is that output, Q2 drives the relay K1, and Q5 selects the charge voltage"
+VR3,1,Adjustable voltage regulator for the charger,"3-lead part beside J2, LM317 type; marking not visible","TO-220 size, full plastic body",inferred,"reference designator is hidden; VR3 is our guess. Lead order agrees with an LM317: lead 1 to small resistors, lead 2 on a wide track to the relay, lead 3 from J3 through D8. With 221R and 2.37k, an LM317 gives about 14.8 V. If Q5 connects R24 across the 2.37k, it gives about 13.8 V. These are normal charge and float voltages for a 12 V lead-acid battery. Not measured"
+Q3,1,NPN transistor,"1AM = MMBT3904LT1, partly clear",SOT-23,inferred,between R27 and R28; drives half of U12
+Q4,1,NPN transistor,"1AM = MMBT3904LT1, partly clear",SOT-23,inferred,between R29 and R30; drives the other half of U12. Designator hidden; Q4 is the missing number
+K1,1,"Relay, 12 V coil",Siemens T7CS5D-12,through-hole,read,"date 9930; D7 is across the coil. The contact connects the battery to the robot. The processor must keep toggling port P2.6, or the relay opens (watchdog)"
+J1,1,"FM transmitter, 903.37 MHz","Linx TXM-900-HP series (board marked TAA, (c) Linx)",10-pin SIP,inferred,"same family as the pods; the visible side closely matches the rev 2 pod transmitter (marked TAA-1), not rev 1; carries an LMX2316. HP or HP-II is not known: any label is on the hidden side, and to see it you must desolder the module. The board has 12 pads in this row and the module uses 10: pins 10 to 3 from the board edge, two empty pads, then pins 2 and 1. The ground pads agree with the pod pinout. On the back, a thin strand goes between pin 9 (ground) and pin 8 (supply from VR2). It is not a short circuit: the owner measured 4.5 kohm between the pins, and thinks the strand is accidental. Remove it before you apply power"
 J5,1,"FM receiver, 903.37 MHz",Linx RXM-900-HP series,18-pin SIP,inferred,"same family as the pods; the visible side closely matches the rev 2 pod receiver; carries an LMX2316, an SA636DK and an M2001. The rev 1 receiver has the same chips on a different board. HP or HP-II is not known, as for J1"
-J2,1,Expansion port,8-contact modular jack,8P8C,read,pinout is in the Probotics FAQ
+J2,1,Expansion port,8-contact modular jack,8P8C,read,pinout is in the Probotics FAQ. The tracks agree with it where they are visible
 J4,1,Battery wire,,wire hole,read,goes to the battery terminal with the red mark; both battery wires are black
-J6,1,Charging contact wire,"bare wire end, black sleeve",wire hole,read,"presses against a case screw, which is the outside charging contact; no solder or terminal. Polarity not measured"
-J3,1,Charging contact wire,black sleeve and black tape,wire hole,read,presses against the other case screw; wide track to D8. Probably the positive contact; polarity not measured
+J9,1,Battery wire,Belden wire,wire hole,read,"beside U8; the other battery wire. Connects to the ground copper on the back (from photos), so probably battery negative. Measure to make sure"
+J6,1,Charging contact wire,"bare wire end, black sleeve",wire hole,read,"presses against a case screw, which is the outside charging contact; no solder or terminal. Connects to the ground copper on the back, so probably the negative contact; polarity not measured"
+J3,1,Charging contact wire,black sleeve and black tape,wire hole,read,"presses against the other case screw; wide track to D8. Probably the positive contact, because J6 connects to ground; polarity not measured"
 X1,1,16.000 MHz crystal,AD-16.000M,HC-49 low profile,read,
-"OP1,OP2",2,"Slotted optical sensor, left encoder","Omron, moulded name and arrow; type number not visible","through-hole, slotted",inferred,maker read; reads the cardboard disc on the motor shaft
-"OP?a,OP?b",2,"Slotted optical sensor, right encoder",same shape as OP1 and OP2,"through-hole, slotted",inferred,designators hidden; centres very roughly 6 mm apart
-ALM1,1,Buzzer,24411; second line looks like 311,round through-hole,read,"moulded marks, maker name not clear; about 0 to 2.5 kHz in the CyeCom API guide"
-MIC,1,Electret microphone,in a foam ring,,inferred,designator is hidden; identified by appearance only
+"OP1,OP2",2,"Slotted optical sensor, right encoder","Omron, marked 1070 and R78, probably EE-SX1070 (8 mm slot)","through-hole, slotted",inferred,"maker read; reads the cardboard disc on the motor shaft. This is the end of the board with J1, which the owner identified as the right side of the robot. The pin order is from the circuit, not from a datasheet"
+"OP3,OP4",2,"Slotted optical sensor, left encoder","marked 1070 and R78, same as OP1 and OP2","through-hole, slotted",inferred,designators hidden; OP3 and OP4 are our guess from the number order. Centres very roughly 6 mm apart
+ALM1,1,Piezo buzzer,"Panasonic EFB-RD series, 24411, 814",round through-hole,read,"probably EFB-RD24C411 (24 mm, external drive); about 0 to 2.5 kHz in the CyeCom API guide"
+MIC1,1,Electret microphone,in a foam ring,,inferred,designator read by the owner; type identified by appearance only
 LED1,1,Green LED,,5 mm with spacer,read,
-FU1,1,Resettable fuse,yellow radial part,radial,inferred,rating not visible
-ICL1,1,"Resettable fuse, 0.75 A","LF075, probably Littelfuse",SMD,inferred,green body; current from the marking
-"D1,D2,D3",3,"Schottky diode, 1 A 20 V",SK12,SMB,read,
-"D4,D5,D6,D7,D9",5,Switching diode,1N4148 type,MiniMELF,inferred,
-"D11,D12",2,Small-signal diode,"orange body, green band",MiniMELF,unresolved,"band colour differs from D4-D7 and D9, so may be another type; near U13"
-D8,1,,no marking visible,SMB or SMC,unresolved,in the wide track between J3 and the 3-lead part; moulded half circle at the end nearer that part. Probably reverse protection for the charging input
-D10,1,"Rectifier diode, 1 A 50 V",GA 95 = Vishay / General Semiconductor GF1A,DO-214BA,read,GA is the type code in the GF1 datasheet; next to K1
+FU1,1,Resettable fuse,yellow radial part,radial,inferred,rating not visible. Between the battery relay and +12V
+ICL1,1,"Resettable fuse, 0.75 A","LF075, probably Littelfuse",SMD,inferred,"green body; current from the marking. It is in the ground wire of J2, with FIL1"
+"D1,D2,D3",3,"Schottky diode, 1 A 20 V",SK12,SMB,read,"D1 has a rough solder spike on one end, so it was possibly soldered by hand later"
+"D4,D5,D6,D7,D9",5,Switching diode,1N4148 type,MiniMELF,inferred,D4 and D5: relay watchdog. D6: limits the J2 output to +12V. D7: across the relay coil. D9: J2 input
+"D11,D12",2,Small-signal diode,"orange body, green band",MiniMELF,unresolved,"band colour differs from D4-D7 and D9, so may be another type; near U13. Both are in the sound detector circuit"
+D8,1,"Rectifier diode, 2 A 50 V","S2A, second line LT06",SMB,read,"in the wide track between J3 and the charger regulator, with the band at the regulator end. Reverse protection for the charging input. Value from the S2A type code"
+D10,1,"Rectifier diode, 1 A 50 V",GA 95 = Vishay / General Semiconductor GF1A,DO-214BA,read,GA is the type code in the GF1 datasheet; next to K1. Joins the charger output to the relay contact; one end is hidden
 R1,1,13k,133,0805,read,
 R4,1,20k,203,0805,read,
 R5,1,150R,151,0805,read,
 "R6,R8,R35,R47",4,1k,102,0805,read,
-"R11,R14",2,0.1R,R10,2512,read,motor current sense
-"R2,R7,R12,R22,R34,R36",6,100k,1003,0805,read,"R7 with R46, and R12 with R13, look like voltage dividers for the processor"
+"R11,R14",2,0.1R,R10,2512,read,"motor current sense, from the U8 sense pins to ground. By position, R11 is on U8 pin 5 (left motor) and R14 is on pin 8 (right motor)"
+"R2,R7,R12,R22,R34,R36",6,100k,1003,0805,read,"R7 with R46 measures +12V, and R12 with R13 measures the charging input, for the processor. R2 is the reset pull-up. R22 sets the watchdog time with C17. R34 and R36 are in the sound detector"
 "R17,R18,R20,R21",4,3k,302,0805,read,next to U11
 "R23,R44,R48,R49",4,1k,102,0805,read,next to U11
 "R13,R46",2,30.1k 1%,3012,0805,read,with 100k gives 21.6 V in for 5 V out
 "R25,R26",2,10k 1%,1002,0805,read,
 R9,1,301R 1%,3010,0805,read,
 R31,1,2.37k 1%,2371,0805,read,near the microphone
-"R10,R15,R19",3,105R 1%,1050,0805,read,R10 and R15 are next to R11 and R14; R19 is near VR2 and the left encoder
-R33,1,3k,302,0805,read,near the microphone
-"R?a,R?b",2,,marking hidden,0805,unresolved,"beside R24, partly under the 3-lead part"
-R3,1,,"three digits, starts with 22 or 27",0805,unresolved,next to J5; measure
-R32,1,,"three digits, 302 or 102",0805,unresolved,3k or 1k; near the microphone
-"R24,R27,R28,R29,R30",5,,marking not clear,0805,unresolved,"R24 is partly under the 3-lead part; R27 has a black body and R28, R29 and R30 are blue 1% types"
+"R10,R15,R19",3,105R 1%,1050,0805,read,R10 and R15 are next to R11 and R14; R19 is near VR2 and the right encoder
+"R32,R33",2,3k,302,0805,read,near the microphone; connected to each other
+R16,1,221R 1%,2210,0805,read,"between R24 and R45, partly under the charger regulator"
+R45,1,2.37k 1%,2371,0805,read,"beside R16, partly under the charger regulator; designator hidden. R45 is the missing number"
+R3,1,8.2k,822,0805,read,"pull-down on the received data line, J5 pin 18"
+"R28,R29,R30",3,10k 1%,1002,0805,read,at the left encoder
+R24,1,30.1k 1%,3012,0805,read,next to Q5 and the charger regulator
+R27,1,3k,302,0805,read,"next to Q3, at the left encoder"
 C15,1,470 uF 16 V,470 16A 8C0,SMD aluminium,read,
 C59,1,22 uF 10 V,22 10A 5NU,SMD aluminium,read,
 "C13,C14,C29",3,22 uF 6.3 V,22 6A 8C5,SMD aluminium,inferred,"6A read in several photos; 6.3 V is the usual meaning, not checked"
@@ -62,10 +65,10 @@ C59,1,22 uF 10 V,22 10A 5NU,SMD aluminium,read,
 "C4,C5,C6,C7,C8,C9,C10,C11,C16,C18,C19,C20,C21,C22,C23,C25,C27,C54,C55,C56",20,,"unmarked, tan body",0805,unresolved,probably 0.1 uF decoupling
 "FIL1,FIL2,FIL3,FIL4,FIL5,FIL6,FIL7",7,Ferrite bead,"unmarked, looks like the pod FIL1",1612,inferred,
 "ANT1,ANT2",2,Antenna,"stiff bare wire, brass coloured",wire,read,one soldered to J1 and one to J5; ANT names are ours; lengths not measured
-XU6,1,PLCC-32 socket,brown body,PLCC-32,read,holds U6; XU6 is our name
-PCB,1,,"Probotics, Inc. CYE Robot Board; VPC-2 94V-0; 39-99",,read,probably made in week 39 of 1999; revision not visible
-BT1,1,12 V 2.9 Ah sealed lead-acid battery,Power-Sonic PS-1229,,read,off board; the capacity comes from the model number
+XU6,1,PLCC-32 socket,"AMP, brown body",PLCC-32,read,"holds U6; XU6 is our name. One corner slot has scrape marks, so U6 was possibly removed before"
+PCB,1,,"Probotics, Inc. CYE Robot Board; VPC-2 94V-0; 39-99",,read,"probably made in week 39 of 1999; the back says EPD, REV 4 and SOLDER SIDE, the front says COMP SIDE, and has 3635-102 by hand in black marker (meaning not known). 86.6 mm deep (front to back) and 1.6 mm thick, measured. About 227 mm wide without the motor tabs, from the photos"
+BT1,1,12 V 2.9 Ah sealed lead-acid battery,Power-Sonic PS-1229,,read,"off board; the capacity comes from the model number. Measured 0 V, so do not use or charge it. It is not known if it is the original battery"
 DISC1,2,"Encoder disc, 5 teeth",cardboard,,read,"off board; one glued to each motor shaft, ahead of the gearing, so it turns many times per wheel turn (38.3:1 in the Probotics FAQ); turns through the optical sensors. 36 mm outside and 24 mm at the slot bottoms; teeth taper from about 11 mm at the rim to 8 mm (photo fit). 1.2 mm thick. Shaft 3.9 mm; drawing in encoder-disc/. DISC1 is our name"
-"M1,M2",2,"12 V DC servo gear motor, 38.3:1",maker not visible,,document,off board; type and ratio from the Probotics FAQ; M names are ours
-HS1,1,"Metal plate, 3 holes",two socket-head screws fitted,,read,"over U8, probably its heatsink; HS1 is our name"
+"M1,M2",2,"12 V DC gear motor, 38.3:1","Pittman GM9432K311-R2, 08-18-98",,read,"off board; both labels are the same. The terminals go through slots in rectangular pads at the board edge, and are soldered directly to them. The label marks terminal 1 in red and terminal 2 in black. The terminal nearer the board corner is 2 on the right motor and 1 on the left motor. The joints on the back are rough, with peaks, and the solder does not cover the full pads. They are dry and make bad contact, so they must be soldered again. A thin wire goes through each motor terminal, inside the joint. The terminals are probably 2.8 mm (0.110 in) spade tabs. This size is an estimate from photos, with the 8 mm sensor slot as the scale. It is not known if they are original. U8 pin 6 goes to left terminal 1, pin 4 to left terminal 2, pin 9 to right terminal 1 and pin 7 to right terminal 2 (from photos). M names are ours. The pads of the left motor look as if somebody removed the solder, and have a brown residue"
+HS1,1,"Metal plate, 3 holes",two socket-head screws and nuts fitted,,read,"bolted to the U8 tab, so it is the U8 heatsink; HS1 is our name"
 BAR1,1,"Front metal bar, 2 holes",,,read,loose on this robot. Must not touch both charging screws; BAR1 is our name
