@@ -410,6 +410,10 @@ class CRobot : public CObject
         unsigned int m_FoundPathNow;
         CGoalSet* m_FindPathNowGoalSet;
         TNudge m_Nudged;
+        /*True while a CyePersona movement is running*/
+        bool m_PersonaMoving;
+        /*Set by EStop() to end the CyePersona movement*/
+        bool m_PersonaStopped;
         void AddWaitForNudgeToInstructions(unsigned long TimeOut);
         void AddWaitForInputChange(unsigned long TimeOut);
         void AddWaitForInputHigh(unsigned long TimeOut);

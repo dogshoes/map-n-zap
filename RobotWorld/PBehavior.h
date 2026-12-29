@@ -98,6 +98,7 @@ class CPBehavior : public CDialog
         // ClassWizard generated virtual function overrides
         //{{AFX_VIRTUAL(CPBehavior)
     protected:
+        virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
         virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
         //}}AFX_VIRTUAL
 

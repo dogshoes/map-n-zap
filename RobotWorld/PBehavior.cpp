@@ -66,6 +66,12 @@ CPBehavior::CPBehavior(CWnd* pParent /*=NULL*/)
 }
 
 
+BOOL CPBehavior::OnCommand(WPARAM wParam, LPARAM lParam)
+{
+    CPersonaMovement Movement(m_Robot);
+    return CDialog::OnCommand(wParam, lParam);
+}
+
 void CPBehavior::DoDataExchange(CDataExchange* pDX)
 {
     CDialog::DoDataExchange(pDX);
@@ -277,7 +283,7 @@ void CPBehavior::Impatient1()
 
     m_Robot->AddVelocitiesToInstructions(-Vs, -Vs, 3000);
     m_Robot->AddWaitToInstructions(1000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     for (i = 1; i < limit; i++)
     {
@@ -285,8 +291,8 @@ void CPBehavior::Impatient1()
         m_Robot->AddWaitToInstructions(1000);
         m_Robot->AddVelocitiesToInstructions(-40, -40, 2000);
         m_Robot->AddWaitToInstructions(1000);
-        m_Robot->FollowInstructions(true, true);
-        m_Robot->DoWindowMessages();
+        m_cpmotion->FollowInstructions(true, true);
+        m_cpmotion->DoWindowMessages();
     }
 
     m_Robot->SetHeadingDestination(OriginalHeading, (Vs), 2);
@@ -324,14 +330,14 @@ void CPBehavior::Impatient2()
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vs, -Vs, 4000);
     m_Robot->AddWaitToInstructions(1000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     m_cpmotion->TurnLeft(Vn);
 
     m_Robot->AddHeadingToInstructions(OriginalHeading + pi / 2, NULL, cLrgHeadingZone, Vn, 0);
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(Vs, Vs, 3000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     m_cpmotion->TurnAround(Vn);
     m_cpmotion->SWait(2);
@@ -341,7 +347,7 @@ void CPBehavior::Impatient2()
         m_cpmotion->MoveForward(Vs, 4);
         m_cpmotion->TurnAround(Vn);
         m_cpmotion->SWait(2);
-        m_Robot->DoWindowMessages();
+        m_cpmotion->DoWindowMessages();
     }
 
     m_cpmotion->MoveForward(Vs, 2);
@@ -387,7 +393,7 @@ void CPBehavior::Impatient3()
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vc, -Vc, 2000);
 
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
     m_cpmotion->TurnAround(Vm);
     m_cpmotion->SWait(1);
 
@@ -397,7 +403,7 @@ void CPBehavior::Impatient3()
     {
         m_cpmotion->TwoWheelSpinn(100, 100, 0, 1, 1, 1);	//right
         m_cpmotion->TwoWheelSpinn(100, 100, 0, 0, 1, 1);	//left
-        m_Robot->DoWindowMessages();
+        m_cpmotion->DoWindowMessages();
     }
 
     m_cpmotion->TurnAround(Vm);
@@ -434,7 +440,7 @@ void CPBehavior::Content1()
 
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vs, -Vs, 3000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     m_cpmotion->SlowTurns(1, TurnAngle1, Vf);	//Vn before
     m_cpmotion->SlowTurns(0, TurnAngle1, Vf);
@@ -474,7 +480,7 @@ void CPBehavior::Content2()
 
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vc, -Vc, 2000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     m_cpmotion->SlowTurns(1, TurnAngle1, Vn);		//all Vs before
     m_cpmotion->SlowTurns(0, -TurnAngle1, Vn);
@@ -515,7 +521,7 @@ void CPBehavior::Content3()
 
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vc, -Vc, 4000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     m_cpmotion->OneWheelSpinn(Vn, 1, 3, 1, 1);		// Vf
     m_cpmotion->OneWheelSpinn(Vn, 0, 3, 1, 1);		//
@@ -552,7 +558,7 @@ void CPBehavior::Content4()
 
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vc, -Vc, 3000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     //m_cpmotion->SWait(1);
     //m_cpmotion->MoveBackwards(Vc, 3);
@@ -603,13 +609,14 @@ void CPBehavior::Agressive1()
 
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vf, -Vf, 1000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     m_cpmotion->TurnAround(Vf);
 
     m_cpmotion->SWait(1);
     m_cpsong->AgressiveTune1();
 
+    m_cpmotion->CheckStopped();
     AfxMessageBox("Press OK to send angry Cye back home.");
     m_cpmotion->TurnAround(Vf);
 
@@ -636,7 +643,7 @@ void CPBehavior::Agressive2()
 
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vf, -Vf, 1000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     m_cpmotion->TurnAround(Vf);
     m_cpmotion->SWait(1);					//waits are ok
@@ -651,6 +658,7 @@ void CPBehavior::Agressive2()
     m_cpmotion->SWait(1);
     m_cpsong->AgressiveTune2();
 
+    m_cpmotion->CheckStopped();
     AfxMessageBox("Press OK to send aggressive Cye back home.");
     m_cpmotion->TurnAround(Vf);
 
@@ -680,7 +688,7 @@ void CPBehavior::Jittery1()
 
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vm, -Vm, 2000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     //m_cpmotion->SWait(1);
     //m_cpmotion->MoveBackwards(Vm, 2);
@@ -714,7 +722,7 @@ void CPBehavior::Jittery2()
 
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vc, -Vc, 4000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     //m_cpmotion->SWait(1);
     //m_cpmotion->MoveBackwards(Vc, 4);
@@ -751,7 +759,7 @@ void CPBehavior::Quirky1()
 
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vm, -Vm, 2000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     //m_cpmotion->SWait(1);
     //m_cpmotion->MoveBackwards(Vm, 2);
@@ -789,7 +797,7 @@ void CPBehavior::Quirky()
 
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vm, -Vm, 2000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     //m_cpmotion->SWait(1);
     //m_cpmotion->MoveBackwards(Vm, 2);
@@ -821,7 +829,7 @@ void CPBehavior::Mad1()
     m_cpmotion->ResetMotorConstants();
 
     m_Robot->AddVelocitiesToInstructions(-Vf, -Vf, 1000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     m_cpmotion->AbsurdMotion(6, Vm);                //use speed as Kd parameter !
     m_Robot->SetHeadingDestination(OriginalHeading, Vm, 2);
@@ -853,7 +861,7 @@ void CPBehavior::Wiggle()
 
     m_Robot->AddWaitToInstructions(1000);
     m_Robot->AddVelocitiesToInstructions(-Vc, -Vc, 3000);
-    m_Robot->FollowInstructions(true, true);
+    m_cpmotion->FollowInstructions(true, true);
 
     //m_cpmotion->SWait(1);
     //m_cpmotion->MoveBackwards(Vc, 3);
