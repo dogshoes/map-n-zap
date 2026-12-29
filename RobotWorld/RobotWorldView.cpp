@@ -3959,6 +3959,10 @@ LRESULT CRobotWorldView::OnRobotFindPathError(WPARAM ErrorNumber, LPARAM)
         SetStatusBarText("FIND PATH PROBLEM: No path to the goal found.  Consider making more room.");
         break;
 
+    case 4:
+        SetStatusBarText("FIND PATH PROBLEM: Start or goal is off the map");
+        break;
+
     default:
         ASSERT(FALSE);
         break;

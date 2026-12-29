@@ -60,7 +60,7 @@
 // #include "ateam_opt.h"
 // }
 
-enum {cGoalInObstacleErrorNumber = 1, cStartInObstacleErrorNumber, cNoPathToGoalErrorNumber};
+enum {cGoalInObstacleErrorNumber = 1, cStartInObstacleErrorNumber, cNoPathToGoalErrorNumber, cOffMapErrorNumber};
 
 // SPECIAL VALUES AND THE BIG GRID ITSELF //
 // this number below, times cWorldGridPointSize, is the cellsize of IllahGrid //
@@ -170,6 +170,12 @@ void toIGrid(double x, double y, int &ix, int &iy)
 
 #define SGN(x) ((x < 0) ? -1 : 1);
 
+static bool IsOnGrid(int IllahX, int IllahY)
+{
+    return (IllahX >= 0) && (IllahX < cWorldGridXSize / IGrain) &&
+           (IllahY >= 0) && (IllahY < cWorldGridYSize / IGrain);
+}
+
 
 // Here we are going to just do a window around the start and goal position. heh heh. //
 // Instead of growing obstacles by a finite amount, we will now grow them until no
@@ -206,6 +212,12 @@ void IPathPlanner::QuickRefreshIGrid(Path* InitialPath,
     IllahStartY = (int)((actualStart.y) / (cWorldGridPointSize * IGrain) + cWorldGridYSize / (IGrain * 2));
     IllahEndX = (int)((actualEnd.x) / (cWorldGridPointSize * IGrain) + cWorldGridXSize / (IGrain * 2));
     IllahEndY = (int)((actualEnd.y) / (cWorldGridPointSize * IGrain) + cWorldGridYSize / (IGrain * 2));
+
+    // QuickFindIPath reports this
+    if (!IsOnGrid(IllahStartX, IllahStartY) || !IsOnGrid(IllahEndX, IllahEndY))
+    {
+        return;
+    }
 
     double minx, miny, maxx, maxy, offsetx, offsety;
 
@@ -1704,6 +1716,12 @@ Path* IPathPlanner::QuickFindIPath(Path* InitialPath)
     IllahEndX = (int)((actualEnd.x) / (cWorldGridPointSize * IGrain) + cWorldGridXSize / (IGrain * 2));
     IllahEndY = (int)((actualEnd.y) / (cWorldGridPointSize * IGrain) + cWorldGridYSize / (IGrain * 2));
 
+    if (!IsOnGrid(IllahStartX, IllahStartY) || !IsOnGrid(IllahEndX, IllahEndY))
+    {
+        PostMessage(m_ParentWindowHandle, ID_ROBOT_FIND_PATH_ERROR, cOffMapErrorNumber, 0);
+        Sleep(1000);
+        return NULL;
+    }
 
     // Check to see if the start or end point is contained in an obstacle field //
     if (ObstacleGrid[IllahEndX][IllahEndY] == 1)    // Parag
