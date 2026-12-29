@@ -885,6 +885,7 @@ void CMainFrame::OnViewLabels()
 {
     CRobotWorldView* View = GetRobotWorldView();
     View->m_ProbabilityGrid->m_ExecutableObjectList->ShowCaptions(!View->m_ProbabilityGrid->m_ExecutableObjectList->GetShowCaptions());
+    View->GetDocument()->SetModifiedFlag();
     View->RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_NOERASE);
 }
 
@@ -898,6 +899,7 @@ void CMainFrame::OnViewRedZones()
 {
     CRobotWorldView* View = GetRobotWorldView();
     View->m_ProbabilityGrid->m_RWGraphicObjectList->ShowObjects(goRedZone, !View->m_ProbabilityGrid->m_RWGraphicObjectList->GetShowRedZones());
+    View->GetDocument()->SetModifiedFlag();
     View->RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_NOERASE);
 }
 
@@ -940,6 +942,7 @@ void CMainFrame::OnViewVacuumPatches()
 {
     CRobotWorldView* View = GetRobotWorldView();
     View->m_ProbabilityGrid->m_RWGraphicObjectList->ShowObjects(goVacuumPatch, !View->m_ProbabilityGrid->m_RWGraphicObjectList->GetShowVacuumPatches());
+    View->GetDocument()->SetModifiedFlag();
     View->RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_NOERASE);
 }
 
@@ -1232,6 +1235,7 @@ void CMainFrame::OnViewPositionSpots()
     //	View->m_LabelList->m_ShowLabels = !View->m_LabelList->m_ShowLabels;
     //	View->m_LabelList->ShowLabels(View->m_LabelList->m_ShowLabels);
     View->m_ProbabilityGrid->m_RWGraphicObjectList->ShowObjects(goPosition, !View->m_ProbabilityGrid->m_RWGraphicObjectList->GetShowPositionLabels());
+    View->GetDocument()->SetModifiedFlag();
     View->RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_NOERASE);
 }
 
@@ -1935,6 +1939,7 @@ void CMainFrame::OnViewLinePaths()
 {
     CRobotWorldView* View = GetRobotWorldView();
     View->m_ProbabilityGrid->m_RWGraphicObjectList->ShowObjects(goLinePath, !View->m_ProbabilityGrid->m_RWGraphicObjectList->GetShowLinePaths());
+    View->GetDocument()->SetModifiedFlag();
     View->RedrawWindow(NULL, NULL, RDW_INVALIDATE | RDW_NOERASE);
 }
 

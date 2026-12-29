@@ -5519,6 +5519,12 @@ void CRobotWorldView::OnBatteryVoltageUpdate(float BatteryVoltage, CRobot *Robot
 
 void CRobotWorldView::SetMaxSpeed(short Speed)
 {
+    /*The maximum speed is stored in the map*/
+    if ((GetActiveRobot() != NULL) && (GetActiveRobot()->GetMaxSpeed() != Speed))
+    {
+        GetDocument()->SetModifiedFlag();
+    }
+
     m_ProbabilityGrid->SetRobotsMaxSpeed(Speed);
     //	GetActiveRobot()->SetMaxSpeed(Speed);
 }
