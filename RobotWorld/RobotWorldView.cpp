@@ -3802,15 +3802,6 @@ void CRobotWorldView::New()
     m_ProbabilityGrid->New();
     //	GetActiveRobot()->New();
 
-    /*Reset the FlowZap dialog*/
-    if (m_DlgFlowZap != NULL)
-    {
-        m_DlgFlowZap->SetLabelNames(NULL);
-        m_DlgFlowZap->SetVacuumPatches(NULL);
-        m_DlgFlowZap->SetCalibrationZones(NULL);
-        m_DlgFlowZap->SetLinePaths(NULL);
-    }
-
     RedrawWindow();
 }
 
@@ -4804,6 +4795,16 @@ void CRobotWorldView::OnPowerOff()
 void CRobotWorldView::OnNewDocument()
 {
     New();
+
+    /*Reset the FlowZap dialog. Opening a map replaces the names instead, so that steps keep their targets*/
+    if (m_DlgFlowZap != NULL)
+    {
+        m_DlgFlowZap->SetLabelNames(NULL);
+        m_DlgFlowZap->SetVacuumPatches(NULL);
+        m_DlgFlowZap->SetCalibrationZones(NULL);
+        m_DlgFlowZap->SetLinePaths(NULL);
+    }
+
     int CurrentState = m_DlgLaygo->GetCurrentState();
     ShowLaygoTip(CLaygo::lgoChooseRobotColor, false);
 }
