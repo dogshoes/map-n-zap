@@ -320,6 +320,22 @@ void CDlgPropFloor::SetThickSlipPercent(float Slip)
     }
 }
 
+/*The boxes can hold any number while typing, so limit it the same way as the Set functions*/
+static float LimitSlipPercent(float Slip, float MinSlip)
+{
+    if (Slip < MinSlip)
+    {
+        return MinSlip;
+    }
+
+    if (Slip > cMaxSlipPercent)
+    {
+        return cMaxSlipPercent;
+    }
+
+    return Slip;
+}
+
 float CDlgPropFloor::GetNormalSlipPercent()
 {
     if (m_hWnd != NULL)
@@ -327,7 +343,7 @@ float CDlgPropFloor::GetNormalSlipPercent()
         UpdateData(TRUE);
     }
 
-    return (float)atof(m_edtNormalSlipPercent);
+    return LimitSlipPercent((float)atof(m_edtNormalSlipPercent), cMinSlipPercent);
 }
 
 float CDlgPropFloor::GetThickSlipPercent()
@@ -337,7 +353,7 @@ float CDlgPropFloor::GetThickSlipPercent()
         UpdateData(TRUE);
     }
 
-    return (float)atof(m_edtThickSlipPercent);
+    return LimitSlipPercent((float)atof(m_edtThickSlipPercent), 0.0f);
 }
 
 void CDlgPropFloor::SetFloorType(int Floor)
