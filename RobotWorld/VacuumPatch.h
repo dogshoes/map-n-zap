@@ -54,7 +54,7 @@ class CVacuumPatch : public CExecutableRWGraphicObject
             return goVacuumPatch;
         };
         ~CVacuumPatch();
-        void EditProperties(void);
+        bool EditProperties(void);
         void SetBounds(robRECT PatchBounds);
 
         void Draw(CRect ProbGridBmpUpdateRect, CDC* pDC, CProbabilityGrid* ProbabilityGrid);

@@ -880,7 +880,7 @@ void CCalibrationZone::CalculateBounds()
     m_Bounds.Include(point);
 }
 
-void CCalibrationZone::EditProperties()
+bool CCalibrationZone::EditProperties()
 {
     CDlgEditCalibrationZone EditCalZone;
     EditCalZone.SetAdjustCheckPoint(false);
@@ -912,7 +912,11 @@ void CCalibrationZone::EditProperties()
                 Adjust(m_ParentView->GetActiveRobot());
             }
         }
+
+        return true;
     }
+
+    return false;
 }
 
 TTaskResult CCalibrationZone::Execute(CRobot* Robot, short Speed)

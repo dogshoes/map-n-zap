@@ -66,7 +66,7 @@ class CCalibrationZone : public CExecutableRWGraphicObject
             return goCalibrationZone;
         };
         robPOINT GetExitPoint(void);
-        void EditProperties(void);
+        bool EditProperties(void);
         void SetBounds(robRECT bounds);
         void Draw(CRect ProbabilityGridUpdateRect, LPDIRECTDRAWSURFACE3 BackBuffer, CProbabilityGrid* ProbGrid);
         virtual robPOINT GetEntryPoint(void);

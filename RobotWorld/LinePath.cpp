@@ -291,7 +291,7 @@ void CLinePath::SetBounds(robRECT bounds)
     return;
 }
 
-void CLinePath::EditProperties()
+bool CLinePath::EditProperties()
 {
     CDlgExecutableObjectGeneralProperties DlgProperties;
     DlgProperties.SetName(m_Caption);
@@ -303,7 +303,10 @@ void CLinePath::EditProperties()
         /*Change the label name*/
         SetCaption(DlgProperties.GetName());
         SetNumberOfClaps(DlgProperties.GetNumberOfClaps());
+        return true;
     }
+
+    return false;
 }
 
 TTaskResult CLinePath::SpecialFunction(CRobot * Robot, short Speed)

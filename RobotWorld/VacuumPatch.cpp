@@ -1164,7 +1164,7 @@ void CVacuumPatch::SetBounds(robRECT PatchBounds)
     CalculateVacuumPaths();
 }
 
-void CVacuumPatch::EditProperties()
+bool CVacuumPatch::EditProperties()
 /*******************************************************************************
 //Created: 10/28/97 S.R.
 //Last Revision: 10/28/97 S.R.
@@ -1185,8 +1185,9 @@ void CVacuumPatch::EditProperties()
     DlgCreateVacuumPatch.SetTurnDiameter(m_TurnDiameter);
     DlgCreateVacuumPatch.m_edtName = GetCaption();
     DlgCreateVacuumPatch.m_edtVacuumingSpeed = GetVacuumingSpeed() / 10.0f;
+    bool Changed = DlgCreateVacuumPatch.DoModal() == IDOK;
 
-    if (DlgCreateVacuumPatch.DoModal() == IDOK)
+    if (Changed)
     {
         m_EnterSide = DlgCreateVacuumPatch.m_EnterSide;
         m_PathWidth = DlgCreateVacuumPatch.GetPathWidth();
@@ -1217,6 +1218,7 @@ void CVacuumPatch::EditProperties()
 
     SetEntryPointAndHeadings();
     CalculateVacuumPaths();
+    return Changed || Resized;
 }
 
 CVacuumPatch::~CVacuumPatch()
