@@ -87,6 +87,7 @@ CFlowZap::CFlowZap(CWnd* pParent /*=NULL*/, CExecutableRWGraphicObjectList* Exec
     m_Pause = false;
     m_Playing = false;
     m_SubProgramWindow = NULL;
+    m_CallingWindow = NULL;
     m_IsSubroutineWindow = false;
 
     m_ExecutableObjectList = ExecutableObjectList;
@@ -3410,6 +3411,24 @@ void CopyStringList(CStringList* To, CStringList* From)
 
 CFlowZap* CFlowZap::OpenSubProgramWindow(CString filename)
 {
+    // A program which runs itself, even through other programs, would never end.
+    for (CFlowZap* Caller = this; Caller != NULL; Caller = Caller->m_CallingWindow)
+    {
+        if (Caller->m_CurrentFileName.CompareNoCase(filename) == 0)
+        {
+            // Tell the user once everything has stopped, since Stop deletes the windows still in use here
+            CFlowZap* First = this;
+
+            while (First->m_CallingWindow != NULL)
+            {
+                First = First->m_CallingWindow;
+            }
+
+            First->m_RepeatedProgram = filename;
+            return NULL;
+        }
+    }
+
     CFlowZap* wnd = new CFlowZap(m_RobotWorldView);
     CStringList* Zones = new CStringList();
     CopyStringList(Zones, m_CalibrationZones);
@@ -3448,6 +3467,8 @@ CFlowZap* CFlowZap::OpenSubProgramWindow(CString filename)
         wnd->SwitchToExecuteMode(TRUE);
         wnd->SetCueToStart();
         wnd->SetIsSubroutineWindow();
+        wnd->m_CurrentFileName = filename;
+        wnd->m_CallingWindow = this;
         wnd->ShowWindow(SW_SHOW);
     }
     else
@@ -5495,6 +5516,14 @@ void CFlowZap::OnPlayStart()
     SetActiveRobot(NULL);
 #endif
     m_Playing = false;
+
+    if (!m_RepeatedProgram.IsEmpty())
+    {
+        CString Program = m_RepeatedProgram;
+        m_RepeatedProgram.Empty();
+        AfxMessageBox("A program can't run itself:\n" + Program);
+    }
+
     return;
 }
 
