@@ -77,9 +77,8 @@ void CWait::DoDataExchange(CDataExchange* pDX)
     DDX_Control(pDX, IDC_TIME_VAR, m_TimeVar);
     DDX_Control(pDX, IDC_WAIT_CONDITION, m_WaitCondition);
     DDX_Control(pDX, IDC_AM_PM, m_am_pm);
-    DDX_Text(pDX, IDC_INPUT_TRIGGER, m_TriggerLevel);
-    DDV_MinMaxFloat(pDX, m_TriggerLevel, 0.f, 5.f);
     //}}AFX_DATA_MAP
+    DDX_TriggerLevel(pDX, IDC_INPUT_TRIGGER, m_TriggerLevel);
 }
 
 
@@ -479,15 +478,15 @@ void CWait::ConfigureFromFile(TWaitCondition WaitCondition, CString first, CStri
     case wcWaitUntilInputGreater:
         m_WaitCondition.SelectString(-1, cstrWaitUntilInput);
         m_comWaitUntilInput.SelectString(-1, cstrWaitUntilInputIsGreater);
-        m_edtTriggerLevel.SetWindowText(first);
-        UpdateData(TRUE);
+        m_TriggerLevel = (float)atof(first);
+        UpdateData(FALSE);
         break;
 
     case wcWaitUntilInputLess:
         m_WaitCondition.SelectString(-1, cstrWaitUntilInput);
         m_comWaitUntilInput.SelectString(-1, cstrWaitUntilInputIsLess);
-        m_edtTriggerLevel.SetWindowText(first);
-        UpdateData(TRUE);
+        m_TriggerLevel = (float)atof(first);
+        UpdateData(FALSE);
         break;
 
     default:
@@ -947,6 +946,7 @@ void CWait::OnChangeInputTrigger()
 
 void CWait::OnKillfocusInputTrigger()
 {
-    // Check the value once it has been typed.
+    // Check the value once it has been typed, and show the one that will be used.
     UpdateData(TRUE);
+    UpdateData(FALSE);
 }

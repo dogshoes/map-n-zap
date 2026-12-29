@@ -75,9 +75,8 @@ void CBranch::DoDataExchange(CDataExchange* pDX)
     DDX_Control(pDX, IDC_TIME, m_Time);
     DDX_Control(pDX, IDC_TIME_LENGTH, m_TimeLength);
     DDX_Control(pDX, IDC_CONDITION, m_Condition);
-    DDX_Text(pDX, IDC_WAIT_TRIGGER_LEVEL, m_TriggerLevel);
-    DDV_MinMaxFloat(pDX, m_TriggerLevel, 0.f, 5.f);
     //}}AFX_DATA_MAP
+    DDX_TriggerLevel(pDX, IDC_WAIT_TRIGGER_LEVEL, m_TriggerLevel);
 }
 
 
@@ -786,6 +785,7 @@ void CBranch::OnChangeWaitTriggerLevel()
 
 void CBranch::OnKillfocusWaitTriggerLevel()
 {
-    // Check the value once it has been typed.
+    // Check the value once it has been typed, and show the one that will be used.
     UpdateData(TRUE);
+    UpdateData(FALSE);
 }
