@@ -318,7 +318,7 @@ void CPathFollow::RemoveLabel(CString OldCaption)
     CString currentValue;
     m_PathList.GetWindowText(currentValue);
 
-    int result = m_PathList.FindStringExact(-1, OldCaption);
+    int result = FindStringExactCase(m_PathList, OldCaption);
 
     if (result != CB_ERR)
     {
@@ -342,7 +342,7 @@ void CPathFollow::ChangeLabel(CString OldCaption, CString NewCaption)
     CString oldValue = " ";
     m_PathList.GetWindowText(oldValue);
     m_PathList.AddString(NewCaption);
-    m_PathList.DeleteString(m_PathList.FindStringExact(-1, OldCaption));
+    m_PathList.DeleteString(FindStringExactCase(m_PathList, OldCaption));
 
 
     /*

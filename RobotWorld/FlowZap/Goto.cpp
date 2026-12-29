@@ -306,7 +306,7 @@ void CGoto::ChangeLabel(CString OldCaption, CString NewCaption)
     CString oldValue = " ";
     m_LabelName.GetWindowText(oldValue);
     m_LabelName.AddString(NewCaption);
-    m_LabelName.DeleteString(m_LabelName.FindStringExact(-1, OldCaption));
+    m_LabelName.DeleteString(FindStringExactCase(m_LabelName, OldCaption));
 
 
     /*
@@ -332,7 +332,7 @@ void CGoto::RemoveLabel(CString OldCaption)
     CString currentValue;
     m_LabelName.GetWindowText(currentValue);
 
-    int result = m_LabelName.FindStringExact(-1, OldCaption);
+    int result = FindStringExactCase(m_LabelName, OldCaption);
 
     if (result != CB_ERR)
     {

@@ -40,6 +40,7 @@ CString BoolToString(BOOL value);
 
 BOOL StringToBool(CString string);
 
+int FindStringExactCase(CComboBox& list, CString string);  // unlike FindStringExact, tells hp1 from HP1
 int SelectStringExact(CComboBox& list, CString string);
 
 int Power(int num, int power);
