@@ -63,6 +63,7 @@ class CInstruction: public CDialog
         CInstruction(UINT nIDTemplate, CWnd* pParentWnd = NULL, int index = 1);
         void	MakeMoveable(BOOL moveable);
         void	OnInit();
+        virtual BOOL PreTranslateMessage(MSG* pMsg);
         void	MouseButtonUp(UINT nFlags, CPoint point);
         BOOL	Between(CInstruction* a, CInstruction *b);
         BOOL	IsSelected();

@@ -136,6 +136,12 @@ BOOL CTool::PreTranslateMessage(MSG* pMsg)
         // Let the ToolTip process this message.
         m_tooltip.RelayEvent(pMsg);
     }
+
+    if (((CFlowZap*)m_Parent)->TranslateShortcut(pMsg))
+    {
+        return TRUE;
+    }
+
     return CDialog::PreTranslateMessage(pMsg);	// CG: This was added by the ToolTips component.
 }
 

@@ -43,6 +43,17 @@ CInstruction::CInstruction(UINT nIDTemplate, CWnd* pParentWnd, int index)
 
 }
 
+BOOL CInstruction::PreTranslateMessage(MSG* pMsg)
+{
+    // The shortcut may delete this step, so don't use it afterwards
+    if (((CFlowZap*)m_fc)->TranslateShortcut(pMsg))
+    {
+        return TRUE;
+    }
+
+    return CDialog::PreTranslateMessage(pMsg);
+}
+
 
 
 
