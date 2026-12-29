@@ -94,12 +94,12 @@ Put these settings in the `[GENERAL]` section of the INI file for `cyesrv` (prog
 
 | Setting | Rev 1 | Rev 2 | Program default |
 |---|---|---|---|
-| `BAUDRATE` | 9600 | 19200 | 4800 |
+| `BAUDRATE` | 9600 | 19200 | 9600 |
 | `DTRENABLE` | `ON` | `OFF` | `OFF` |
 | `INVERTDTR` | `ON` | `OFF` | `OFF` |
 | `DTRONDELAY` (ms) | 3 | Not used | 3 |
 | `DTROFFDELAY` (ms) | 10 | Not used | 3 |
-| `FULLDUPLEX` | `OFF` | `OFF` | `ON` |
+| `FULLDUPLEX` | `OFF` | `OFF` | `OFF` |
 
 - `DTRENABLE=ON` makes the software change DTR for each message.
 - `INVERTDTR=ON` makes the software clear DTR to transmit, then set DTR. Rev 1 needs both settings because U1 inverts.
