@@ -5131,6 +5131,10 @@ void CRobotWorldView::LoadCyeSample(TCyeSample Sample)
             AfxMessageBox("Could not load sample .map file");
             return;
         }
+        else if ((m_DlgFlowZap != NULL) && (m_DlgFlowZap->CloseFile() == IDCANCEL))
+        {
+            return;
+        }
         else
         {
             CArchive ar(&CurrentFile, CArchive::load);
