@@ -812,9 +812,11 @@ void CMainFrame::OnClose()
         }
         else
         {
-            if (pView->m_DlgFlowZap->CloseFile() != IDCANCEL)
+            /*Ask about the map first, so that cancelling keeps the program open too*/
+            if (pView->GetDocument()->SaveModified() && (pView->m_DlgFlowZap->CloseFile() != IDCANCEL))
             {
                 pView->m_DlgFlowZap->CloseFlowZap();
+                pView->GetDocument()->SetModifiedFlag(FALSE);  // Don't ask again
                 CFrameWnd::OnClose();
             }
         }
