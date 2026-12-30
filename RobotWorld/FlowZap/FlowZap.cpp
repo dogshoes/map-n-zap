@@ -2959,7 +2959,7 @@ void CFlowZap::SetEnableDisableMenu(BOOL enabled)
 
 void CFlowZap::OnInstructionSetCue()
 {
-    if (m_SelectedInstruction == NULL)
+    if ((m_SelectedInstruction == NULL) || (m_ProgramMode != pmEdit))
     {
         return;
     }
