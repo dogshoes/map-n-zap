@@ -42,6 +42,8 @@ Install Microsoft's [Visual C++ Redistributable (x86)](https://aka.ms/vc14/vc_re
 
 Finally start Map-N-Zap.exe from within that directory.  GitHub Actions also provides this directory as a download from each successful Release build.
 
+On Linux, the container in [docker/wine](docker/wine) can run this directory under Wine.
+
 ### Contents
 
 The **[RobotWorld](RobotWorld)** directory contains the source code for Map-N-Zap.exe.  This is the main GUI and command software for the Cye robot.
