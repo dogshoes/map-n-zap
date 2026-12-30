@@ -113,6 +113,7 @@ void CBranchLoop::CalculateLocation(CDialog * parent, int index, int maxIndex, i
     m_Bot.SetRect(r.right, y1 - 1, spine + 1, y1 + 1);
 
     m_Spine.SetRect(spine - 1, y2 - 1, spine + 1, y1 + 1);
+    m_Spine.NormalizeRect();	// y1 is above y2 when pointing to an earlier step
     m_Pointer.SetRect(r.right, y1 - 3, r.right + 12, y1 + 3);
 
     m_ArrowVertices[0].x = r.right;
