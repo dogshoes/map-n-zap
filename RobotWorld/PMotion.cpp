@@ -44,6 +44,8 @@
 /////////////////////////////////////////////////////////////////////////////
 // CPMotion dialog
 
+const short cPersonaMaxSpeed = 360;	// Higher than the speed slider can be set
+
 void CPMotion::SetRobot(CRobot *Robot)
 {
     m_Robot = Robot;
@@ -55,6 +57,8 @@ CPMotion::CPMotion(CWnd* pParent /*=NULL*/)
     //{{AFX_DATA_INIT(CPMotion)
     // NOTE: the ClassWizard will add member initialization here
     //}}AFX_DATA_INIT
+    m_OldMaxSpeed = 0;
+    m_CommandDepth = 0;
 }
 
 void CPMotion::DoDataExchange(CDataExchange* pDX)
@@ -63,6 +67,46 @@ void CPMotion::DoDataExchange(CDataExchange* pDX)
     //{{AFX_DATA_MAP(CPMotion)
     // NOTE: the ClassWizard will add DDX and DDV calls here
     //}}AFX_DATA_MAP
+}
+
+void CPMotion::RaiseMaxSpeed()
+{
+    // This may already be raised, or the user may have moved the speed slider since
+    if (m_Robot->GetMaxSpeed() != cPersonaMaxSpeed)
+    {
+        m_OldMaxSpeed = m_Robot->GetMaxSpeed();
+        m_Robot->SetMaxSpeed(cPersonaMaxSpeed);
+    }
+}
+
+void CPMotion::BeginCommand()
+{
+    m_CommandDepth++;
+}
+
+void CPMotion::EndCommand()
+{
+    m_CommandDepth--;
+
+    // Another button can be pressed during a movement, so wait until the first one has finished
+    if ((m_CommandDepth == 0) && (m_OldMaxSpeed != 0))
+    {
+        // Keep the new speed if the user has moved the speed slider
+        if (m_Robot->GetMaxSpeed() == cPersonaMaxSpeed)
+        {
+            m_Robot->SetMaxSpeed(m_OldMaxSpeed);
+        }
+
+        m_OldMaxSpeed = 0;
+    }
+}
+
+BOOL CPMotion::OnCommand(WPARAM wParam, LPARAM lParam)
+{
+    BeginCommand();
+    BOOL Result = CDialog::OnCommand(wParam, lParam);
+    EndCommand();
+    return Result;
 }
 
 BEGIN_MESSAGE_MAP(CPMotion, CDialog)
@@ -173,7 +217,7 @@ void CPMotion::RampUp(short Velocity)
     int StartV = 15;
     double Multiplier = 1.2;
     int DelayT = 50;
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
 
     while (Velocity > StartV)
     {
@@ -193,7 +237,7 @@ void CPMotion::RampDown(short Velocity)
     int StartV = 15;
     double Multiplier = 1.2;
     int DelayT = 50;
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
 
     while (Velocity >= (2 * StartV))
     {
@@ -210,7 +254,7 @@ void CPMotion::RampDown(short Velocity)
 void CPMotion::MoveForward(short Velocity, short Duration)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     m_Robot->AddVelocitiesToInstructions(Velocity, Velocity, (Duration * 1000));
     m_Robot->FollowInstructions(true, true);
 
@@ -223,7 +267,7 @@ void CPMotion::MoveForwardNS(short Velocity, short Duration)
     m_Robot->SetVelocities(Velocity, Velocity);
     SWait(Duration);
     */
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     m_Robot->AddVelocitiesToInstructions(Velocity, Velocity, (Duration * 1000));
     m_Robot->FollowInstructions(true, false);
 }
@@ -231,7 +275,7 @@ void CPMotion::MoveForwardNS(short Velocity, short Duration)
 void CPMotion::ContForward(short Velocity)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     m_Robot->AddVelocitiesToInstructions(Velocity, Velocity, 0);
     m_Robot->FollowInstructions(true, true);
 }
@@ -240,7 +284,7 @@ void CPMotion::ContForward(short Velocity)
 void CPMotion::ContReverse(short Velocity)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     m_Robot->AddVelocitiesToInstructions(-Velocity, -Velocity, 0);
     m_Robot->FollowInstructions(true, true);
 }
@@ -249,7 +293,7 @@ void CPMotion::ContReverse(short Velocity)
 void CPMotion::MoveBackwards(short Velocity, short Duration)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     m_Robot->AddVelocitiesToInstructions(-Velocity, -Velocity, (Duration * 1000));
     m_Robot->FollowInstructions(true, true);
 
@@ -258,7 +302,7 @@ void CPMotion::MoveBackwards(short Velocity, short Duration)
 void CPMotion::LeftRight(short Velocity, short Delay, short Iterations)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double OriginalHeading = m_Robot->GetHeading();
 
     for (int i = 1; i < Iterations; i++)
@@ -279,7 +323,7 @@ void CPMotion::LeftRight(short Velocity, short Delay, short Iterations)
 void CPMotion::ZigZag(short Velocity, short Delay, short Iterations)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double OriginalHeading = m_Robot->GetHeading();
     double Angle1 =  pi / 12;
     double Angle2 = -pi / 6;
@@ -306,7 +350,7 @@ void CPMotion::ZigZag(short Velocity, short Delay, short Iterations)
 void CPMotion::TurnLeft(short Velocity)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double FoundHeading = m_Robot->GetHeading();
     double NewHeading = FoundHeading + (pi / 2);
 
@@ -335,7 +379,7 @@ void CPMotion::TurnLeft(short Velocity)
 void CPMotion::TurnRight(short Velocity)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double FoundHeading = m_Robot->GetHeading();
     double NewHeading = FoundHeading - (pi / 2);
 
@@ -364,7 +408,7 @@ void CPMotion::TurnRight(short Velocity)
 void CPMotion::TurnAround(short Velocity)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double FoundHeading = m_Robot->GetHeading();
     double NewHeading = FoundHeading + pi;
 
@@ -388,7 +432,7 @@ void CPMotion::TurnAround(short Velocity)
 void CPMotion::TinyTweek(short Velocity, bool Direction)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double NewHeading;
     double FoundHeading = m_Robot->GetHeading();
 
@@ -415,7 +459,7 @@ void CPMotion::TinyTweek(short Velocity, bool Direction)
 void CPMotion::TweekLeft(short Velocity)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double FoundHeading = m_Robot->GetHeading();
     double NewHeading = FoundHeading + (pi / 8);
 
@@ -432,7 +476,7 @@ void CPMotion::TweekLeft(short Velocity)
 void CPMotion::TweekRight(short Velocity)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double FoundHeading = m_Robot->GetHeading();
     double NewHeading = FoundHeading - (pi / 8);
 
@@ -449,7 +493,7 @@ void CPMotion::TweekRight(short Velocity)
 void CPMotion::TurnToAngle(short Velocity, double RefAngle, double SetHeading)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double FoundHeading = m_Robot->GetHeading();
     double NewHeading = RefAngle + SetHeading;
 
@@ -473,7 +517,7 @@ void CPMotion::TurnToAngle(short Velocity, double RefAngle, double SetHeading)
 void CPMotion::SlowTurns(short Side, double Angle, short Velocity)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double FoundHeading = m_Robot->GetHeading();
     double NewHeading = FoundHeading + Angle;
 
@@ -496,7 +540,7 @@ void CPMotion::MoveToWall(short Velocity, double OriginalHeading)
 {
     //move straight untill cye hits an obstacle
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     m_Robot->SetObstacleSensitivity(osMediumSensitivity);
     ContForward(Velocity);
 }
@@ -505,7 +549,7 @@ void CPMotion::MoveToWall(short Velocity, double OriginalHeading)
 void CPMotion::OneWheelSpinn(short Velocity, short Wheel, short Duration, bool Direction, bool Stop)
 {
     //OK for now
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double FoundHeading = m_Robot->GetHeading();
     double NewHeading = FoundHeading;
 
@@ -551,7 +595,7 @@ void CPMotion::OneWheelSpinn(short Velocity, short Wheel, short Duration, bool D
 void CPMotion::TwoWheelSpinn(short RVelocity, short LVelocity, double TurnAngle, bool Direction, bool Opposite, bool Stop)
 {
     //OK for now
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double FoundHeading = m_Robot->GetHeading();
     double NewHeading = FoundHeading + TurnAngle;
 
@@ -605,7 +649,7 @@ void CPMotion::TwoWheelSpinn(short RVelocity, short LVelocity, double TurnAngle,
 void CPMotion::Spinn360()
 {
     //for testing purposes only
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double FoundHeading = m_Robot->GetHeading();
     double NewHeading = FoundHeading;
 
@@ -627,7 +671,7 @@ void CPMotion::Spinn360()
 void CPMotion::Spinn(short Velocity, short Duration, bool Direction)
 {
     //overshoots on fast spinns; use correction...later...
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     double limit;
     double FoundHeading = m_Robot->GetHeading();
     double Correction;
@@ -677,7 +721,7 @@ void CPMotion::Spinn(short Velocity, short Duration, bool Direction)
 void CPMotion::AbsurdMotion(short Ki, short Kd)
 {
     //OK
-    m_Robot->SetMaxSpeed(360);
+    RaiseMaxSpeed();
     //set unstable values:
     //Ki = 100             'strong jitter !
     //Kd = 80              'wildly erratic !

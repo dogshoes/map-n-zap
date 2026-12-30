@@ -100,6 +100,7 @@ class CPBehavior : public CDialog
     protected:
         virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
         //}}AFX_VIRTUAL
+        virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
 
         // Implementation
     protected:

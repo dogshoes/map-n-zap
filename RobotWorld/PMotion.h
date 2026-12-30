@@ -91,6 +91,9 @@ class CPMotion : public CDialog
         void MoveToWall(short Velocity, double OriginalHeading);
         void Calibrate(double Heading, long X, long Y);
         void ResetMotorConstants();
+        void RaiseMaxSpeed();
+        void BeginCommand();
+        void EndCommand();
 
         // Dialog Data
         //{{AFX_DATA(CPMotion)
@@ -103,10 +106,13 @@ class CPMotion : public CDialog
     protected:
         virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
         //}}AFX_VIRTUAL
+        virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
 
         // Implementation
     protected:
         CRobot* m_Robot;
+        short m_OldMaxSpeed;	// Speed to go back to after a movement, 0 if it hasn't been raised
+        int m_CommandDepth;
         // Generated message map functions
         //{{AFX_MSG(CPMotion)
         afx_msg void OnTest();

@@ -75,6 +75,14 @@ void CPBehavior::DoDataExchange(CDataExchange* pDX)
 }
 
 
+BOOL CPBehavior::OnCommand(WPARAM wParam, LPARAM lParam)
+{
+    m_cpmotion->BeginCommand();
+    BOOL Result = CDialog::OnCommand(wParam, lParam);
+    m_cpmotion->EndCommand();
+    return Result;
+}
+
 BEGIN_MESSAGE_MAP(CPBehavior, CDialog)
     //{{AFX_MSG_MAP(CPBehavior)
     //	ON_BN_CLICKED(IDC_Test, OnTest)
