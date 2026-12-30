@@ -190,7 +190,11 @@ BOOL CDlgCreateVacuumPatch::OnInitDialog()
 
 void CDlgCreateVacuumPatch::OnOK()
 {
-    UpdateData(TRUE);
+    /*This has already told the user if a value is out of range*/
+    if (!UpdateData(TRUE))
+    {
+        return;
+    }
 
     if (m_edtTurnDiameter < m_edtPathWidth)
     {
