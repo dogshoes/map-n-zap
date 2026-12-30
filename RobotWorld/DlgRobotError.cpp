@@ -92,6 +92,12 @@ void CDlgRobotError::OnOK()
     //	CDialog::OnOK();
 }
 
+void CDlgRobotError::OnCancel()
+{
+    // Esc and the close button must also take the message off the list
+    OnOK();
+}
+
 void CDlgRobotError::DisplayText(UINT nID)
 {
     CString Text;

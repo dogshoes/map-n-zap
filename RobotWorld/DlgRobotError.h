@@ -69,6 +69,7 @@ class CDlgRobotError : public CDialog
         // Generated message map functions
         //{{AFX_MSG(CDlgRobotError)
         virtual void OnOK();
+        virtual void OnCancel();
         //}}AFX_MSG
         DECLARE_MESSAGE_MAP()
     private:
