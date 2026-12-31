@@ -2358,6 +2358,11 @@ int CFlowZap::CloseFile()
 
 void CFlowZap::OnFileSaveas()
 {
+    if (!m_FileIsOpen)
+    {
+        return;
+    }
+
     SaveAs();
 }
 
@@ -2417,6 +2422,11 @@ int CFlowZap::SaveAs()
 
 void CFlowZap::OnFileSave()
 {
+    if (!m_FileIsOpen)
+    {
+        return;
+    }
+
     SaveFile();
 }
 
@@ -4664,24 +4674,12 @@ void CFlowZap::HandlePopupFileMenu(CMenu* menu)
     */
 
     /*
-    CLOSE no changes need to be made
+    CLOSE, SAVE and SAVEAS need an open program
     */
-    if (m_CurrentFileName == " ")
-    {
-        menu->EnableMenuItem(ID_POPUP_CLOSE, MF_BYCOMMAND | MF_GRAYED);
-    }
-    else
-    {
-        menu->EnableMenuItem(ID_POPUP_CLOSE, MF_BYCOMMAND | MF_ENABLED);
-    }
-
-    /*
-    SAVE no changes need to be made
-    */
-
-    /*
-    SAVEAS no changes need to be made
-    */
+    UINT State = MF_BYCOMMAND | (m_FileIsOpen ? MF_ENABLED : MF_GRAYED);
+    menu->EnableMenuItem(ID_POPUP_CLOSE, State);
+    menu->EnableMenuItem(ID_POPUP_SAVE, State);
+    menu->EnableMenuItem(ID_POPUP_SAVEAS, State);
 
     /*
     EXIT no changes need to be made
